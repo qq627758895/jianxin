@@ -30,65 +30,67 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid #0a7d43;outline-offset:2px;border-radius:6px}
 
-/* ===== HERO ===== */
+/* ===== HERO（尺寸对齐 weixin.qq.com .banner 实测值） ===== */
 .hero{
   position:relative;
-  background:linear-gradient(180deg,#22b573 0%,#1db26a 52%,#19a95f 100%);
-  background-color:#1db26a;
+  background:transparent;
   color:#fff;
   overflow:hidden;
-  padding:0 20px 118px;
+  padding:152px 20px 112px;
 }
 .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:2}
 .topbar{
+  position:absolute;top:0;left:0;right:0;z-index:3;
   display:flex;justify-content:flex-end;align-items:center;gap:8px;
-  padding:22px 4px 0;font-size:14px;color:rgba(255,255,255,.92);
+  padding:26px 32px 0;font-size:16px;color:rgba(255,255,255,.92);
 }
 .topbar .domain{margin-right:auto;font-size:13px;letter-spacing:.06em;opacity:.85;font-weight:500}
 .topbar .domain b{font-weight:700;opacity:1}
 .lang-btn{
-  background:transparent;border:0;color:rgba(255,255,255,.85);font-size:14px;
+  background:transparent;border:0;color:rgba(255,255,255,.65);font-size:16px;
   padding:6px 4px;line-height:1;
 }
-.lang-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.lang-btn.active{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lang-btn:hover{color:#fff}
+.lang-btn.active{color:#fff;font-weight:600}
 .topbar .sep{opacity:.5}
 
-.logo-wrap{text-align:center;padding:54px 0 0}
-.logo{display:inline-flex;align-items:center;gap:16px}
-.logo-mark{width:76px;height:54px;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
-.logo-text{font-size:52px;font-weight:600;letter-spacing:.08em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
+/* 原站 .banner__logo：默认 154×48，≥1440 时 180×56，≤760 时 141×44 */
+.logo-wrap{text-align:center;padding:0}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo-mark{width:58px;height:42px;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
+.logo-text{font-size:41px;font-weight:600;letter-spacing:.04em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
 .slogan{margin:14px 0 0;font-size:15px;letter-spacing:.22em;opacity:.88;font-weight:300}
 .slogan-en{font-size:12px;letter-spacing:.18em;opacity:.65;margin-top:6px;text-transform:uppercase}
 
-.divider{width:500px;max-width:92vw;height:1px;background:var(--line);margin:34px auto 0}
+/* 原站分隔线即更新日志的顶边线，宽同日志列，Logo 下留白 56px */
+.divider{width:440px;max-width:92vw;height:1px;background:rgba(255,255,255,.3);margin:56px auto 0}
 
-/* news */
-.news{width:500px;max-width:92vw;margin:0 auto;padding:8px 0 0}
+/* news：原站 .banner__update-log 宽 440（≥1440 为 500），padding-top 24，行距 margin-bottom 10 */
+.news{width:440px;max-width:92vw;margin:0 auto;padding:24px 0 0;font-size:17px}
 .news-item{
   display:flex;justify-content:space-between;align-items:baseline;gap:20px;
-  padding:11px 2px;font-size:17px;line-height:1.4;color:#fff;width:100%;
+  padding:0;font-size:inherit;line-height:1.4;color:#fff;width:100%;margin-bottom:10px;
   background:none;border:0;text-align:left;font-family:inherit;
 }
 .news-item:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.7)}
-.news-item .date{font-size:16px;opacity:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
-.more{display:inline-block;margin-top:14px;font-size:16px;padding:6px 2px;background:none;border:0;color:#fff;font-family:inherit}
+.news-item .date{font-size:inherit;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:16px}
+.more{display:inline-block;margin-top:16px;font-size:inherit;padding:0;background:none;border:0;color:#fff;font-family:inherit}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* platforms */
-.platforms{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:44px}
+/* platforms：原站 .banner__download margin-top 72，gap 24（≥1440 为 32）；圆钮 120×120，图标距顶 26 */
+.platforms{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-top:72px}
 .plat{
-  width:118px;height:118px;border-radius:50%;
-  background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.06);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  color:#fff;text-align:center;transition:.18s;padding:10px 6px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+  border:1px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;
+  color:#fff;text-align:center;transition:.18s;padding:26px 6px 0;
 }
-.plat:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.plat:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
 .plat.active{background:#fff;color:#14995a;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.plat .ico{height:34px;display:flex;align-items:center;justify-content:center}
-.plat .ico svg{width:32px;height:32px;display:block}
-.plat span{font-size:13.5px;line-height:1.25;font-weight:500}
+.plat .ico{display:flex;align-items:center;justify-content:center}
+.plat .ico svg{width:36px;height:36px;display:block}
+.plat span{font-size:14px;line-height:1.4;font-weight:500}
 .plat small{font-size:12px;line-height:1.2;opacity:.95}
 
 /* download panel */
@@ -122,37 +124,37 @@ button{font-family:inherit;cursor:pointer}
 .dl-link:hover{text-decoration:underline;text-underline-offset:3px}
 .dl-note{font-size:12px;color:#999;line-height:1.5;margin:0}
 
-/* extra row */
-.extras{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+/* extra row：原站 .banner__entry-extra-wrp padding-top 56；条目 205×56（≥1440 为 217），radius 8，间距 16（≥1440 为 32） */
+.extras{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:0;padding-top:56px}
 .extra{
-  width:218px;min-height:54px;border-radius:10px;background:rgba(255,255,255,.13);
+  width:205px;height:56px;min-height:56px;border-radius:8px;background:rgba(255,255,255,.07);
   color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;
-  font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.05);transition:.18s;padding:10px 14px;
+  font-size:17px;font-weight:500;letter-spacing:.76px;border:0;transition:.18s;padding:10px 14px;
 }
-.extra:hover{background:rgba(255,255,255,.22)}
+.extra:hover{background:rgba(255,255,255,.15)}
 .extra svg{width:22px;height:22px;flex-shrink:0}
 
-/* curve */
-.curve{position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:160%;height:110px;pointer-events:none;z-index:1}
-.curve svg{width:100%;height:100%;display:block}
+/* curve：原站 .banner__inner 为整屏弧面——宽 150%（最小 1440）、高 100%、底部 50% 椭圆角、纯色 #2aae67 */
+.curve{position:absolute;left:50%;transform:translateX(-50%);top:0;width:150%;min-width:1440px;height:100%;pointer-events:none;z-index:0;background:#2aae67;border-radius:0 0 50% 50%}
+.curve svg{display:none}
 
-/* ===== PRODUCTS ===== */
-.products{background:var(--bg);padding:6px 20px 10px}
-.products-inner{max-width:1020px;margin:0 auto}
-.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+/* ===== PRODUCTS（原站 .links：padding 72px 0 80px，卡片 214×180、gap 32、radius 8） ===== */
+.products{background:var(--bg);padding:72px 20px 80px}
+.products-inner{max-width:952px;margin:0 auto}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .prod-card{
-  background:var(--card);border-radius:12px;padding:22px 16px 18px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+  background:var(--card);border-radius:8px;padding:22px 16px 18px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
   box-shadow:0 1px 3px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.04);
-  transition:.18s;min-height:132px;justify-content:center;width:100%;font-family:inherit;color:inherit;
+  transition:.18s;height:180px;min-height:180px;justify-content:center;width:100%;font-family:inherit;color:inherit;
 }
 .prod-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.prod-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
-.prod-card strong{font-size:15px;font-weight:600}
+.prod-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
+.prod-card strong{font-size:17px;font-weight:600}
 .prod-card p{margin:0;font-size:12.5px;color:#888;line-height:1.4}
 
-/* footer */
-footer{background:var(--bg);padding:28px 20px 36px;text-align:center}
+/* footer：原站 padding 40px 0 32px，白底 */
+footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;font-size:13px;color:#666;line-height:1.8}
 .foot-links button{background:none;border:0;color:#666;font-size:13px;padding:4px 10px;font-family:inherit}
 .foot-links button:hover{color:#07c160;text-decoration:underline}
@@ -411,18 +413,62 @@ footer{background:var(--bg);padding:28px 20px 36px;text-align:center}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ===== 响应式：对齐原站断点（1440 / 1176 / 1044 / 930 / 760 / 600 / 580 / 414） ===== */
+@media(min-width:1440px){
+  .logo-mark{width:66px;height:48px}
+  .logo-text{font-size:46px}
+  .logo{gap:12px}
+  .news,.divider{width:500px}
+  .news{font-size:20px}
+  .platforms{gap:32px}
+  .plat .ico svg{width:40px;height:40px}
+  .extras{gap:32px}
+  .extra{width:217px;font-size:16px}
+  .products-inner{max-width:1024px}
+  .prod-card{height:196px;min-height:196px}
+}
+@media(max-width:1176px){
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .products-inner{max-width:100%}
+}
+@media(max-width:1044px){
+  .platforms{display:grid;grid-template-columns:repeat(4,112px);column-gap:16px;row-gap:24px;justify-content:center}
+  .plat{width:112px;height:112px;padding-top:24px;font-size:13px}
+  .extra{font-size:16px;width:217px}
+}
+@media(max-width:930px){
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:760px){
-  .logo-text{font-size:42px}
-  .logo-mark{width:62px;height:44px}
-  .news-item{font-size:15.5px}
-  .platforms{gap:12px}
-  .plat{width:102px;height:102px}
-  .extra{width:100%;max-width:360px}
-  .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .hero{padding-bottom:92px}
+  .logo-text{font-size:36px}
+  .logo-mark{width:50px;height:36px}
+  .logo{gap:8px}
+  .news,.divider{width:364px}
+  .news{font-size:15px}
+  .extra{width:170px;font-size:13px}
+  .prod-card{height:168px;min-height:168px}
+  .prod-icon{width:36px;height:36px;font-size:17px;border-radius:9px}
   .topbar .domain{display:none}
   .dl-body{flex-direction:column;align-items:center;text-align:center}
   .dl-actions{width:100%}
+}
+@media(max-width:600px){
+  .topbar{padding:20px 16px 0}
+  .products{padding:40px 24px 72px}
+  .prod-grid{gap:24px}
+  .prod-card{height:143px;min-height:143px}
+  .prod-icon{width:32px;height:32px;font-size:15px;margin-bottom:2px}
+  .news-item{margin-bottom:8px}
+}
+@media(max-width:580px){
+  .platforms{grid-template-columns:repeat(2,112px);column-gap:40px;row-gap:24px}
+}
+@media(max-width:414px){
+  .platforms{margin-top:28px}
+  .news{width:100%;max-width:100%;padding-left:36px;padding-right:36px;box-sizing:border-box}
+  .divider{width:calc(100% - 72px)}
+  .extras{padding-top:40px}
+  .extra{width:128px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -430,15 +476,14 @@ footer{background:var(--bg);padding:28px 20px 36px;text-align:center}
 <body>
 
 <section class="hero">
+  <div class="topbar">
+    <div class="domain">JIANIM.COM &nbsp;·&nbsp; <b data-i18n="siteName">简信官网</b></div>
+    <span class="api-pill" id="apiPill"><span class="api-dot loading" id="apiPillDot"></span><span id="apiPillText">正在从 API 同步</span></span>
+    <button class="lang-btn active" data-locale="zh">简体中文</button><span class="sep">|</span>
+    <button class="lang-btn" data-locale="tw">繁體中文</button><span class="sep">|</span>
+    <button class="lang-btn" data-locale="en">English</button>
+  </div>
   <div class="hero-inner">
-    <div class="topbar">
-      <div class="domain">JIANIM.COM &nbsp;·&nbsp; <b data-i18n="siteName">简信官网</b></div>
-      <span class="api-pill" id="apiPill"><span class="api-dot loading" id="apiPillDot"></span><span id="apiPillText">正在从 API 同步</span></span>
-      <button class="lang-btn active" data-locale="zh">简体中文</button><span class="sep">|</span>
-      <button class="lang-btn" data-locale="tw">繁體中文</button><span class="sep">|</span>
-      <button class="lang-btn" data-locale="en">English</button>
-    </div>
-
     <div class="logo-wrap">
       <div class="logo" aria-label="简信">
         <svg class="logo-mark" viewBox="0 0 100 72" fill="none" aria-hidden="true">
@@ -449,8 +494,6 @@ footer{background:var(--bg);padding:28px 20px 36px;text-align:center}
         </svg>
         <span class="logo-text" data-i18n="brand">简信</span>
       </div>
-      <p class="slogan" data-i18n="slogan">简信，是一个生活方式</p>
-      <p class="slogan-en" data-no-tw>JianXin · Simple Messaging, Better Life</p>
     </div>
 
     <div class="divider"></div>
@@ -504,9 +547,7 @@ footer{background:var(--bg);padding:28px 20px 36px;text-align:center}
       </button>
     </div>
   </div>
-  <div class="curve" aria-hidden="true">
-    <svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0,110 L0,62 C240,110 480,110 720,74 C960,38 1200,20 1440,44 L1440,110 Z" fill="#f7f7f7"/></svg>
-  </div>
+  <div class="curve" aria-hidden="true"></div>
 </section>
 
 <!-- PRODUCTS GRID -->
