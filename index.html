@@ -200,8 +200,8 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 /* 下载页 */
 .dl-hero{background:#fff;border-radius:0 0 18px 18px;padding:34px 22px 26px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.dl-tile{width:92px;height:92px;margin:0 auto 16px}
-.dl-tile img{width:92px;height:92px;border-radius:22px;display:block;box-shadow:0 6px 18px rgba(7,193,96,.28)}
+.dl-tile{width:92px;height:92px;border-radius:22px;background:linear-gradient(160deg,#22b573,#12995a);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.dl-tile svg{width:48px;height:48px}
 .dl-hero h1{margin:0;font-size:26px;line-height:1.3}
 .dl-hero .dl-sub{margin:10px auto 0;color:#666;font-size:15px;line-height:1.6;max-width:560px}
 .dl-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -1512,7 +1512,7 @@ function buildDownloadPage(key){
     ? L('以官方下载页显示为准（现有数据未提供）','See the official download page (not in current site data)')
     : escT(req.size);
   var html='<section class="dl-hero">'
-    +'<div class="dl-tile"><img src="/app-icon.png" alt="简信"></div>'
+    +'<div class="dl-tile">'+PLAT_ICONS[key]+'</div>'
     +'<h1>'+escT(platField(d,'title'))+'</h1>'
     +'<p class="dl-sub">'+escT(platField(d,'desc'))+'</p>'
     +'<div class="dl-chips"><span>'+L('版本','Version')+' '+escT(req.ver)+'</span><span>'+escT(req.date)+'</span><span>'+escT(L(req.sys, req.enSys))+'</span></div>'
@@ -1784,7 +1784,7 @@ var S2T_NODE={'树':'樹','径':'徑','顶':'頂','检':'檢','览':'覽','扫':
 for(var _nk in S2T_NODE) S2T[_nk]=S2T_NODE[_nk];
 
 var NODE_NAMES={
-  'dl-hero':'下载头图区','dl-tile':'应用图标','dl-sub':'副标题文本','dl-chips':'版本标签组','dl-actions2':'下载操作区',
+  'dl-hero':'下载头图区','dl-tile':'平台图标','dl-sub':'副标题文本','dl-chips':'版本标签组','dl-actions2':'下载操作区',
   'dl-qr-row':'二维码区','qr':'二维码节点','mock-wrap':'界面预览区','mock-window':'桌面窗口预览','mock-bar':'窗口标题栏',
   'mock-body':'窗口主体','mock-side':'会话列表','mock-chat':'聊天区','bub':'消息气泡','mock-phone':'手机预览','scr':'手机屏幕',
   'mock-browser':'浏览器预览','mock-url':'地址栏','mock-file':'文件条目','sp-sec':'内容区块','feat-grid':'功能网格','feat-cell':'功能节点',
