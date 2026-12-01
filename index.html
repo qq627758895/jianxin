@@ -64,6 +64,18 @@ button{font-family:inherit;cursor:pointer}
 .logo-wrap{text-align:center;padding:0}
 .logo{display:inline-flex;align-items:center;gap:10px}
 .logo-mark{height:46px;width:auto;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
+/* API 取数状态：全部内容只从接口读取；同步成功前隐藏动态区，只显示加载/失败提示 */
+body.api-loading #download,body.api-loading .extras,body.api-loading .products,body.api-fail #download,body.api-fail .extras,body.api-fail .products{display:none}
+.api-status{padding:28px 20px;text-align:center;color:#fff;font-size:15px;line-height:1.8}
+.api-status .spin{display:inline-block;width:22px;height:22px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:apispin 1s linear infinite;vertical-align:-5px;margin-right:10px}
+@keyframes apispin{to{transform:rotate(360deg)}}
+.api-status p{margin:0 0 14px}
+.api-status .btn-retry{display:inline-block;min-height:44px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.api-status .btn-retry:hover{background:rgba(255,255,255,.22)}
+.api-status-dark{color:#191919}
+.api-status-dark .spin{border-color:rgba(0,0,0,.18);border-top-color:#07c160}
+.api-status-dark .btn-retry{border-color:#07c160;background:#07c160;color:#fff}
+.api-status-dark .btn-retry:hover{background:#06ad56}
 .logo-text{font-size:41px;font-weight:600;letter-spacing:.04em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
 .slogan{margin:14px 0 0;font-size:15px;letter-spacing:.22em;opacity:.88;font-weight:300}
 .slogan-en{font-size:12px;letter-spacing:.18em;opacity:.65;margin-top:6px;text-transform:uppercase}
@@ -630,125 +642,24 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 var S2T={'让':'讓','沟':'溝','简':'簡','讯':'訊','轻':'輕','松':'鬆','这':'這','里':'裡','们':'們','为':'為','与':'與','还':'還','时':'時','间':'間','长':'長','点':'點','击':'擊','选':'選','择':'擇','页':'頁','开':'開','关':'關','发':'發','载':'載','扫':'掃','维':'維','钮':'鈕','适':'適','机':'機','备':'備','传':'傳','输':'輸','浏':'瀏','览':'覽','录':'錄','陆':'陸','网':'網','认':'認','准':'準','设':'設','计':'計','规':'規','资':'資','亲':'親','驶':'駛','语':'語','转':'轉','写':'寫','户':'戶','员':'員','门':'門','问':'問','题':'題','务':'務','条':'條','范':'範','隐':'隱','护':'護','账':'賬','号':'號','码':'碼','视':'視','频':'頻','戏':'戲','乐':'樂','众':'眾','购':'購','电':'電','钱':'錢','红':'紅','订':'訂','单':'單','历':'歷','记':'記','图':'圖','库':'庫','数':'數','据':'據','删':'刪','复':'復','线':'線','连':'連','无':'無','宝':'寶','动':'動','换':'換','壳':'殼','钢':'鋼','贴':'貼','带':'帶','标':'標','签':'籤','释':'釋','义':'義','类':'類','统':'統','储':'儲','误':'誤','键':'鍵','触':'觸','笔':'筆','绘':'繪','画':'畫','镜':'鏡','头':'頭','麦':'麥','风':'風','扬':'揚','声':'聲','蓝':'藍','绳':'繩','团':'團','队':'隊','买':'買','卖':'賣','价':'價','银':'銀','币':'幣','扩':'擴','颜':'顏','识':'識','别':'別','证':'證','状':'狀','态':'態','应':'應','场':'場','块':'塊','圆':'圓','软':'軟','体':'體','验':'驗','个':'個','权':'權','访':'訪','读':'讀','称':'稱','联':'聯','系':'係','组':'組','详':'詳','细':'細','绍':'紹','优':'優','势':'勢','格':'格','办':'辦','公':'公','审':'審','会':'會','议':'議','阅':'閱','费':'費','试':'試','级':'級','券':'券','积':'積','分':'分','兑':'兌','礼':'禮','边':'邊','邮':'郵','递':'遞','询':'詢','尔':'爾','云':'雲','盘':'盤','历':'歷','话':'話','图':'圖','边':'邊','处':'處','理':'理','缩':'縮','档':'檔','错':'錯','纠':'糾','肤':'膚','颜':'顏','龄':'齡','历':'歷','实':'實','时':'時','监':'監','测':'測','围':'圍','栏':'欄','轨':'軌','迹':'跡','寻':'尋','儿':'兒','童':'童','表':'錶','亲':'親','属':'屬','绑':'綁','违':'違','规':'規','诈':'詐','骗':'騙','骚':'騷','扰':'擾','赌':'賭','博':'博','黄':'黃','赌':'賭','毒':'毒','枪':'槍','支':'支','爆':'爆','诈':'詐','骗':'騙','谣':'謠','虚':'虛','假':'假','冒':'冒','充':'充','恶':'惡','意':'意','刷':'刷','单':'單','挂':'掛','辅':'輔','助':'助','软':'軟','盗':'盜','版':'版','侵':'侵','权':'權','举':'舉','报':'報','冻':'凍','结':'結','申':'申','诉':'訴','异':'異','议':'議','协':'協','议':'議','条':'條','款':'款','则':'則','总':'總','则':'則','细':'細','说':'說','明':'明','范':'範','围':'圍','双':'雙','验':'驗','证':'證','设':'設','备':'備','锁':'鎖','异':'異','地':'地','登':'登','录':'錄','提':'提','醒':'醒','密':'密','码':'碼','找':'找','回':'回','绑':'綁','定':'定','邮':'郵','箱':'箱','验':'驗','证':'證','码':'碼','冻':'凍','结':'結','诉':'訴','邮':'郵','件':'件','说':'說','明':'明','情':'情','况':'況','核':'核','实':'實','处':'處','理':'理','个':'個','人':'人','资':'資','料':'料','头':'頭','像':'像','昵':'暱','称':'稱','读':'讀','取':'取','写':'寫','删':'刪','除':'除','改':'改','权':'權','限':'限','访':'訪','问':'問','说':'說','明':'明','协':'協','议':'議','隐':'隱','私':'私','权':'權','限':'限','设':'設','置':'置','通':'通','知':'知','联':'聯','系':'係','人':'人','录':'錄','好':'好','友':'友','群':'群','聊':'聊','天':'天','窗':'窗','口':'口','送':'送','接':'接','收':'收','藏':'藏','夹':'夾','备':'備','忘':'忘','历':'歷','史':'史','清':'清','缓':'緩','存':'存','管':'管','空':'空','释':'釋','放':'放','查':'查','看':'看','介':'介','绍':'紹','功':'功','能':'能','特':'特','优':'優','格':'格','尺':'尺','寸':'寸','重':'重','量':'量','款':'款','式':'式','型':'型','版':'版','本':'本','更':'更','新':'新','日':'日','期':'期','大':'大','小':'小','于':'於','及':'及','以':'以','上':'上','言':'言','界':'界','面':'面','深':'深','色':'色','模':'模','式':'式','快':'快','捷':'捷','回':'回','截':'截','高':'高','清':'清','话':'話','幕':'幕','共':'共','享':'享','远':'遠','程':'程','作':'作','勤':'勤','程':'程','阅':'閱','免':'免','等':'等','折':'折','扣':'扣','惠':'惠','品':'品','周':'周','配':'配','件':'件','官':'官','方':'方','正':'正','保':'保','售':'售','后':'後','退':'退','货':'貨','运':'運','险':'險','包':'包','递':'遞','物':'物','流':'流','卡':'卡','期':'期','息':'息','历':'歷','记':'記','录':'錄','门':'門','槛':'檻','创':'創','营':'營','收':'收','结':'結','算':'算','数':'數','据':'據','分':'分','析':'析','看':'看','板':'板','客':'客','服':'服','智':'智','能':'能','话':'話','术':'術','库':'庫','满':'滿','意':'意','度':'度','回':'回','访':'訪','社':'社','区':'區','交':'交','流':'流','活':'活','动':'動','专':'專','家':'家','答':'答','疑':'疑','课':'課','程':'程','成':'成','长':'長','设':'設','计':'計','范':'範','式':'式','组':'組','件':'件','索':'索','引':'引','硬':'硬','件':'件','接':'接','入':'入','协':'協','议':'議','驱':'驅','动':'動','调':'調','试':'試','品':'品','牌':'牌','效':'效','果':'果','投':'投','放':'放','定':'定','向':'向','优':'優','化':'化','素':'素','材':'材','审':'審','核':'核','中':'中','心':'心','档':'檔','案':'案','索':'索','引':'引','检':'檢','索':'索','直':'直','达':'達','入':'入','口':'口','分':'分','发':'發','渠':'渠','道':'道','领':'領','域':'域','达':'達','人':'人','合':'合','作':'作','矩':'矩','阵':'陣','账':'賬','号':'號','电':'電','商':'商','供':'供','应':'應','链':'鏈','仓':'倉','储':'儲','物':'物','流':'流','金':'金','融':'融','贷':'貸','款':'款','保':'保','险':'險','医':'醫','疗':'療','健':'健','康':'康','教':'教','育':'育','旅':'旅','游':'遊','政':'政','府':'府','企':'企','业':'業','数':'數','字':'字','化':'化','解':'解','决':'決','方':'方','案':'案','咨':'諮','询':'詢','实':'實','施':'施','培':'培','训':'訓','售':'售','后':'後','支':'支','持':'持','伙':'夥','伴':'伴','网':'網','络':'絡','销':'銷','售':'售','渠':'渠','道':'道','零':'零','售':'售','门':'門','店':'店','连':'連','锁':'鎖','餐':'餐','饮':'飲','美':'美','食':'食','外':'外','卖':'賣','超':'超','市':'市','便':'便','利':'利','店':'店','生':'生','鲜':'鮮','蔬':'蔬','菜':'菜','水':'水','果':'果','肉':'肉','蛋':'蛋','奶':'奶','粮':'糧','油':'油','调':'調','味':'味','零':'零','食':'食','饮':'飲','料':'料','酒':'酒','水':'水','茶':'茶','咖':'咖','啡':'啡','烘':'烘','焙':'焙','面':'麵','包':'包','蛋':'蛋','糕':'糕','甜':'甜','品':'品','小':'小','吃':'吃','快':'快','餐':'餐','火':'火','锅':'鍋','烧':'燒','烤':'烤','串':'串','香':'香','锅':'鍋','冒':'冒','菜':'菜','面':'麵','条':'條','米':'米','线':'線','粉':'粉','粥':'粥','汤':'湯','饺':'餃','子':'子','包':'包','子':'子','馒':'饅','头':'頭','饼':'餅','饭':'飯','盖':'蓋','浇':'澆','饭':'飯','炒':'炒','饭':'飯','面':'麵','拉':'拉','面':'麵','刀':'刀','削':'削','面':'麵','烩':'燴','面':'麵','凉':'涼','皮':'皮','肉':'肉','夹':'夾','馍':'饃','米':'米','皮':'皮','凉':'涼','粉':'粉','酸':'酸','辣':'辣','粉':'粉','螺':'螺','蛳':'螄','粉':'粉','臭':'臭','豆':'豆','腐':'腐','麻':'麻','辣':'辣','烫':'燙','关':'關','东':'東','煮':'煮','串':'串','串':'串','香':'香','冒':'冒','菜':'菜','钵':'缽','钵':'缽','鸡':'雞','黄':'黃','焖':'燜','鸡':'雞','米':'米','饭':'飯','隆':'隆','江':'江','猪':'豬','脚':'腳','饭':'飯','沙':'沙','县':'縣','小':'小','吃':'吃','兰':'蘭','州':'州','拉':'拉','面':'麵','牛':'牛','肉':'肉','面':'麵','重':'重','庆':'慶','小':'小','面':'麵','武':'武','汉':'漢','热':'熱','干':'乾','面':'麵','长':'長','沙':'沙','臭':'臭','豆':'豆','腐':'腐','陕':'陝','西':'西','肉':'肉','夹':'夾','馍':'饃','新':'新','疆':'疆','大':'大','盘':'盤','鸡':'雞','烤':'烤','包':'包','子':'子','馕':'饢','内':'內','蒙':'蒙','古':'古','手':'手','抓':'抓','肉':'肉','奶':'奶','茶':'茶','藏':'藏','式':'式','酥':'酥','油':'油','茶':'茶','青':'青','稞':'稞','酒':'酒','云':'雲','南':'南','过':'過','桥':'橋','米':'米','线':'線','汽':'汽','锅':'鍋','鸡':'雞','贵':'貴','州':'州','酸':'酸','汤':'湯','鱼':'魚','丝':'絲','娃':'娃','娃':'娃','菜':'菜','肠':'腸','旺':'旺','面':'麵','广':'廣','东':'東','早':'早','茶':'茶','肠':'腸','粉':'粉','虾':'蝦','饺':'餃','烧':'燒','卖':'賣','凤':'鳳','爪':'爪','排':'排','骨':'骨','粥':'粥','艇':'艇','仔':'仔','粥':'粥','及':'及','第':'第','粥':'粥','福':'福','建':'建','沙':'沙','茶':'茶','面':'麵','海':'海','蛎':'蠣','煎':'煎','土':'土','笋':'筍','冻':'凍','面':'麵','线':'線','糊':'糊','厦':'廈','门':'門','海':'海','鲜':'鮮','大':'大','餐':'餐','日':'日','本':'本','料':'料','理':'理','寿':'壽','司':'司','刺':'刺','身':'身','拉':'拉','面':'麵','韩':'韓','国':'國','料':'料','理':'理','烤':'烤','肉':'肉','泡':'泡','菜':'菜','石':'石','锅':'鍋','拌':'拌','饭':'飯','泰':'泰','国':'國','菜':'菜','冬':'冬','阴':'陰','功':'功','汤':'湯','咖':'咖','喱':'喱','越':'越','南':'南','河':'河','粉':'粉','春':'春','卷':'捲','印':'印','度':'度','菜':'菜','咖':'咖','喱':'喱','飞':'飛','饼':'餅','意':'意','大':'大','利':'利','面':'麵','披':'披','萨':'薩','牛':'牛','排':'排','沙':'沙','拉':'拉','汉':'漢','堡':'堡','炸':'炸','鸡':'雞','薯':'薯','条':'條','可':'可','乐':'樂','雪':'雪','碧':'碧','果':'果','汁':'汁','奶':'奶','茶':'茶','咖':'咖','啡':'啡','拿':'拿','铁':'鐵','美':'美','式':'式','卡':'卡','布':'布','奇':'奇','诺':'諾','摩':'摩','卡':'卡','焦':'焦','糖':'糖','玛':'瑪','奇':'奇','朵':'朵','星':'星','冰':'冰','乐':'樂','茶':'茶','饮':'飲','果':'果','茶':'茶','鲜':'鮮','榨':'榨','果':'果','汁':'汁','酸':'酸','奶':'奶','冰':'冰','淇':'淇','淋':'淋','蛋':'蛋','糕':'糕','甜':'甜','品':'品','双':'雙','皮':'皮','奶':'奶','杨':'楊','枝':'枝','甘':'甘','露':'露','仙':'仙','草':'草','豆':'豆','花':'花','龟':'龜','苓':'苓','膏':'膏','凉':'涼','茶':'茶','糖':'糖','水':'水'};
 
 /* ============ 平台数据 ============ */
-var PLAT = {
-  android:{seed:7, file:'Android',
-    title:"下载简信 Android 版", desc:"扫描二维码下载，适合大部分手机设备。也可下载 64 位 / 32 位安装包。", primary:"下载 64 位安装包", note:"版本 4.2.1 · 大小 86 MB · 适用于 Android 8.0 及以上 · jianim.com",
-    enTitle:"Download JianXin for Android", enDesc:"Scan the QR code to download. 64-bit and 32-bit installers are available.", enPrimary:"Download 64-bit APK", enNote:"Version 4.2.1 · 86 MB · Android 8.0 or later · jianim.com"},
-  ios:{seed:23, file:'iOS',
-    title:"下载简信 iOS 版", desc:"扫描二维码打开 iOS 官方下载页，按页面提示完成安装。", primary:"前往 iOS 官方下载页", note:"版本 4.2.1 · 适用于 iOS 14.0 及以上 · jianim.com",
-    enTitle:"Download JianXin for iOS", enDesc:"Scan the QR code to open the official iOS download page and follow the steps there.", enPrimary:"Open the iOS download page", enNote:"Version 4.2.1 · iOS 14.0 or later · jianim.com"},
-  harmony:{seed:41, file:'HarmonyOS',
-    title:"下载简信 HarmonyOS 版", desc:"扫描二维码下载鸿蒙版简信，原生适配 HarmonyOS NEXT。", primary:"下载 HarmonyOS 版", note:"版本 4.2.1 · 大小 82 MB · HarmonyOS 原生应用 · jianim.com",
-    enTitle:"Download JianXin for HarmonyOS", enDesc:"Scan the QR code to download the native HarmonyOS NEXT build.", enPrimary:"Download HarmonyOS build", enNote:"Version 4.2.1 · 82 MB · Native HarmonyOS app · jianim.com"},
-  windows:{seed:13, file:'Windows',
-    title:"简信 4.2.1 for Windows 全新发布", desc:"全新发布：多窗口聊天、文件拖拽发送、截图与高清语音通话。", primary:"下载 Windows 版 (64位)", note:"版本 4.2.1 · 大小 112 MB · Windows 10 / 11 · 11-24 发布 · jianim.com",
-    enTitle:"JianXin 4.2.1 for Windows is here", enDesc:"New: multi-window chats, drag-and-drop file sending, screenshots and HD voice calls.", enPrimary:"Download for Windows (64-bit)", enNote:"Version 4.2.1 · 112 MB · Windows 10 / 11 · Released 11-24 · jianim.com"},
-  macos:{seed:29, file:'macOS',
-    title:"简信 4.2.1 for Mac 全新发布", desc:"全新发布：原生 Apple Silicon 适配，深色模式与快捷回复。", primary:"下载 Mac 版", note:"版本 4.2.1 · 大小 108 MB · macOS 11 及以上 · 11-24 发布 · jianim.com",
-    enTitle:"JianXin 4.2.1 for Mac is here", enDesc:"New: native Apple Silicon build, dark mode and quick replies.", enPrimary:"Download for Mac", enNote:"Version 4.2.1 · 108 MB · macOS 11 or later · Released 11-24 · jianim.com"},
-  linux:{seed:53, file:'Linux',
-    title:"下载简信 Linux 版", desc:"支持主流 Linux 发行版，提供 deb / rpm / AppImage 安装包。", primary:"下载 Linux 版", note:"版本 4.2.1 · 大小 98 MB · x86_64 / ARM64 · jianim.com",
-    enTitle:"Download JianXin for Linux", enDesc:"For major Linux distributions, with deb / rpm / AppImage packages.", enPrimary:"Download for Linux", enNote:"Version 4.2.1 · 98 MB · x86_64 / ARM64 · jianim.com"},
-  web:{seed:67, file:'Web',
-    title:"文件传输助手 · 网页版", desc:"无需安装，在浏览器中即可在手机与电脑间互传文件。打开 web.jianim.com 扫码登录。", primary:"打开网页版 · web.jianim.com", note:"文件传输助手网页版 · 无需下载 · jianim.com",
-    enTitle:"File Transfer · Web edition", enDesc:"No install needed. Transfer files between phone and computer in your browser. Open web.jianim.com and scan to sign in.", enPrimary:"Open web edition · web.jianim.com", enNote:"File Transfer web edition · Nothing to download · jianim.com"}
-};
+var PLAT = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ 首屏日志（前三条） ============ */
-var NEWS = [
-  {plat:'windows', zh:'简信 4.2.1 for Windows 全新发布', en:'JianXin 4.2.1 for Windows is here', date:'11-24'},
-  {plat:'macos', zh:'简信 4.2.1 for Mac 全新发布', en:'JianXin 4.2.1 for Mac is here', date:'11-24'},
-  {plat:'android', zh:'简信输入法 4.0.1 for iOS / Android 发布', en:'JianXin Keyboard 4.0.1 for iOS / Android released', date:'11-11'}
-];
+var NEWS = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ 完整更新日志 ============ */
-var LOGS = [
-  {v:'简信 4.2.1 for Windows / Mac', date:'11-24', plat:'windows',
-   zh:['全新多窗口聊天，多个会话可并排打开','文件拖拽发送，截图工具升级','高清语音通话，弱网下更稳定','修复了已知问题，提升运行流畅度'],
-   en:['Multi-window chats: open several conversations side by side','Drag-and-drop file sending and an upgraded screenshot tool','HD voice calls, more stable on weak networks','Bug fixes and smoother performance']},
-  {v:'简信输入法 4.0.1', date:'11-11', plat:'android',
-   zh:['语音转文字准确率提升','智能拼写纠错，英文混输更顺手','新增多款键盘皮肤'],
-   en:['More accurate voice-to-text','Smarter spelling correction for mixed Chinese and English input','New keyboard themes']},
-  {v:'简信 4.2.0', date:'11-04', plat:'android',
-   zh:['多端同步：手机、电脑消息实时一致','消息多选转发与合并转发','深色模式优化，夜间使用更护眼'],
-   en:['Multi-device sync keeps phone and desktop messages in step','Multi-select and merged message forwarding','Refined dark mode, easier on the eyes at night']},
-  {v:'简信 4.1.0', date:'10-21', plat:'ios',
-   zh:['群聊人数上限提升','视频通话新增美颜与背景虚化','文件传输速度提升'],
-   en:['Larger group chats','Beauty filter and background blur for video calls','Faster file transfers']},
-  {v:'简信 4.0.0', date:'09-30', plat:'harmony',
-   zh:['全新界面设计，操作更简洁','HarmonyOS 原生版正式发布','儿童手表版、车载版同步上线'],
-   en:['A redesigned, cleaner interface','Native HarmonyOS edition officially released','Kids Watch and Car editions launched together']}
-];
+var LOGS = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ 生态产品 ============ */
-var PRODUCTS = [
-  {n:"简信支付", d:"扫码付款 · 收款", c:"#07c160", icon:"付", en:"JianXin Pay", enD:"Scan to pay & collect", intro:"扫码付款、收款码、转账与账单查询，日常支付一步到位，资金变动实时提醒。", enIntro:"Scan-to-pay, collection codes, transfers and bill history, with real-time alerts for every transaction."},
-  {n:"公众号", d:"内容与服务号", c:"#576b95", icon:"公", en:"Official Accounts", enD:"Content & service accounts", intro:"面向创作者与机构的内容与服务账号：图文发布、粉丝互动、菜单服务与数据统计。", enIntro:"Content and service accounts for creators and organizations: publishing, follower engagement, service menus and analytics."},
-  {n:"小程序", d:"用完即走的小应用", c:"#00a4ff", icon:"小", en:"Mini Programs", enD:"Light apps, no install", intro:"无需安装、用完即走的小应用平台，覆盖生活服务、电商、出行等场景，开发接入简单。", enIntro:"Lightweight apps that run without installation across daily services, shopping and travel, with simple developer onboarding."},
-  {n:"视频号助手", d:"创作与直播工具", c:"#fa9d3b", icon:"视", en:"Channels Assistant", enD:"Creation & live tools", intro:"短视频与直播的创作助手：作品管理、直播开播、数据复盘与创作者成长体系。", enIntro:"A creation assistant for short video and live streaming: content management, going live, analytics and creator growth."},
-  {n:"小游戏", d:"轻松休闲小游戏", c:"#7b61ff", icon:"游", en:"Mini Games", enD:"Casual games", intro:"打开即玩的休闲小游戏平台，与好友比拼排行，开发者可快速发布与变现。", enIntro:"Casual games that start instantly. Compete with friends on leaderboards, or publish and monetize as a developer."},
-  {n:"简信小店", d:"开店与电商工具", c:"#ff6a3d", icon:"店", en:"JianXin Shop", enD:"Store & e-commerce tools", intro:"零门槛开店工具：商品管理、订单处理、营销活动与经营数据，帮小商家把生意搬到线上。", enIntro:"Zero-barrier store tools: products, orders, promotions and business insights that bring small shops online."},
-  {n:"表情开放平台", d:"投稿你的表情包", c:"#ffb800", icon:"☺", en:"Sticker Platform", enD:"Submit your stickers", intro:"面向表情创作者的开放平台：投稿、审核、打赏与分成，让你的表情包被更多人用起来。", enIntro:"An open platform for sticker creators: submission, review, tips and revenue sharing."},
-  {n:"搜一搜开放平台", d:"搜索直达服务", c:"#07c160", icon:"搜", en:"Search Platform", enD:"Search straight to services", intro:"让用户在简信搜索里直达你的服务：品牌、商品与小程序均可接入搜索直达。", enIntro:"Let users reach your service directly from JianXin search: brands, products and mini programs."},
-  {n:"红包封面开放平台", d:"定制红包封面", c:"#fa5151", icon:"包", en:"Red Packet Covers", enD:"Custom cover designs", intro:"为品牌与个人创作者提供红包封面定制与发放能力，节日营销更有仪式感。", enIntro:"Custom red packet cover design and distribution for brands and creators."},
-  {n:"对话开放平台", d:"智能对话与客服", c:"#10aeff", icon:"AI", en:"Conversation Platform", enD:"Smart chat & support", intro:"智能对话与客服平台：知识库问答、多轮对话、人工客服无缝转接。", enIntro:"Smart conversation and support: knowledge-base Q&A, multi-turn dialogue and seamless handoff to human agents."},
-  {n:"开放社区", d:"开发者交流社区", c:"#333", icon:"社", en:"Developer Community", enD:"Developer discussions", intro:"开发者交流社区：技术问答、经验分享、官方答疑与版本动态，第一时间获取平台消息。", enIntro:"A developer community for Q&A, shared experience, official answers and release news."},
-  {n:"服务市场", d:"优质服务商市场", c:"#00c8a0", icon:"服", en:"Service Marketplace", enD:"Quality service providers", intro:"汇聚优质服务商：开发、设计、运营、营销服务在线选购，交易全程有保障。", enIntro:"Quality providers for development, design, operations and marketing, with protected transactions."},
-  {n:"企业简信", d:"企业办公与协作", c:"#267ef0", icon:"企", en:"JianXin for Work", enD:"Workplace collaboration", intro:"企业办公与协作版：组织通讯录、审批、日程、会议与企业级安全管理。", enIntro:"The workplace edition: org directory, approvals, calendars, meetings and enterprise-grade security."},
-  {n:"简信学堂", d:"课程与开发者成长", c:"#8a6de9", icon:"学", en:"JianXin Academy", enD:"Courses & growth", intro:"面向开发者与运营者的课程体系：从入门到进阶，配套认证与实战项目。", enIntro:"Courses for developers and operators, from basics to advanced topics, with certification and hands-on projects."},
-  {n:"官方设计资源", d:"设计规范与素材", c:"#111", icon:"设", en:"Design Resources", enD:"Guidelines & assets", intro:"官方设计规范与素材库：界面组件、图标、配色与版式规范，保持产品体验一致。", enIntro:"Official design guidelines and asset library: components, icons, color and layout specs for a consistent experience."},
-  {n:"开放平台", d:"API 与能力开放", c:"#07c160", icon:"开", en:"Open Platform", enD:"APIs & capabilities", intro:"简信能力开放总入口：账号、消息、支付、小程序等 API 与接入文档。", enIntro:"The gateway to JianXin capabilities: account, messaging, payment and mini program APIs with full documentation."},
-  {n:"硬件平台", d:"智能硬件接入", c:"#5a6b7f", icon:"硬", en:"Hardware Platform", enD:"Smart device access", intro:"智能硬件接入平台：手表、车载、家居设备统一协议接入，与手机端消息互通。", enIntro:"Smart hardware access with a unified protocol for watches, cars and home devices, connected to mobile messaging."},
-  {n:"简信广告", d:"品牌与效果广告", c:"#ff8a00", icon:"广", en:"JianXin Ads", enD:"Brand & performance ads", intro:"品牌与效果广告平台：朋友圈、公众号、小程序多场景投放，定向精准，效果可衡量。", enIntro:"Brand and performance advertising across Moments, accounts and mini programs, with precise targeting and measurable results."},
-  {n:"官方文档", d:"开发文档中心", c:"#576b95", icon:"文", en:"Documentation", enD:"Developer docs center", intro:"开发文档中心：快速开始、API 参考、错误码与最佳实践，支持全文搜索。", enIntro:"Developer documentation: quick starts, API references, error codes and best practices, with full-text search."},
-  {n:"帮助中心", d:"常见问题与客服", c:"#888", icon:"?", en:"Help Center", enD:"FAQ & support", intro:"常见问题与客服入口：账号、支付、功能使用问题自助查询，也可联系人工客服。", enIntro:"FAQ and support entry: self-service answers for account, payment and feature questions, plus human support."}
-];
+var PRODUCTS = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ 三个扩展版本 ============ */
-var EXTRAS = {
-  watch:{title:"简信儿童手表版", enTitle:"JianXin for Kids Watch",
-    intro:"为儿童电话手表打造的轻量简信：与家长的简信实时互通，让孩子随时联系家人，家长更安心。",
-    enIntro:"A lightweight JianXin built for kids' smartwatches, connected to parents' JianXin in real time.",
-    feats:["语音消息与一键通话，操作简单适合儿童","家长可管理联系人名单，陌生人无法联系","实时定位与安全围栏，异常情况及时提醒","上课模式：指定时段仅保留紧急联系"],
-    enFeats:["Voice messages and one-tap calls, simple for kids","Parents manage the contact list; strangers cannot reach the child","Real-time location and safety fences with instant alerts","Class mode keeps only emergency contacts during set hours"],
-    note:"适用于主流儿童电话手表 · 需家长在手机端简信绑定手表", enNote:"For major kids' smartwatches · Bind the watch from JianXin on the parent's phone"},
-  car:{title:"简信车载版", enTitle:"JianXin for Cars",
-    intro:"为驾驶场景优化的简信：全程语音交互，重要消息播报与回复都不需要动手，行车更专注。",
-    enIntro:"JianXin optimized for driving: fully voice-driven, so messages are read out and answered hands-free.",
-    feats:["新消息自动语音播报，可语音回复","一键语音通话，联系人快速呼叫","驾驶模式自动开启，减少视觉干扰","与手机端消息实时同步"],
-    enFeats:["New messages read aloud automatically, reply by voice","One-tap voice calls to frequent contacts","Driving mode turns on automatically with minimal visual distraction","Messages stay in sync with your phone"],
-    note:"适用于支持简信车载版的车型与车机系统", enNote:"For car models and infotainment systems with JianXin for Cars"},
-  keyboard:{title:"简信输入法", enTitle:"JianXin Keyboard",
-    intro:"简信输入法 4.0.1：语音转文字、智能拼写与海量皮肤，打字更快，表达更顺手。已在 iOS / Android 发布。",
-    enIntro:"JianXin Keyboard 4.0.1: voice-to-text, smart spelling and rich themes. Available on iOS and Android.",
-    feats:["语音转文字，长句输入不断句","智能拼写纠错，中英文混输更顺手","海量皮肤与自定义键盘布局","剪贴板与常用语同步，换机不丢失"],
-    enFeats:["Voice-to-text that handles long sentences smoothly","Smart correction for mixed Chinese and English typing","Rich themes and custom keyboard layouts","Clipboard and phrases sync across devices"],
-    note:"版本 4.0.1 · 11-11 发布 · iOS / Android", enNote:"Version 4.0.1 · Released 11-11 · iOS / Android", plat:'android'}
-};
+var EXTRAS = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 </script>
 
 <script>
 /* ============ 页脚内容页 ============ */
-var PAGES = {
-  about:{title:"关于简信", enTitle:"About JianXin",
-    zh:"<p>简信（JianXin）是 jianim.com 旗下的跨平台即时通讯应用，主张「让沟通更简单」。简信，是一个生活方式。</p><h4>全平台覆盖</h4><p>简信支持 Android、iOS、HarmonyOS、Windows、macOS 与 Linux，消息多端实时同步；另有儿童手表版、车载版与文件传输助手网页版，覆盖更多生活场景。</p><h4>核心功能</h4><ul><li>文字、语音、视频通话与群聊</li><li>文件、照片、位置的快速分享</li><li>公众号、小程序、视频号等生态服务</li><li>简信支付与企业简信办公协作</li></ul><p>官网：<a href='https://jianim.com' target='_blank' rel='noopener'>jianim.com</a></p>",
-    en:"<p>JianXin is the cross-platform messaging app from jianim.com, built around one idea: make communication simpler. JianXin is a way of life.</p><h4>Every platform</h4><p>JianXin runs on Android, iOS, HarmonyOS, Windows, macOS and Linux with real-time multi-device sync, plus Kids Watch, Car editions and the File Transfer web edition.</p><h4>Core features</h4><ul><li>Text, voice and video calls, and group chats</li><li>Fast sharing of files, photos and locations</li><li>Official accounts, mini programs and channels</li><li>JianXin Pay and JianXin for Work</li></ul><p>Website: <a href='https://jianim.com' target='_blank' rel='noopener'>jianim.com</a></p>"},
-  security:{title:"简信安全中心", enTitle:"JianXin Security",
-    zh:"<h4>账号保护</h4><ul><li>开启登录设备管理，及时移除不认识的设备</li><li>设置独立支付密码，开启指纹 / 面容支付确认</li><li>收到异地登录提醒时，第一时间修改密码并冻结账号</li></ul><h4>消息与隐私安全</h4><ul><li>消息传输全程加密，请勿向任何人提供验证码</li><li>在「设置 - 隐私」中管理好友验证、朋友圈可见范围</li><li>简信工作人员不会以任何理由索要你的密码</li></ul><h4>遇到问题</h4><p>如发现盗号、诈骗等情况，请通过「客服中心」或 <a href='mailto:help@jianim.com'>help@jianim.com</a> 联系我们，并保留聊天记录作为凭证。</p>",
-    en:"<h4>Account protection</h4><ul><li>Review signed-in devices and remove anything you do not recognize</li><li>Set a separate payment password and confirm payments with fingerprint or face</li><li>If you get an unusual sign-in alert, change your password and freeze the account right away</li></ul><h4>Messaging and privacy</h4><ul><li>Messages are encrypted in transit. Never share verification codes with anyone</li><li>Manage friend requests and Moments visibility under Settings - Privacy</li><li>JianXin staff will never ask for your password</li></ul><h4>Need help?</h4><p>For account theft or fraud, contact us via Support or <a href='mailto:help@jianim.com'>help@jianim.com</a> and keep the chat records as evidence.</p>"},
-  terms:{title:"服务条款", enTitle:"Terms of Service",
-    zh:"<p>欢迎使用简信。本条款是你与简信运营方（jianim.com）之间关于使用简信服务的约定。</p><h4>一、账号</h4><ul><li>你应使用真实信息注册，并妥善保管账号与密码</li><li>账号仅限本人使用，不得出租、出借或转让</li></ul><h4>二、服务使用</h4><ul><li>你应遵守法律法规与《简信使用规范》</li><li>不得利用简信从事违法、侵权或干扰服务正常运行的行为</li></ul><h4>三、知识产权</h4><p>简信的软件、界面与标识等知识产权归运营方所有；你发布内容的相关权利归你所有，你授予简信为提供服务所必需的使用许可。</p><h4>四、条款变更</h4><p>条款更新时我们会在官网与应用内公告，继续使用即视为接受更新后的条款。</p>",
-    en:"<p>Welcome to JianXin. These terms are the agreement between you and the JianXin operator (jianim.com) for using the service.</p><h4>1. Accounts</h4><ul><li>Register with accurate information and keep your account and password safe</li><li>Accounts are personal: do not rent, lend or transfer them</li></ul><h4>2. Using the service</h4><ul><li>Follow applicable laws and the JianXin Usage Rules</li><li>Do not use JianXin for illegal, infringing or service-disrupting activity</li></ul><h4>3. Intellectual property</h4><p>The software, interface and marks of JianXin belong to the operator. You keep the rights to content you publish and grant JianXin the license needed to provide the service.</p><h4>4. Changes</h4><p>Updates will be announced on the website and in the app; continued use means you accept the updated terms.</p>"},
-  rules:{title:"简信使用规范", enTitle:"Usage Rules",
-    zh:"<p>为维护良好的沟通环境，使用简信时请遵守以下规范：</p><ul><li>不得发布违法、暴力、色情、赌博等不良信息</li><li>不得进行诈骗、骚扰、恶意营销或频繁添加陌生人</li><li>不得冒充他人或机构，不得散布谣言与虚假信息</li><li>不得使用外挂、盗版客户端等非官方软件接入简信</li><li>不得侵犯他人的知识产权、隐私权等合法权益</li></ul><p>违反规范的账号可能被限制功能、冻结或封禁；如你认为处理有误，可通过客服中心申诉。</p>",
-    en:"<p>To keep JianXin a good place to communicate, please follow these rules:</p><ul><li>No illegal, violent, pornographic or gambling content</li><li>No fraud, harassment, spam marketing or mass-adding strangers</li><li>No impersonation, rumors or false information</li><li>No unofficial clients, plugins or modified software</li><li>Do not infringe others' intellectual property, privacy or other rights</li></ul><p>Violations may lead to feature limits, freezing or bans. If you believe a decision was wrong, appeal via Support.</p>"},
-  support:{title:"客服中心", enTitle:"Support",
-    zh:"<p>先看看常见问题，或许能直接解决；没有找到答案时，可发邮件至 <a href='mailto:help@jianim.com'>help@jianim.com</a> 联系我们。</p><h4>常见问题</h4><details><summary>收不到短信验证码怎么办？</summary><p>请确认手机信号正常、未拦截陌生短信，并等待 60 秒后重试；连续多次失败请换用语音验证码，或邮件联系客服。</p></details><details><summary>换了新手机，聊天记录还在吗？</summary><p>在旧手机打开「设置 - 通用 - 聊天记录迁移」，与新手机连接同一网络即可迁移；多端同步开启后，新消息会自动同步到所有设备。</p></details><details><summary>账号被冻结了怎么申诉？</summary><p>在登录页点击「账号申诉」，按提示提交资料；也可以发邮件至 <a href='mailto:help@jianim.com'>help@jianim.com</a>，说明账号与情况，客服核实后处理。</p></details><details><summary>如何注销账号？</summary><p>打开「设置 - 账号与安全 - 注销账号」。注销前请先备份重要聊天记录，并解绑支付与第三方服务，注销后数据不可恢复。</p></details>",
-    en:"<p>Start with the FAQ below. If you cannot find an answer, email us at <a href='mailto:help@jianim.com'>help@jianim.com</a>.</p><h4>FAQ</h4><details><summary>I did not receive the SMS code. What can I do?</summary><p>Check your signal and spam filters, wait 60 seconds and retry. After repeated failures, use the voice code option or contact support by email.</p></details><details><summary>Will my chats survive a phone change?</summary><p>On the old phone, open Settings - General - Chat Migration and keep both phones on the same network. With multi-device sync on, new messages sync everywhere automatically.</p></details><details><summary>How do I appeal a frozen account?</summary><p>Tap Account Appeal on the sign-in page and submit the requested information, or email <a href='mailto:help@jianim.com'>help@jianim.com</a> with your account details.</p></details><details><summary>How do I delete my account?</summary><p>Open Settings - Account & Security - Delete Account. Back up important chats and unlink payment and third-party services first; deletion cannot be undone.</p></details>"},
-  privacy:{title:"隐私保护指引", enTitle:"Privacy Guide",
-    zh:"<p>简信重视你的隐私。本指引说明我们如何收集、使用与保护你的个人信息。</p><h4>我们收集的信息</h4><ul><li>账号信息：手机号、昵称、头像，用于注册与登录</li><li>设备信息：设备型号、系统版本，用于保障服务稳定与安全</li><li>你主动提供的内容：聊天中发送的文件、照片等，仅用于完成传输</li></ul><h4>信息的使用</h4><ul><li>仅用于提供、维护与改进简信服务</li><li>不会出售你的个人信息；依法共享时会先获得你的授权</li></ul><h4>你的权利</h4><p>你可以在「设置 - 隐私」中管理权限，随时查询、更正或删除个人信息，也可以注销账号。问题可联系 <a href='mailto:help@jianim.com'>help@jianim.com</a>。</p>",
-    en:"<p>JianXin values your privacy. This guide explains how we collect, use and protect your personal information.</p><h4>What we collect</h4><ul><li>Account info: phone number, nickname and avatar, for registration and sign-in</li><li>Device info: model and OS version, to keep the service stable and secure</li><li>Content you send: files and photos in chats, used only to complete delivery</li></ul><h4>How we use it</h4><ul><li>Only to provide, maintain and improve JianXin</li><li>We never sell your personal information; lawful sharing requires your consent first</li></ul><h4>Your rights</h4><p>Manage permissions under Settings - Privacy, and access, correct or delete your information, or delete your account at any time. Questions: <a href='mailto:help@jianim.com'>help@jianim.com</a>.</p>"}
-};
+var PAGES = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ 界面文案（三语字典：简体为基准，繁体由字表在字符串层生成） ============ */
 var I18N = {
@@ -857,56 +768,22 @@ var PLAT_ICONS = {
   linux:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.9 0-4.6 2.8-4.6 6 0 1.5.3 2.6.6 3.7.2.7.3 1.3.1 2-.2.8-.8 1.4-1.3 2.1-.6.9-1 1.9-.6 2.7.3.7 1.2 1 2.2 1.1.6.1 1.2.3 1.7.7.5.4 1.1.9 2.9.9s2.4-.5 2.9-.9c.5-.4 1.1-.6 1.7-.7 1-.1 1.9-.4 2.2-1.1.4-.8 0-1.8-.6-2.7-.5-.7-1.1-1.3-1.3-2.1-.2-.7-.1-1.3.1-2 .3-1.1.6-2.2.6-3.7 0-3.2-1.7-6-4.6-6Zm-1.8 6.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm3.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM12 11c.7 0 1.5.5 1.5.9s-.7.6-1.5.6-1.5-.2-1.5-.6.8-.9 1.5-.9Z"/></svg>',
   web:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm9.2 5.2v1.6H8.5l1.7 1.7-1.1 1.1-3.4-3.4 3.4-3.4 1.1 1.1-1.7 1.7h3.7Z" transform="scale(-1,1) translate(-24,0)"/></svg>'
 };
-var PLAT_REQ = {
-  android:{ver:'4.2.1', size:'86 MB', sys:'Android 8.0 及以上', enSys:'Android 8.0 or later', date:'2026-11-24', dev:'大部分 Android 手机', enDev:'Most Android phones'},
-  ios:{ver:'4.2.1', size:'—', sys:'iOS 14.0 及以上', enSys:'iOS 14.0 or later', date:'2026-11-24', dev:'iPhone / iPad', enDev:'iPhone / iPad'},
-  harmony:{ver:'4.2.1', size:'82 MB', sys:'HarmonyOS NEXT', enSys:'HarmonyOS NEXT', date:'2026-11-24', dev:'鸿蒙原生设备', enDev:'Native HarmonyOS devices'},
-  windows:{ver:'4.2.1', size:'112 MB', sys:'Windows 10 / 11（64 位）', enSys:'Windows 10 / 11 (64-bit)', date:'2026-11-24', dev:'PC 电脑', enDev:'PC'},
-  macos:{ver:'4.2.1', size:'108 MB', sys:'macOS 11 及以上', enSys:'macOS 11 or later', date:'2026-11-24', dev:'Mac（Intel / Apple Silicon）', enDev:'Mac (Intel / Apple Silicon)'},
-  linux:{ver:'4.2.1', size:'98 MB', sys:'主流发行版 x86_64 / ARM64', enSys:'Major distros, x86_64 / ARM64', date:'2026-11-24', dev:'Linux 电脑', enDev:'Linux PC'},
-  web:{ver:'网页版', size:'无需下载', sys:'Chrome / Edge / Firefox / Safari 最新版', enSys:'Latest Chrome / Edge / Firefox / Safari', date:'2026-11-24', dev:'手机 + 电脑浏览器', enDev:'Phone + desktop browser'}
-};
-var PLAT_FEATS = {
-  android:[['多端同步','手机、电脑消息实时一致，换设备不丢记录'],['语音与视频通话','高清通话，弱网下自动适配画质'],['文件快传','大文件、照片原图快速发送'],['深色模式','夜间使用更护眼，可跟随系统']],
-  ios:[['多端同步','手机、电脑消息实时一致，换设备不丢记录'],['语音与视频通话','高清通话，支持美颜与背景虚化'],['快捷回复','通知栏直接回复，不打断当前操作'],['面容解锁','Face ID 快速解锁应用']],
-  harmony:[['原生适配','针对 HarmonyOS NEXT 原生开发，运行流畅'],['多设备协同','与鸿蒙平板、电脑无缝接续聊天'],['服务卡片','重要消息上桌面卡片，抬手可见'],['隐私保护','应用锁与隐私空间隔离']],
-  windows:[['多窗口聊天','多个会话并排打开，工作沟通不打架'],['文件拖拽发送','文件、图片拖进窗口即可发送'],['截图工具','截图、标注、滚动长截图一气呵成'],['高清语音通话','桌面端高清通话，弱网更稳定']],
-  macos:[['多窗口聊天','多个会话并排打开，工作沟通不打架'],['原生 Apple Silicon','针对 M 系列芯片优化，启动更快'],['深色模式','与系统外观同步，夜间更护眼'],['快捷回复','菜单栏与通知快速回复']],
-  linux:[['多发行版支持','deb / rpm / AppImage 三种安装包'],['多窗口聊天','多个会话并排打开'],['文件拖拽发送','文件、图片拖进窗口即可发送'],['轻量运行','占用低，老设备也能流畅使用']],
-  web:[['无需安装','打开浏览器扫码即可使用'],['手机电脑互传','文件、图片、文字双向传输'],['大文件支持','单个大文件也能稳定传完'],['即用即走','退出登录不留本地记录']]
-};
-var PLAT_FEATS_EN = {
-  android:[['Multi-device sync','Phone and desktop stay in step; switch devices without losing chats'],['Voice & video calls','HD calls that adapt to weak networks'],['Fast file transfer','Large files and full-size photos, sent quickly'],['Dark mode','Easy on the eyes at night, follows your system']],
-  ios:[['Multi-device sync','Phone and desktop stay in step; switch devices without losing chats'],['Voice & video calls','HD calls with beauty filter and background blur'],['Quick replies','Reply right from notifications'],['Face ID unlock','Unlock the app with Face ID']],
-  harmony:[['Native build','Built natively for HarmonyOS NEXT, smooth and fast'],['Cross-device flow','Continue chats across HarmonyOS tablets and PCs'],['Service cards','Key messages on your home screen cards'],['Privacy','App lock and private space separation']],
-  windows:[['Multi-window chats','Open several conversations side by side'],['Drag-and-drop sending','Drop files and images into the window to send'],['Screenshot tool','Capture, annotate and long screenshots in one go'],['HD voice calls','HD desktop calls, steadier on weak networks']],
-  macos:[['Multi-window chats','Open several conversations side by side'],['Native Apple Silicon','Optimized for M-series chips, launches faster'],['Dark mode','Follows system appearance'],['Quick replies','Reply from the menu bar and notifications']],
-  linux:[['Many distros','deb / rpm / AppImage packages'],['Multi-window chats','Open several conversations side by side'],['Drag-and-drop sending','Drop files and images into the window to send'],['Lightweight','Low footprint, smooth on older machines']],
-  web:[['No install','Open the browser and scan to use'],['Phone ↔ computer','Files, images and text both ways'],['Large files','Big single files transfer reliably'],['Leave no trace','Sign out and nothing stays on the device']]
-};
+var PLAT_REQ = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
+var PLAT_FEATS = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
+var PLAT_FEATS_EN = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 /* 各平台专属更新内容：只取本站已有数据——对应平台的功能亮点与更新日志条目，
    不再让 7 个平台共用同一份桌面版日志 */
-var PLAT_NOTES = {
-  android:['多端同步：手机、电脑消息实时一致','高清语音与视频通话，弱网下自动适配画质','大文件、照片原图快速发送','深色模式优化，可跟随系统','修复了已知问题，提升运行流畅度'],
-  ios:['视频通话支持美颜与背景虚化','通知栏快捷回复，不打断当前操作','Face ID 面容解锁应用','文件传输速度提升','修复了已知问题，提升运行流畅度'],
-  harmony:['HarmonyOS NEXT 原生适配，运行流畅','多设备协同：与鸿蒙平板、电脑无缝接续聊天','服务卡片：重要消息上桌面卡片，抬手可见','应用锁与隐私空间隔离','修复了已知问题，提升运行流畅度'],
-  windows:['全新多窗口聊天，多个会话可并排打开','文件拖拽发送，截图工具升级','高清语音通话，弱网下更稳定','修复了已知问题，提升运行流畅度'],
-  macos:['原生 Apple Silicon 适配，启动更快','多窗口聊天，多个会话可并排打开','深色模式与系统外观同步','菜单栏与通知快捷回复','修复了已知问题，提升运行流畅度'],
-  linux:['提供 deb / rpm / AppImage 三种安装包','多窗口聊天，多个会话可并排打开','文件、图片拖进窗口即可发送','轻量运行，老设备也能流畅使用','修复了已知问题，提升运行流畅度'],
-  web:['无需安装，浏览器打开扫码即可使用','手机与电脑间文件、图片、文字双向传输','大文件也能稳定传完','退出登录不留本地记录','随服务端更新，无需手动升级']
-};
-var PLAT_NOTES_EN = {
-  android:['Multi-device sync: phone and desktop stay in step','HD voice and video calls that adapt to weak networks','Large files and full-size photos, sent quickly','Refined dark mode that follows your system','Bug fixes and smoother performance'],
-  ios:['Video calls with beauty filter and background blur','Quick replies right from notifications','Unlock the app with Face ID','Faster file transfers','Bug fixes and smoother performance'],
-  harmony:['Built natively for HarmonyOS NEXT, smooth and fast','Cross-device flow across HarmonyOS tablets and PCs','Key messages on your home screen service cards','App lock and private space separation','Bug fixes and smoother performance'],
-  windows:['Multi-window chats: open several conversations side by side','Drag-and-drop file sending and an upgraded screenshot tool','HD voice calls, more stable on weak networks','Bug fixes and smoother performance'],
-  macos:['Native Apple Silicon build, launches faster','Multi-window chats: open several conversations side by side','Dark mode that follows system appearance','Quick replies from the menu bar and notifications','Bug fixes and smoother performance'],
-  linux:['deb / rpm / AppImage packages included','Multi-window chats: open several conversations side by side','Drop files and images into the window to send','Lightweight, smooth on older machines','Bug fixes and smoother performance'],
-  web:['No install: open the browser and scan to use','Files, images and text between phone and computer, both ways','Large files transfer reliably','Sign out and nothing stays on the device','Updated on the server side, nothing to upgrade manually']
-};
+var PLAT_NOTES = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
+var PLAT_NOTES_EN = {}; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 function platNotes(key){
   var n=isEn()?PLAT_NOTES_EN[key]:PLAT_NOTES[key];
-  if(!n) n=isEn()?LOGS[0].en:LOGS[0].zh;
+  if(!n){
+    /* 内置版本说明已随去兜底删除：取本平台最新一条更新日志，没有则取最新一条 */
+    var l0=null;
+    for(var i=0;i<LOGS.length;i++){ if(LOGS[i].plat===key || ((key==='windows'||key==='macos') && LOGS[i].plat==='windows')){ l0=LOGS[i]; break; } }
+    if(!l0) l0=LOGS[0];
+    n=l0?(isEn()?l0.en:l0.zh):[];
+  }
   return locale==='tw' ? n.map(s2t) : n.slice();
 }
 /* 本平台历史版本：取自完整更新日志 LOGS（已有数据），当前平台相关的条目排在前面 */
@@ -919,55 +796,13 @@ function platHistory(key){
   return rel.concat(rest);
 }
 /* 20 个产品的核心能力（与 PRODUCTS 同序） */
-var PFEATS = [
-  [['扫码支付','出示付款码或扫商家码，秒速完成支付'],['收款码','个人与商户收款码，语音播报到账'],['账单明细','每笔收支有记录，可按月导出']],
-  [['图文发布','图文、视频内容发布与排版工具'],['粉丝互动','留言、私信与粉丝数据一站管理'],['菜单服务','自定义菜单直达服务与小程序']],
-  [['无需安装','点开即用，用完即走不占空间'],['丰富场景','生活服务、电商、出行全覆盖'],['快速接入','注册、开发、审核全流程线上完成']],
-  [['作品管理','短视频发布、编辑与数据复盘'],['直播工具','开播、互动与直播数据分析'],['创作者成长','流量扶持与成长等级体系']],
-  [['打开即玩','无需下载安装，点开就玩'],['好友排行','与好友比拼成绩与排行榜'],['快速发布','开发者快速发布与变现']],
-  [['零门槛开店','注册即可开店，上架商品简单'],['订单管理','订单、物流、售后一站处理'],['营销工具','优惠券、满减与经营数据']],
-  [['表情投稿','上传自制表情包，通过审核即可上架'],['打赏分成','用户打赏与下载分成，收益透明'],['数据统计','下载量与使用量实时查看']],
-  [['搜索直达','用户搜索品牌、商品直达你的服务'],['多形态接入','公众号、小程序、商品均可接入'],['效果数据','曝光、点击与转化数据可查']],
-  [['封面定制','上传设计稿，生成专属红包封面'],['批量发放','面向粉丝、客户批量发放封面'],['节日营销','节日活动模板，仪式感拉满']],
-  [['智能问答','基于知识库的自动问答回复'],['多轮对话','理解上下文，连续对话不中断'],['人工转接','复杂问题无缝转人工客服']],
-  [['技术问答','开发问题发帖，社区与官方共同答疑'],['经验分享','接入案例与最佳实践沉淀'],['版本动态','平台更新与公告第一时间同步']],
-  [['服务选购','开发、设计、运营服务在线选购'],['交易保障','平台担保交易，交付有保障'],['服务商入驻','认证入驻，展示案例与评价']],
-  [['组织通讯录','企业组织架构与通讯录同步'],['审批日程','审批、会议、日程一站式办公'],['安全管理','企业级权限与数据安全管理']],
-  [['体系课程','从入门到进阶的完整课程路径'],['实战项目','配套实战项目，学完就能上手'],['认证考试','通过考核获得官方认证']],
-  [['设计规范','界面、配色、版式官方规范'],['组件素材','图标、组件与模板素材下载'],['一致性体验','多端产品体验保持统一']],
-  [['能力开放','账号、消息、支付等 API 开放'],['接入文档','完整的接入指南与 API 参考'],['沙箱测试','测试环境齐全，上线更稳妥']],
-  [['统一协议','手表、车载、家居统一接入协议'],['消息互通','硬件设备与手机端消息实时互通'],['设备管理','设备绑定、状态与固件管理']],
-  [['多场景投放','朋友圈、公众号、小程序多场景'],['精准定向','按人群、地域、兴趣定向投放'],['效果衡量','曝光、点击、转化全链路数据']],
-  [['快速开始','十分钟跑通第一个接入示例'],['API 参考','全量接口说明与错误码查询'],['全文搜索','文档支持关键词全文检索']],
-  [['自助查询','账号、支付、功能问题自助解答'],['人工客服','在线客服与邮件支持'],['问题反馈','提交反馈并跟踪处理进度']]
-];
-var PFEATS_EN = [
-  [['Scan to pay','Show your code or scan a merchant code, done in seconds'],['Collection codes','Personal and merchant codes with voice payment alerts'],['Bill history','Every transaction recorded, exportable by month']],
-  [['Publishing','Article and video publishing with layout tools'],['Follower engagement','Comments, messages and follower analytics in one place'],['Service menus','Custom menus that jump straight to services and mini programs']],
-  [['No install','Tap and use, nothing stored on the device'],['Every scenario','Daily services, shopping and travel covered'],['Fast onboarding','Register, build and review, all online']],
-  [['Content management','Publish, edit and review short videos with analytics'],['Live tools','Go live, interact and analyze live data'],['Creator growth','Traffic support and a creator level system']],
-  [['Instant play','No download, tap and play'],['Friend leaderboards','Compete with friends on scores and rankings'],['Fast publishing','Publish and monetize quickly as a developer']],
-  [['Zero-barrier stores','Register and start selling right away'],['Order management','Orders, shipping and after-sales in one place'],['Marketing tools','Coupons, discounts and business insights']],
-  [['Sticker submission','Upload your stickers and get listed after review'],['Tips & sharing','Tips and download revenue, transparently shared'],['Statistics','Downloads and usage in real time']],
-  [['Search direct','Users reach your service straight from search'],['Many formats','Accounts, mini programs and products can all connect'],['Performance data','Impressions, clicks and conversions tracked']],
-  [['Custom covers','Upload artwork to create your own red packet covers'],['Bulk distribution','Send covers to fans and customers in bulk'],['Festival marketing','Festival campaign templates with ceremony']],
-  [['Smart Q&A','Automatic answers powered by your knowledge base'],['Multi-turn dialogue','Understands context across a conversation'],['Human handoff','Complex issues pass seamlessly to human agents']],
-  [['Tech Q&A','Ask development questions, answered by community and officials'],['Shared experience','Integration cases and best practices collected'],['Release news','Platform updates and announcements as they happen']],
-  [['Buy services','Development, design and operations services online'],['Protected transactions','Platform-escrowed payments, delivery guaranteed'],['Provider onboarding','Verified onboarding with cases and reviews']],
-  [['Org directory','Company structure and directory sync'],['Approvals & calendar','Approvals, meetings and calendars in one workplace'],['Security management','Enterprise-grade permissions and data security']],
-  [['Course paths','A full path from basics to advanced topics'],['Hands-on projects','Practical projects so skills stick'],['Certification','Pass the exam for official certification']],
-  [['Design guidelines','Official specs for UI, color and layout'],['Components & assets','Icons, components and templates to download'],['Consistent experience','One experience across every platform']],
-  [['Open capabilities','Account, messaging and payment APIs'],['Integration docs','Complete guides and API references'],['Sandbox testing','A full test environment for safer launches']],
-  [['Unified protocol','One protocol for watches, cars and home devices'],['Message sync','Hardware and phone messages in real time'],['Device management','Binding, status and firmware management']],
-  [['Many placements','Moments, accounts and mini programs'],['Precise targeting','Target by audience, region and interests'],['Measurable results','Impressions, clicks and conversions end to end']],
-  [['Quick start','Run your first integration in ten minutes'],['API reference','Full interface docs and error code lookup'],['Full-text search','Search all docs by keyword']],
-  [['Self-service answers','Account, payment and feature questions answered'],['Human support','Online support and email support'],['Feedback tracking','Submit feedback and follow its progress']]
-];
+var PFEATS = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
+var PFEATS_EN = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
 /* ============ API 取数层（管理平台接口 → 页面数据） ============
-   官网内容优先从「简信管理平台」的公开 API 读取，接口基址为
-   https://api.jianim.com（Render 上的 jianxin-admin 服务）；接口不可达时
-   保留下方内置数据，页面照常可用。
+   官网全部内容只从「简信管理平台」的公开 API 读取，不再保留任何内置
+   数据兜底：接口基址为 https://api.jianim.com（Render 上的 jianxin-admin
+   服务）；接口不可达时页面显示加载失败（可重试），不展示本地数据。
    接口协议：GET /api/home、/api/releases、/api/faqs、/api/platforms/:key、
    /api/pages/:key、/api/products、/api/extras → {ok:true, data}，公开读取
    无需密钥。 */
@@ -981,7 +816,7 @@ var routeFetched={};
 /* 最近一次成功同步时 API 实际下发的条目集合（平台键已归一为正式键）。
    后台下线（取消发布）的条目不会出现在 API 响应里，也就不在这个集合内；
    首页入口与对应里页按集合收口（见 applyVisibility 与各 build 函数）。
-   null = 尚未同步成功，此时沿用内置数据全量展示（接口不可达时的既有兜底）。 */
+   null = 尚未同步成功；同步成功前页面不渲染任何内容（加载状态），不展示本地数据。 */
 var API_PLAT_KEYS=null;
 var API_EXTRA_KEYS=null;
 
@@ -1008,7 +843,7 @@ function apiPath(action, args){
 function escT(s){ return escHtml(s==null?'':String(s)); }
 function apiFetch(base, action, args){
   var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-  /* 免费实例冷启动可能要几十秒，超时放宽到 30 秒；页面先用内置数据渲染，不阻塞阅读 */
+  /* 免费实例冷启动可能要几十秒，超时放宽到 30 秒；等待期间页面显示加载状态 */
   var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 30000) : null;
   return fetch(base+apiPath(action, args), {
     method:'GET',
@@ -1043,9 +878,10 @@ function enHeadline(zh){
 }
 function applyPlatform(p){
   if(!p || !p.key) return;
-  /* API 若下发别名键（如 harmonyos / iOS），先归一到站内正式键再合并数据 */
+  /* API 若下发别名键（如 harmonyos / iOS），先归一到站内正式键再合并数据；
+     内置数据已删除，不能再用 PLAT[正式键] 是否存在来决定用哪个键 */
   var canonKey=canonicalPlatKey(p.key);
-  var key=PLAT[canonKey] ? canonKey : p.key, prev=PLAT[key]||{};
+  var key=canonKey, prev=PLAT[key]||{};
   var hasVer = p.version && /^\d/.test(p.version);
   var noteZh = hasVer ? ('版本 '+p.version+(p.size&&p.size!=='—'?' · 大小 '+p.size:'')+' · '+(p.sysReq||'')+' · jianim.com') : (prev.note||'jianim.com');
   var noteEn = hasVer ? ('Version '+p.version+(p.size&&p.size!=='—'?' · '+p.size:'')+' · '+(p.sysReqEn||p.sysReq||'')+' · jianim.com') : (prev.enNote||'jianim.com');
@@ -1148,7 +984,7 @@ function updatePlatLabels(){
 /* ---- 下线收口：首页入口严格按 API 下发集合显示 ----
    平台圆钮与特色版本入口是静态 HTML，数据合并只会改文案、不会增删按钮，
    所以后台下线后必须在这里按集合显隐：集合里没有的按钮隐藏。
-   尚未同步成功（集合为 null）时不动，保留内置数据兜底展示。 */
+   仅在同步成功后调用；同步成功前页面整体处于加载状态，不展示入口。 */
 function applyVisibility(){
   document.querySelectorAll('.plat').forEach(function(b){
     var key=canonicalPlatKey(b.getAttribute('data-key'));
@@ -1169,9 +1005,16 @@ function offlineHTML(nameHtml){
     +'<section class="sp-sec"><button class="log-go" type="button" data-action="home">'+L('返回首页','Back to home')+'</button></section>';
 }
 /* ---- 全量同步：首页数据 + 更新日志 + FAQ ---- */
+/* 首页 API 取数状态 UI：loading 显示加载、fail 显示失败+重试、ok 恢复正常展示 */
+function setApiUi(state){
+  document.body.classList.toggle('api-loading', state==='loading');
+  document.body.classList.toggle('api-fail', state==='fail');
+  if(state==='loading'){ $('newsList').innerHTML=apiLoadingHTML(false); $('prodGrid').innerHTML=''; }
+  else if(state==='fail'){ $('newsList').innerHTML=apiErrorHTML(false,'retry-api'); $('prodGrid').innerHTML=''; }
+}
 function syncFromApi(){
   if(apiSyncing) return;
-  apiSyncing=true; apiState='loading';
+  apiSyncing=true; apiState='loading'; setApiUi('loading');
   apiCall('apiGetHome', {}).then(function(home){
     if(!home || typeof home!=='object') throw new Error('empty home');
     applyHome(home);
@@ -1181,16 +1024,22 @@ function syncFromApi(){
     ];
     return Promise.all(jobs);
   }).then(function(){
-    apiState='ok'; apiSyncing=false;
+    apiState='ok'; apiSyncing=false; setApiUi('ok');
     applyI18nTexts(); renderNews(); buildProducts(); updatePlatLabels(); applyVisibility();
-    if(currentRoute) renderRoute();
+    if(currentRoute){
+      renderRoute();
+      var rk=currentRoute.type+':'+currentRoute.key;
+      if(!routeFetched[rk]){ routeFetched[rk]=1; refreshRouteData(currentRoute.type, currentRoute.key); }
+    }
   }, function(){
-    apiState='fail'; apiSyncing=false;
+    apiState='fail'; apiSyncing=false; setApiUi('fail');
+    if(currentRoute) renderRoute();
   });
 }
 /* ---- 里页按需取数：打开里页时向 API 拉该页最新数据 ---- */
 function refreshRouteData(type, key){
   if(apiState!=='ok') return;
+  var rk=type+':'+key;
   var done=function(){
     if(currentRoute && currentRoute.type===type && String(currentRoute.key)===String(key)){
       var st=$('subpage').scrollTop;
@@ -1198,19 +1047,20 @@ function refreshRouteData(type, key){
       $('subpage').scrollTop=st;
     }
   };
+  var fail=function(){ routeFailed[rk]=1; done(); };
   if(type==='download'){
-    apiCall('apiGetPlatform', {key:key}).then(function(d){ if(d) applyPlatform(d); done(); }, function(){});
+    apiCall('apiGetPlatform', {key:key}).then(function(d){ if(d) applyPlatform(d); done(); }, fail);
   } else if(type==='page' && key==='changelog'){
-    apiCall('apiListReleases', {}).then(function(d){ if(d) applyReleases(d.releases); done(); }, function(){});
+    apiCall('apiListReleases', {}).then(function(d){ if(d) applyReleases(d.releases); done(); }, fail);
   } else if(type==='page'){
     apiCall('apiGetPage', {key:key}).then(function(d){
       if(d) applyPage(d);
       if(key==='support'){
         apiCall('apiListFaqs', {}).then(function(f){ if(f && f.faqs) API_FAQS=f.faqs; done(); }, function(){ done(); });
       } else done();
-    }, function(){});
+    }, fail);
   } else if(type==='product'){
-    apiCall('apiListProducts', {}).then(function(d){ if(d) applyProducts(d.products); done(); }, function(){});
+    apiCall('apiListProducts', {}).then(function(d){ if(d) applyProducts(d.products); done(); }, fail);
   } else if(type==='extra'){
     apiCall('apiListExtras', {}).then(function(d){
       if(d && d.extras){
@@ -1221,7 +1071,7 @@ function refreshRouteData(type, key){
         applyVisibility();
       }
       done();
-    }, function(){});
+    }, fail);
   }
 }
 
@@ -1232,6 +1082,10 @@ function refreshRouteData(type, key){
    harmonyos → harmony、iOS → ios、HarmonyOS → harmony、mac → macos 等。 */
 var PLAT_ALIASES={harmonyos:'harmony','harmony-os':'harmony',harmonys:'harmony',
   mac:'macos',osx:'macos','mac-os':'macos',win:'windows',iphone:'ios',ipad:'ios'};
+/* 下线页展示名（静态文案，不依赖接口数据）：里页按 API 集合判定下线时用 */
+var PLAT_LABEL={android:{zh:'Android',en:'Android'},ios:{zh:'iOS',en:'iOS'},harmony:{zh:'HarmonyOS',en:'HarmonyOS'},windows:{zh:'Windows',en:'Windows'},macos:{zh:'macOS',en:'macOS'},linux:{zh:'Linux',en:'Linux'},web:{zh:'文件传输助手',en:'File Transfer'}};
+var EXTRA_LABEL={watch:{zh:'儿童手表版',en:'Kids Watch'},car:{zh:'车载版',en:'For Cars'},keyboard:{zh:'简信输入法',en:'JianXin Keyboard'}};
+var routeFailed={}; /* 里页按需取数失败的路由（type:key），用于显示重试 */
 function canonicalPlatKey(raw){
   if(raw==null) return raw;
   var k=String(raw).trim().replace(/\/+$/,'').toLowerCase();
@@ -1322,11 +1176,11 @@ function downloadNotesFor(key){
   var lines=[];
   var notes=platNotes(key);
   if(isEn()){
-    lines=['JianXin '+(PLAT_REQ[key].ver||'4.2.1')+' — '+d.file+' edition','Official download: jianim.com','','Release notes:'];
+    lines=['JianXin '+(PLAT_REQ[key].ver||'—')+' — '+d.file+' edition','Official download: jianim.com','','Release notes:'];
     notes.forEach(function(x){ lines.push('- '+x); });
     lines.push('', platField(d,'note'));
   } else {
-    lines=['简信 '+(PLAT_REQ[key].ver||'4.2.1')+' — '+d.file+' 版','官方下载：jianim.com','','更新内容：'];
+    lines=['简信 '+(PLAT_REQ[key].ver||'—')+' — '+d.file+' 版','官方下载：jianim.com','','更新内容：'];
     notes.forEach(function(x){ lines.push('- '+x); });
     lines.push('', platField(d,'note'));
     if(locale==='tw') lines=lines.map(s2t);
@@ -1371,7 +1225,8 @@ function openRoute(type, key){
   var b=$('spBackTop'); if(b) b.focus();
   /* 里页按需取数：每个里页首次打开时向 API 拉一次最新数据 */
   var rk=currentRoute.type+':'+currentRoute.key;
-  if(!routeFetched[rk]){ routeFetched[rk]=1; refreshRouteData(currentRoute.type, currentRoute.key); }
+  /* 未同步成功时不拉取里页数据，待同步成功后由 syncFromApi 补拉一次 */
+  if(!routeFetched[rk] && apiState==='ok'){ routeFetched[rk]=1; refreshRouteData(currentRoute.type, currentRoute.key); }
 }
 function closeSub(){
   currentRoute=null;
@@ -1381,9 +1236,33 @@ function closeSub(){
   if(lastFocus && lastFocus.focus) lastFocus.focus();
   lastFocus=null;
 }
+function routeDataReady(r){
+  if(r.type==='download') return !!PLAT[r.key] || (API_PLAT_KEYS && !API_PLAT_KEYS[r.key]);
+  if(r.type==='product') return !!PRODUCTS[parseInt(r.key,10)];
+  if(r.type==='extra') return !!EXTRAS[r.key] || (API_EXTRA_KEYS && !API_EXTRA_KEYS[r.key]);
+  if(r.type==='page') return r.key==='changelog' ? true : !!PAGES[r.key];
+  return true;
+}
+/* 里页加载 / 失败占位（dark 用于白底里页；action 为重试动作名） */
+function apiLoadingHTML(dark){ return '<div class="api-status'+(dark?' api-status-dark':'')+'"><span class="spin"></span>'+L('正在加载…','Loading…')+'</div>'; }
+function apiErrorHTML(dark, action){ return '<div class="api-status'+(dark?' api-status-dark':'')+'"><p>'+L('内容加载失败，请检查网络后重试。','Content failed to load. Check your connection and try again.')+'</p><button class="btn-retry" type="button" data-action="'+action+'">'+L('重新加载','Retry')+'</button></div>'; }
 function renderRoute(){
   if(!currentRoute) return;
   var r=currentRoute, html='';
+  if(apiState!=='ok'){
+    html = apiState==='fail' ? apiErrorHTML(true,'retry-api') : apiLoadingHTML(true);
+    $('spMain').innerHTML=html;
+    syncShellText(); onRouteRendered(); $('subpage').scrollTop=0; return;
+  }
+  var rk=r.type+':'+r.key;
+  if(routeFailed[rk]){
+    $('spMain').innerHTML=apiErrorHTML(true,'retry-route');
+    syncShellText(); onRouteRendered(); $('subpage').scrollTop=0; return;
+  }
+  if(!routeDataReady(r)){
+    $('spMain').innerHTML=apiLoadingHTML(true);
+    syncShellText(); onRouteRendered(); $('subpage').scrollTop=0; return;
+  }
   if(r.type==='download') html=buildDownloadPage(r.key);
   else if(r.type==='product') html=buildProductPage(parseInt(r.key,10));
   else if(r.type==='extra') html=buildExtraPage(r.key);
@@ -1447,11 +1326,12 @@ function mockHTML(key){
 }
 function buildDownloadPage(key){
   key=canonicalPlatKey(key); /* 别名直达（harmonyos / iOS）先归一，再查平台数据 */
+  /* 后台已下线（同步成功且 API 未下发该平台）：只显示下线说明，不再提供下载；
+     下线判定在查数据之前，平台数据为空时也不应走到 404 */
+  if(API_PLAT_KEYS && !API_PLAT_KEYS[key]){ var lb=PLAT_LABEL[key]||{zh:key,en:key}; return offlineHTML(escT(L(lb.zh, lb.en))); }
   var d=PLAT[key]; if(!d) return '<div class="page-title"><h1>404</h1></div>';
-  /* 后台已下线（同步成功且 API 未下发该平台）：只显示下线说明，不再提供下载 */
-  if(API_PLAT_KEYS && !API_PLAT_KEYS[key]) return offlineHTML(escT(d.apiName||d.file||key));
-  var req=PLAT_REQ[key];
-  var feats=isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key];
+  var req=PLAT_REQ[key]||{};
+  var feats=(isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key])||[];
   if(locale==='tw') feats=feats.map(function(f){ return [s2t(f[0]), s2t(f[1])]; });
   var notes=platNotes(key);
   var isWeb=(key==='web');
@@ -1592,9 +1472,10 @@ var EXTRA_STYLE = {
   keyboard:{bg:'linear-gradient(140deg,#22b573,#12995a)', plat:'android'}
 };
 function buildExtraPage(key){
+  /* 后台已下线（同步成功且 API 未下发该特色版本）：只显示下线说明；
+     下线判定在查数据之前，特色版本数据为空时也不应走到 404 */
+  if(API_EXTRA_KEYS && !API_EXTRA_KEYS[key]){ var lb=EXTRA_LABEL[key]||{zh:key,en:key}; return offlineHTML(escT(L(lb.zh, lb.en))); }
   var e=EXTRAS[key]; if(!e) return '<div class="page-title"><h1>404</h1></div>';
-  /* 后台已下线（同步成功且 API 未下发该特色版本）：只显示下线说明 */
-  if(API_EXTRA_KEYS && !API_EXTRA_KEYS[key]) return offlineHTML(escT(L(e.title, e.enTitle)));
   var st=EXTRA_STYLE[key]||EXTRA_STYLE.keyboard;
   var feats=isEn()?e.enFeats:(locale==='tw'?e.feats.map(s2t):e.feats);
   var html='<section class="extra-hero" style="background:'+st.bg+'"><h1>'+escT(L(e.title, e.enTitle))+'</h1><p>'+escT(L(e.intro, e.enIntro))+'</p>'
@@ -1722,6 +1603,8 @@ document.addEventListener('click', function(e){
         if(act==='copy' && currentRoute && currentRoute.type==='download'){ copyLinkFor(currentRoute.key); return; }
         if(act==='notes' && currentRoute && currentRoute.type==='download'){ downloadNotesFor(currentRoute.key); return; }
         if(act==='scroll-feats'){ var f=$('spFeats'); if(f) f.scrollIntoView({behavior:'smooth'}); return; }
+        if(act==='retry-api'){ setApiUi('loading'); syncFromApi(); return; }
+        if(act==='retry-route'){ if(currentRoute){ var rk=currentRoute.type+':'+currentRoute.key; delete routeFailed[rk]; renderRoute(); refreshRouteData(currentRoute.type, currentRoute.key); } return; }
       }
     }
     t=t.parentNode;
@@ -1994,9 +1877,9 @@ document.addEventListener('click', function(e){
 }, true);
 
 /* ============ 初始化 ============ */
-renderNews();
-buildProducts();
+applyI18nTexts();
 syncShellText();
+setApiUi('loading');
 var _initRoute=parseHash();
 if(!_initRoute){
   /* 直接打开 /download/<平台> 路径式地址时：转成站内 hash 路由打开对应下载页，
@@ -2011,7 +1894,8 @@ if(!_initRoute){
   }
 }
 if(_initRoute) openRoute(_initRoute.type, _initRoute.key);
-/* API 取数：先用内置数据渲染，再异步从管理平台 API 同步并替换 */
+/* API 取数：全部内容只从管理平台 API 读取，无本地兜底；同步成功后渲染，
+   失败则显示加载失败（可重试） */
 syncFromApi();
 </script>
 </body>
