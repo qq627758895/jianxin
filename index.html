@@ -204,6 +204,16 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-qr-row{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .dl-qr-row .qr{width:120px;height:120px}
 .dl-qr-row p{margin:0;font-size:13px;color:#888;max-width:180px;text-align:left;line-height:1.6}
+.dl-variants{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl-variants a{border:1px solid #bfe9d2;background:#eafaf1;color:#07884a;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600}
+.dl-variants a:hover{background:#d8f5e5}
+.dl-variant-note{margin:10px auto 0;font-size:12.5px;color:#999;line-height:1.6;max-width:520px;text-align:center}
+.hist-table{width:100%;border-collapse:collapse;font-size:14px}
+.hist-table th,.hist-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top}
+.hist-table th{color:#888;font-weight:500;white-space:nowrap}
+.hist-table tr:last-child th,.hist-table tr:last-child td{border-bottom:0}
+.hist-table .hist-cur{color:#07884a;font-weight:700;white-space:nowrap}
+.pkg-note{margin:12px 0 0;font-size:13px;color:#999;line-height:1.7}
 .mock-wrap{display:flex;justify-content:center;padding:26px 10px 4px}
 .mock-window{width:520px;max-width:92vw;background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.08);overflow:hidden;text-align:left}
 .mock-bar{display:flex;align-items:center;gap:6px;background:#f5f5f5;padding:9px 12px;border-bottom:1px solid #eee}
@@ -824,7 +834,7 @@ var PLAT_REQ = {
   windows:{ver:'4.2.1', size:'112 MB', sys:'Windows 10 / 11（64 位）', enSys:'Windows 10 / 11 (64-bit)', date:'2026-11-24', dev:'PC 电脑', enDev:'PC'},
   macos:{ver:'4.2.1', size:'108 MB', sys:'macOS 11 及以上', enSys:'macOS 11 or later', date:'2026-11-24', dev:'Mac（Intel / Apple Silicon）', enDev:'Mac (Intel / Apple Silicon)'},
   linux:{ver:'4.2.1', size:'98 MB', sys:'主流发行版 x86_64 / ARM64', enSys:'Major distros, x86_64 / ARM64', date:'2026-11-24', dev:'Linux 电脑', enDev:'Linux PC'},
-  web:{ver:'网页版', size:'无需下载', sys:'主流浏览器最新版', enSys:'Latest major browsers', date:'—', dev:'手机 + 电脑浏览器', enDev:'Phone + desktop browser'}
+  web:{ver:'网页版', size:'无需下载', sys:'Chrome / Edge / Firefox / Safari 最新版', enSys:'Latest Chrome / Edge / Firefox / Safari', date:'2026-11-24', dev:'手机 + 电脑浏览器', enDev:'Phone + desktop browser'}
 };
 var PLAT_FEATS = {
   android:[['多端同步','手机、电脑消息实时一致，换设备不丢记录'],['语音与视频通话','高清通话，弱网下自动适配画质'],['文件快传','大文件、照片原图快速发送'],['深色模式','夜间使用更护眼，可跟随系统']],
@@ -844,6 +854,40 @@ var PLAT_FEATS_EN = {
   linux:[['Many distros','deb / rpm / AppImage packages'],['Multi-window chats','Open several conversations side by side'],['Drag-and-drop sending','Drop files and images into the window to send'],['Lightweight','Low footprint, smooth on older machines']],
   web:[['No install','Open the browser and scan to use'],['Phone ↔ computer','Files, images and text both ways'],['Large files','Big single files transfer reliably'],['Leave no trace','Sign out and nothing stays on the device']]
 };
+/* 各平台专属更新内容：只取本站已有数据——对应平台的功能亮点与更新日志条目，
+   不再让 7 个平台共用同一份桌面版日志 */
+var PLAT_NOTES = {
+  android:['多端同步：手机、电脑消息实时一致','高清语音与视频通话，弱网下自动适配画质','大文件、照片原图快速发送','深色模式优化，可跟随系统','修复了已知问题，提升运行流畅度'],
+  ios:['视频通话支持美颜与背景虚化','通知栏快捷回复，不打断当前操作','Face ID 面容解锁应用','文件传输速度提升','修复了已知问题，提升运行流畅度'],
+  harmony:['HarmonyOS NEXT 原生适配，运行流畅','多设备协同：与鸿蒙平板、电脑无缝接续聊天','服务卡片：重要消息上桌面卡片，抬手可见','应用锁与隐私空间隔离','修复了已知问题，提升运行流畅度'],
+  windows:['全新多窗口聊天，多个会话可并排打开','文件拖拽发送，截图工具升级','高清语音通话，弱网下更稳定','修复了已知问题，提升运行流畅度'],
+  macos:['原生 Apple Silicon 适配，启动更快','多窗口聊天，多个会话可并排打开','深色模式与系统外观同步','菜单栏与通知快捷回复','修复了已知问题，提升运行流畅度'],
+  linux:['提供 deb / rpm / AppImage 三种安装包','多窗口聊天，多个会话可并排打开','文件、图片拖进窗口即可发送','轻量运行，老设备也能流畅使用','修复了已知问题，提升运行流畅度'],
+  web:['无需安装，浏览器打开扫码即可使用','手机与电脑间文件、图片、文字双向传输','大文件也能稳定传完','退出登录不留本地记录','随服务端更新，无需手动升级']
+};
+var PLAT_NOTES_EN = {
+  android:['Multi-device sync: phone and desktop stay in step','HD voice and video calls that adapt to weak networks','Large files and full-size photos, sent quickly','Refined dark mode that follows your system','Bug fixes and smoother performance'],
+  ios:['Video calls with beauty filter and background blur','Quick replies right from notifications','Unlock the app with Face ID','Faster file transfers','Bug fixes and smoother performance'],
+  harmony:['Built natively for HarmonyOS NEXT, smooth and fast','Cross-device flow across HarmonyOS tablets and PCs','Key messages on your home screen service cards','App lock and private space separation','Bug fixes and smoother performance'],
+  windows:['Multi-window chats: open several conversations side by side','Drag-and-drop file sending and an upgraded screenshot tool','HD voice calls, more stable on weak networks','Bug fixes and smoother performance'],
+  macos:['Native Apple Silicon build, launches faster','Multi-window chats: open several conversations side by side','Dark mode that follows system appearance','Quick replies from the menu bar and notifications','Bug fixes and smoother performance'],
+  linux:['deb / rpm / AppImage packages included','Multi-window chats: open several conversations side by side','Drop files and images into the window to send','Lightweight, smooth on older machines','Bug fixes and smoother performance'],
+  web:['No install: open the browser and scan to use','Files, images and text between phone and computer, both ways','Large files transfer reliably','Sign out and nothing stays on the device','Updated on the server side, nothing to upgrade manually']
+};
+function platNotes(key){
+  var n=isEn()?PLAT_NOTES_EN[key]:PLAT_NOTES[key];
+  if(!n) n=isEn()?LOGS[0].en:LOGS[0].zh;
+  return locale==='tw' ? n.map(s2t) : n.slice();
+}
+/* 本平台历史版本：取自完整更新日志 LOGS（已有数据），当前平台相关的条目排在前面 */
+function platHistory(key){
+  var rel=[], rest=[];
+  LOGS.forEach(function(log){
+    var hit = log.plat===key || ((key==='windows'||key==='macos') && log.plat==='windows');
+    (hit?rel:rest).push(log);
+  });
+  return rel.concat(rest);
+}
 /* 20 个产品的核心能力（与 PRODUCTS 同序） */
 var PFEATS = [
   [['扫码支付','出示付款码或扫商家码，秒速完成支付'],['收款码','个人与商户收款码，语音播报到账'],['账单明细','每笔收支有记录，可按月导出']],
@@ -1103,7 +1147,8 @@ function refreshRouteData(type, key){
 function platUrl(key){
   if(PLAT_URLS[key]) return PLAT_URLS[key];
   if(key==='web') return 'https://web.jianim.com';
-  return 'https://jianim.com/download/'+key;
+  /* 无 API 下发地址时走站内路由（#/download/<平台>），避免 /download/<平台> 直链 404 */
+  return 'https://jianim.com/#/download/'+key;
 }
 function platField(d, key){
   if(isEn()){
@@ -1150,20 +1195,21 @@ function copyLinkFor(key){
 function downloadNotesFor(key){
   var d=PLAT[key]; if(!d) return;
   var lines=[];
+  var notes=platNotes(key);
   if(isEn()){
-    lines=['JianXin 4.2.1 — '+d.file+' edition','Official download: jianim.com','','Release notes (4.2.1, 11-24):'];
-    LOGS[0].en.forEach(function(x){ lines.push('- '+x); });
+    lines=['JianXin '+(PLAT_REQ[key].ver||'4.2.1')+' — '+d.file+' edition','Official download: jianim.com','','Release notes:'];
+    notes.forEach(function(x){ lines.push('- '+x); });
     lines.push('', platField(d,'note'));
   } else {
-    lines=['简信 4.2.1 — '+d.file+' 版','官方下载：jianim.com','','更新内容（4.2.1 · 11-24）：'];
-    LOGS[0].zh.forEach(function(x){ lines.push('- '+x); });
+    lines=['简信 '+(PLAT_REQ[key].ver||'4.2.1')+' — '+d.file+' 版','官方下载：jianim.com','','更新内容：'];
+    notes.forEach(function(x){ lines.push('- '+x); });
     lines.push('', platField(d,'note'));
     if(locale==='tw') lines=lines.map(s2t);
   }
   var blob=new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
   var url=URL.createObjectURL(blob);
   var a=document.createElement('a');
-  a.href=url; a.download='JianXin-4.2.1-'+d.file+'-release-notes.txt';
+  a.href=url; a.download='JianXin-'+(PLAT_REQ[key].ver||'4.2.1')+'-'+d.file+'-release-notes.txt';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
   toastMsg(isEn()?I18N_EN.dlDone:'已下载版本说明，安装包请从 jianim.com 官方获取');
@@ -1241,7 +1287,21 @@ function mockHTML(key){
       +'<div class="mock-file"><i>'+L('表','S')+'</i>'+L('通讯录备份.csv','contacts-backup.csv')+'<small>1.2 MB</small></div></div></div>';
   }
   if(key==='android'||key==='ios'||key==='harmony'){
-    return '<div class="mock-wrap"><div class="mock-phone"><div class="scr"><b>'+L('简信','JianXin')+'</b>'+chat
+    var mchat=chat;
+    if(key==='ios'){
+      mchat='<div class="bub l">'+L('照片原图发你了','Sent the full-size photo')+'</div>'
+        +'<div class="bub r">'+L('收到，通知栏就直接回你了','Got it — replied right from the notification')+'</div>'
+        +'<div class="bub l">'+L('晚上视频，美颜记得开','Video tonight, beauty filter on')+'</div>';
+    } else if(key==='harmony'){
+      mchat='<div class="bub l">'+L('在平板上接着聊吧','Continue this chat on the tablet')+'</div>'
+        +'<div class="bub r">'+L('好，鸿蒙多设备接续真方便','Sure — HarmonyOS device flow is handy')+'</div>'
+        +'<div class="bub l">'+L('重要消息我放桌面卡片了','Pinned the key message to a home card')+'</div>';
+    } else if(key==='android'){
+      mchat='<div class="bub l">'+L('大文件发你了，原图未压缩','Sent the big file, original quality')+'</div>'
+        +'<div class="bub r">'+L('收到，深色模式看着真舒服','Got it — dark mode looks great')+'</div>'
+        +'<div class="bub l">'+L('电脑上也同步了','Synced on the computer too')+'</div>';
+    }
+    return '<div class="mock-wrap"><div class="mock-phone"><div class="scr"><b>'+L('简信','JianXin')+'</b>'+mchat
       +'<div class="bub r">'+L('好的','OK')+'</div></div></div></div>';
   }
   return '<div class="mock-wrap"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><b>'+L('简信','JianXin')+' '+escT(PLAT_REQ[key].ver)+'</b></div>'
@@ -1253,34 +1313,91 @@ function buildDownloadPage(key){
   var req=PLAT_REQ[key];
   var feats=isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key];
   if(locale==='tw') feats=feats.map(function(f){ return [s2t(f[0]), s2t(f[1])]; });
-  var notes=isEn()?LOGS[0].en:(locale==='tw'?LOGS[0].zh.map(s2t):LOGS[0].zh);
+  var notes=platNotes(key);
   var isWeb=(key==='web');
+  var isMobile=(key==='android'||key==='ios'||key==='harmony');
+  var url=platUrl(key);
+  /* 分包 / 分架构入口：格式与架构取自已有平台说明；现有数据没有各分包的独立
+     地址，入口统一指向本平台官方下载页，不编造单独的安装包链接 */
+  var variants=[];
+  if(key==='android') variants=[L('64 位版','64-bit'), L('32 位版','32-bit')];
+  else if(key==='macos') variants=[L('Apple Silicon 版','Apple Silicon'), L('Intel 版','Intel')];
+  else if(key==='linux') variants=['.deb','.rpm','AppImage'];
+  var variantHTML='';
+  if(variants.length){
+    variantHTML='<div class="dl-variants">'
+      + variants.map(function(v){ return '<a href="'+escT(url)+'" target="_blank" rel="noopener">'+escT(v)+'</a>'; }).join('')
+      +'</div><p class="dl-variant-note">'+L('以上入口均前往本平台官方下载页，由下载页按你的设备提供对应安装包；官网现有数据未提供各分包的独立地址与校验值。','Each entry opens this platform\u2019s official download page, which serves the right package for your device. Separate per-package URLs and checksums are not part of the current site data.')+'</p>';
+  }
+  /* 二维码文案按设备类型区分：桌面版扫码是打开本页在电脑上继续，不再写「下载到手机」 */
+  var qrText;
+  if(isWeb) qrText=L('手机打开简信扫一扫，即可在浏览器中使用文件传输助手。','Open JianXin on your phone and scan to use File Transfer in the browser.');
+  else if(isMobile) qrText=L('用手机扫一扫二维码，直接下载到手机；也可以复制链接到手机浏览器打开。','Scan with your phone to download, or copy the link and open it on your phone.');
+  else qrText=L('当前在电脑上：直接点上方按钮即可下载安装。用手机扫码打开的是本页，方便在手机上查看版本信息。','On a computer? Just use the download button above. Scanning with a phone opens this page, handy for checking version info on the go.');
+  /* 安装 / 使用步骤：按设备类型给已有流程，不涉及虚构步骤 */
+  var steps;
+  if(isWeb){
+    steps=isEn()
+      ? [['Open web.jianim.com','Type web.jianim.com in your desktop browser'],['Scan to sign in','Open JianXin on your phone and scan the QR code on the page'],['Start transferring','Pick files on either side; they arrive on the other in seconds']]
+      : [['打开 web.jianim.com','在电脑浏览器地址栏输入 web.jianim.com'],['扫码登录','用手机简信扫一扫页面上的二维码登录'],['开始互传','在手机或电脑上选文件，对方立即收到']];
+  } else if(isMobile){
+    steps=isEn()
+      ? [['Scan or tap download','Scan the QR code on this page, or tap the download button'],['Follow the system prompts','Allow the install if your system asks, then finish setup'],['Sign in and sync','Sign in with your account; chats sync across devices automatically']]
+      : [['扫码或点下载','扫描本页二维码，或点击上方下载按钮'],['按系统提示安装','如系统询问是否允许安装，确认后完成安装'],['登录并同步','用你的账号登录，聊天记录自动多端同步']];
+  } else {
+    steps=isEn()
+      ? [['Download the installer','Use the download button above on this computer'],['Run the installer','Open the downloaded file and follow the setup prompts'],['Sign in and sync','Sign in with your account; chats sync across devices automatically']]
+      : [['下载安装包','在本台电脑上点击上方按钮下载'],['运行安装','打开下载好的文件，按提示完成安装'],['登录并同步','用你的账号登录，聊天记录自动多端同步']];
+  }
+  if(locale==='tw') steps=steps.map(function(s){ return [s2t(s[0]), s2t(s[1])]; });
+  /* 历史版本：来自完整更新日志的已有条目 */
+  var hist=platHistory(key);
+  var histHTML=hist.map(function(log){
+    var hit = log.plat===key || ((key==='windows'||key==='macos') && log.plat==='windows');
+    var firstNote=(isEn()?log.en:log.zh)[0]||'';
+    if(locale==='tw') firstNote=s2t(firstNote);
+    return '<tr><th>'+escT(log.v)+(hit?' <span class="hist-cur">'+L('· 本平台','· This platform')+'</span>':'')+'</th><td>'+escT(log.date)+'</td><td>'+escT(firstNote)+'</td></tr>';
+  }).join('');
+  var sizeCell = req.size==='—'
+    ? L('以官方下载页显示为准（现有数据未提供）','See the official download page (not in current site data)')
+    : escT(req.size);
   var html='<section class="dl-hero">'
     +'<div class="dl-tile">'+PLAT_ICONS[key]+'</div>'
     +'<h1>'+escT(platField(d,'title'))+'</h1>'
     +'<p class="dl-sub">'+escT(platField(d,'desc'))+'</p>'
     +'<div class="dl-chips"><span>'+L('版本','Version')+' '+escT(req.ver)+'</span><span>'+escT(req.date)+'</span><span>'+escT(L(req.sys, req.enSys))+'</span></div>'
     +'<div class="dl-actions2">'
-    +'<a class="btn btn-primary" href="'+escT(platUrl(key))+'" target="_blank" rel="noopener">'+escT(platField(d,'primary'))+'</a>'
+    +'<a class="btn btn-primary" href="'+escT(url)+'" target="_blank" rel="noopener">'+escT(platField(d,'primary'))+'</a>'
     +(isWeb?'':'<button class="btn btn-ghost" type="button" data-action="notes">'+L('下载版本说明 (.txt)', I18N_EN.dlNotes)+'</button>')
     +'</div>'
-    +'<div class="dl-qr-row"><div class="qr" aria-label="QR"></div><p>'+(isWeb?L('手机打开简信扫一扫，即可在浏览器中使用文件传输助手。','Open JianXin on your phone and scan to use File Transfer in the browser.'):L('用手机扫一扫二维码，直接下载到手机；也可以复制链接到手机浏览器打开。','Scan with your phone to download, or copy the link and open it on your phone.'))+'<br><button class="link-btn" type="button" data-action="copy">'+L('复制下载链接','Copy download link')+'</button></p></div>'
+    + variantHTML
+    +'<div class="dl-qr-row"><div class="qr" aria-label="QR"></div><p>'+qrText+'<br><button class="link-btn" type="button" data-action="copy">'+L('复制下载链接','Copy download link')+'</button></p></div>'
     + mockHTML(key)
     +'</section>'
     +'<section class="sp-sec"><h2>'+L('功能亮点','Highlights')+'</h2><div class="feat-grid">'
     + feats.map(function(f){ return '<div class="feat-cell"><b>'+escT(f[0])+'</b><p>'+escT(f[1])+'</p></div>'; }).join('')
     +'</div></section>'
+    +'<section class="sp-sec"><h2>'+(isWeb?L('使用步骤','How to use'):L('安装步骤','Install steps'))+'</h2><div class="steps">'
+    + steps.map(function(s,i){ return '<div class="step"><i>'+(i+1)+'</i><b>'+escT(s[0])+'</b><p>'+escT(s[1])+'</p></div>'; }).join('')
+    +'</div></section>'
     +'<section class="sp-sec"><h2>'+L('版本信息','Version info')+'</h2><table class="req-table">'
     +'<tr><th>'+L('版本号','Version')+'</th><td>'+escT(req.ver)+'</td></tr>'
-    +'<tr><th>'+L('安装包大小','Size')+'</th><td>'+escT(req.size)+'</td></tr>'
+    +'<tr><th>'+L('安装包大小','Size')+'</th><td>'+sizeCell+'</td></tr>'
     +'<tr><th>'+L('系统要求','Requires')+'</th><td>'+escT(L(req.sys, req.enSys))+'</td></tr>'
     +'<tr><th>'+L('适用设备','Devices')+'</th><td>'+escT(L(req.dev, req.enDev))+'</td></tr>'
     +'<tr><th>'+L('发布日期','Released')+'</th><td>'+escT(req.date)+'</td></tr>'
-    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(platUrl(key))+'" target="_blank" rel="noopener" style="color:#07a854">'+escT(platUrl(key))+'</a></td></tr>'
-    +'</table></section>'
+    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(url)+'" target="_blank" rel="noopener" style="color:#07a854">'+escT(url)+'</a></td></tr>'
+    +'</table>'
+    +(isWeb
+      ? '<p class="pkg-note">'+L('支持的浏览器：Chrome、Edge、Firefox、Safari 最新版。单个文件大小与格式限制以网页版页面内的实时提示为准，官网现有数据未提供固定数值。','Supported browsers: latest Chrome, Edge, Firefox and Safari. Per-file size and format limits follow the live notice shown inside the web app; no fixed values are part of the current site data.')+'</p>'
+      : '<p class="pkg-note">'+L('安装包文件名与校验值（MD5 / SHA）现有数据未提供，请以官方下载页显示为准；请勿从非官方渠道下载。','Installer file names and checksums (MD5 / SHA) are not part of the current site data — rely on the official download page, and do not download from unofficial sources.')+'</p>')
+    +'</section>'
     +'<section class="sp-sec"><h2>'+L('最新更新内容','Latest changes')+' · '+escT(req.ver)+'</h2><ul class="notes">'
     + notes.map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
     +'</ul><button class="link-btn" type="button" data-route="page:changelog">'+L('查看全部更新日志 →','See all release notes →')+'</button></section>'
+    +'<section class="sp-sec"><h2>'+L('历史版本','Version history')+'</h2><table class="hist-table">'
+    + histHTML
+    +'</table><button class="link-btn" type="button" data-route="page:changelog">'+L('查看完整更新日志 →','Full release notes →')+'</button></section>'
     +'<section class="sp-sec"><h2>'+L('其他平台','Other platforms')+'</h2><div class="rel-chips">'
     + Object.keys(PLAT).filter(function(k){ return k!==key; }).map(function(k){
         return '<button type="button" data-route="download:'+k+'">'+escT(L(PLAT[k].file+' 版', PLAT[k].file))+'</button>';
