@@ -63,7 +63,7 @@ button{font-family:inherit;cursor:pointer}
 /* 原站 .banner__logo：默认 154×48，≥1440 时 180×56，≤760 时 141×44 */
 .logo-wrap{text-align:center;padding:0}
 .logo{display:inline-flex;align-items:center;gap:10px}
-.logo-mark{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
+.logo-mark{height:46px;width:auto;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
 .logo-text{font-size:41px;font-weight:600;letter-spacing:.04em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
 .slogan{margin:14px 0 0;font-size:15px;letter-spacing:.22em;opacity:.88;font-weight:300}
 .slogan-en{font-size:12px;letter-spacing:.18em;opacity:.65;margin-top:6px;text-transform:uppercase}
@@ -423,7 +423,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 /* ===== 响应式：对齐原站断点（1440 / 1176 / 1044 / 930 / 760 / 600 / 580 / 414） ===== */
 @media(min-width:1440px){
-  .logo-mark{width:54px;height:54px}
+  .logo-mark{height:54px}
   .logo-text{font-size:46px}
   .logo{gap:12px}
   .news,.divider{width:500px}
@@ -449,7 +449,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 }
 @media(max-width:760px){
   .logo-text{font-size:36px}
-  .logo-mark{width:40px;height:40px}
+  .logo-mark{height:40px}
   .logo{gap:8px}
   .news,.divider{width:364px}
   .news{font-size:15px}
@@ -493,7 +493,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   <div class="hero-inner">
     <div class="logo-wrap">
       <div class="logo" aria-label="简信">
-        <img class="logo-mark" src="/app-icon.png" alt="">
+        <img class="logo-mark" src="/logo-j-white.png" alt="">
         <span class="logo-text" data-i18n="brand">简信</span>
       </div>
     </div>
