@@ -25,6 +25,8 @@ body{
   color:var(--text);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  overflow-wrap:break-word;
 }
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
@@ -73,7 +75,8 @@ button{font-family:inherit;cursor:pointer}
   background:none;border:0;text-align:left;font-family:inherit;
 }
 .news-item:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.7)}
-.news-item .date{font-size:inherit;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:16px}
+.news-item>span:first-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.news-item .date{font-size:inherit;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:16px;flex-shrink:0}
 .more{display:inline-block;margin-top:16px;font-size:inherit;padding:0;background:none;border:0;color:#fff;font-family:inherit}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -198,7 +201,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-hero h1{margin:0;font-size:26px;line-height:1.3}
 .dl-hero .dl-sub{margin:10px auto 0;color:#666;font-size:15px;line-height:1.6;max-width:560px}
 .dl-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.dl-chips span{background:#f2f7f4;color:#3d7a57;border-radius:999px;padding:5px 12px;font-size:12.5px}
+.dl-chips span{background:#f2f7f4;color:#3d7a57;border-radius:999px;padding:5px 12px;font-size:12.5px;max-width:100%;overflow-wrap:anywhere;word-break:break-word;text-align:center}
 .dl-actions2{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .dl-actions2 .btn{min-width:200px}
 .dl-qr-row{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
@@ -208,11 +211,12 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-variants a{border:1px solid #bfe9d2;background:#eafaf1;color:#07884a;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600}
 .dl-variants a:hover{background:#d8f5e5}
 .dl-variant-note{margin:10px auto 0;font-size:12.5px;color:#999;line-height:1.6;max-width:520px;text-align:center}
-.hist-table{width:100%;border-collapse:collapse;font-size:14px}
-.hist-table th,.hist-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top}
-.hist-table th{color:#888;font-weight:500;white-space:nowrap}
+.hist-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14px}
+.hist-table th,.hist-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.hist-table th{color:#888;font-weight:500;white-space:normal;width:36%}
+.hist-table td{overflow-wrap:anywhere;word-break:break-word}
 .hist-table tr:last-child th,.hist-table tr:last-child td{border-bottom:0}
-.hist-table .hist-cur{color:#07884a;font-weight:700;white-space:nowrap}
+.hist-table .hist-cur{color:#07884a;font-weight:700;white-space:normal}
 .pkg-note{margin:12px 0 0;font-size:13px;color:#999;line-height:1.7}
 .mock-wrap{display:flex;justify-content:center;padding:26px 10px 4px}
 .mock-window{width:520px;max-width:92vw;background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.08);overflow:hidden;text-align:left}
@@ -235,15 +239,16 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .mock-file{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #f2f2f2;font-size:13px;color:#444}
 .mock-file i{width:30px;height:30px;border-radius:8px;background:#eafaf1;color:#07884a;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex-shrink:0}
 .mock-file small{margin-left:auto;color:#aaa}
-.sp-sec{background:#fff;border-radius:16px;padding:22px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.sp-sec h2{margin:0 0 14px;font-size:19px}
+.sp-sec{background:#fff;border-radius:16px;padding:22px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);min-width:0;max-width:100%}
+.sp-sec h2{margin:0 0 14px;font-size:19px;overflow-wrap:anywhere}
 .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .feat-cell{border:1px solid #f0f0f0;border-radius:12px;padding:14px}
 .feat-cell b{display:block;font-size:14.5px;margin-bottom:5px;color:#191919}
 .feat-cell p{margin:0;font-size:13px;color:#777;line-height:1.6}
-.req-table{width:100%;border-collapse:collapse;font-size:14px}
-.req-table th,.req-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top}
-.req-table th{width:96px;color:#888;font-weight:500;white-space:nowrap}
+.req-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14px}
+.req-table th,.req-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.req-table th{width:96px;color:#888;font-weight:500;white-space:normal}
+.req-table td a{overflow-wrap:anywhere;word-break:break-all}
 .req-table tr:last-child th,.req-table tr:last-child td{border-bottom:0}
 .sp-sec ul.notes{margin:0;padding-left:20px;line-height:1.8;color:#444;font-size:14.5px}
 .link-btn{background:none;border:0;color:#07a854;font-size:14.5px;font-weight:600;padding:6px 2px;font-family:inherit}
@@ -303,9 +308,9 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 /* 更新日志页 */
 .log-block{background:#fff;border-radius:16px;padding:20px 22px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .log-block .log-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.log-block .log-top strong{font-size:16.5px}
-.log-block .log-date{font-size:13px;color:#999}
-.log-block ul{margin:10px 0 12px;padding-left:20px;line-height:1.8;color:#444;font-size:14.5px}
+.log-block .log-top strong{font-size:16.5px;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.log-block .log-date{font-size:13px;color:#999;flex-shrink:0;white-space:nowrap}
+.log-block ul{margin:10px 0 12px;padding-left:20px;line-height:1.8;color:#444;font-size:14.5px;overflow-wrap:anywhere;word-break:break-word}
 .page-title{padding:26px 4px 4px}
 .page-title h1{margin:0;font-size:25px}
 .page-title p{margin:8px 0 0;color:#777;font-size:14.5px;line-height:1.6}
@@ -327,6 +332,30 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .sp-brand span{display:none}
   .dl-actions2 .btn{width:100%}
   .dl-qr-row p{text-align:center}
+  .sp-main{padding:0 12px 24px}
+  .sp-sec{padding:18px 16px}
+  /* 历史版本：手机端三列改纵向堆叠——版本号一行、日期一行、更新说明在下，
+     长版本名（如 for Windows / Mac）和英文长句都可换行，不再撑出屏幕 */
+  .hist-table,.hist-table tbody,.hist-table tr,.hist-table th,.hist-table td{display:block;width:100%}
+  .hist-table tr{padding:12px 0 10px;border-bottom:1px solid #f2f2f2}
+  .hist-table tr:last-child{border-bottom:0;padding-bottom:2px}
+  .hist-table th,.hist-table td{border-bottom:0;padding:0;width:auto}
+  .hist-table th{font-size:15px;line-height:1.5;color:#191919;font-weight:600;margin-bottom:2px}
+  .hist-table .hist-cur{white-space:normal}
+  .hist-table td:nth-child(2){font-size:12.5px;color:#999;line-height:1.5;margin-bottom:4px}
+  .hist-table td:nth-child(3){font-size:13.5px;color:#555;line-height:1.65}
+  /* 版本信息表同样堆叠，长下载地址在框内换行 */
+  .req-table,.req-table tbody,.req-table tr,.req-table th,.req-table td{display:block;width:100%}
+  .req-table tr{padding:10px 0;border-bottom:1px solid #f2f2f2}
+  .req-table tr:last-child{border-bottom:0;padding-bottom:2px}
+  .req-table th,.req-table td{border-bottom:0;padding:0}
+  .req-table th{width:auto;font-size:12.5px;margin-bottom:3px}
+  .req-table td{font-size:14px;line-height:1.6}
+  /* 更新日志页：版本标题与日期上下排，说明文字可换行 */
+  .log-block{padding:16px}
+  .log-block .log-top{flex-direction:column;align-items:flex-start;gap:2px}
+  .log-block ul{font-size:14px}
+  .page-title{padding:20px 2px 2px}
 }
 
 /* ===== 节点模式（内页节点级检视） ===== */
