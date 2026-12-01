@@ -370,41 +370,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .np-tabs{margin-left:0}
 }
 
-/* ===== API 数据状态 ===== */
-.api-pill{
-  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;
-  font-size:12px;color:#fff;line-height:1;white-space:nowrap;
-}
-.api-dot{width:8px;height:8px;border-radius:50%;background:#ffd34d;flex-shrink:0;display:inline-block}
-.api-dot.ok{background:#8dffb0}
-.api-dot.fail{background:#ff9d97}
-.api-dot.loading{background:#ffd34d;animation:apiPulse 1s ease-in-out infinite}
-@keyframes apiPulse{50%{opacity:.35}}
-.api-bar{background:var(--bg);padding:2px 20px 0}
-.api-bar-inner{
-  max-width:1020px;margin:0 auto;background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:12px;
-  padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  box-shadow:0 1px 3px rgba(0,0,0,.04);text-align:left;
-}
-.api-bar-inner .api-dot{width:10px;height:10px}
-.api-bar-inner .api-dot.ok{background:#07c160}
-.api-bar-inner .api-dot.fail{background:#e64340}
-.api-text{flex:1;min-width:200px}
-.api-text strong{display:block;font-size:13.5px;color:#191919}
-.api-text span{display:block;font-size:12px;color:#999;margin-top:2px;line-height:1.5;word-break:break-all}
-.api-bar-inner button{
-  min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;font-family:inherit;flex-shrink:0;
-}
-.api-resync{background:#07c160;color:#fff;border:0}
-.api-resync:hover{background:#06ad56}
-.api-resync[disabled]{opacity:.55}
-.api-logbtn{background:#f5f5f5;color:#333;border:1px solid #e7e7e7}
-.api-log{max-width:1020px;margin:8px auto 0;background:#191919;color:#d7f5e3;border-radius:12px;padding:12px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.9;overflow-x:auto}
-.api-log div{white-space:nowrap}
-.api-log .bad{color:#ff9d97}
-@media(max-width:760px){ .api-pill{margin-right:auto} }
-
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
   background:#191919;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;
@@ -478,7 +443,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 <section class="hero">
   <div class="topbar">
     <div class="domain">JIANIM.COM &nbsp;·&nbsp; <b data-i18n="siteName">简信官网</b></div>
-    <span class="api-pill" id="apiPill"><span class="api-dot loading" id="apiPillDot"></span><span id="apiPillText">正在从 API 同步</span></span>
     <button class="lang-btn active" data-locale="zh">简体中文</button><span class="sep">|</span>
     <button class="lang-btn" data-locale="tw">繁體中文</button><span class="sep">|</span>
     <button class="lang-btn" data-locale="en">English</button>
@@ -555,20 +519,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   <div class="products-inner">
     <div class="prod-grid" id="prodGrid"></div>
   </div>
-</section>
-
-<!-- API 数据状态 -->
-<section class="api-bar" aria-label="API 数据状态">
-  <div class="api-bar-inner">
-    <span class="api-dot loading" id="apiDot"></span>
-    <div class="api-text">
-      <strong id="apiTitle">正在从 API 同步数据…</strong>
-      <span id="apiMeta">正在请求 api.jianim.com 接口 /api/home · /api/releases · /api/faqs</span>
-    </div>
-    <button type="button" class="api-resync" id="apiResync">重新同步</button>
-    <button type="button" class="api-logbtn" id="apiLogToggle" aria-expanded="false">接口明细</button>
-  </div>
-  <div class="api-log" id="apiLog" hidden></div>
 </section>
 
 <footer>
@@ -943,7 +893,7 @@ var PFEATS_EN = [
 /* ============ API 取数层（管理平台接口 → 页面数据） ============
    官网内容优先从「简信管理平台」的公开 API 读取，接口基址为
    https://api.jianim.com（Render 上的 jianxin-admin 服务）；接口不可达时
-   保留下方内置数据，页面照常可用，并在状态条里如实标注当前数据来源。
+   保留下方内置数据，页面照常可用。
    接口协议：GET /api/home、/api/releases、/api/faqs、/api/platforms/:key、
    /api/pages/:key、/api/products、/api/extras → {ok:true, data}，公开读取
    无需密钥。 */
@@ -951,9 +901,6 @@ var API_BASE='https://api.jianim.com';
 var apiEndpoint=null;          /* 已验证可用的端点 */
 var apiState='idle';           /* idle | loading | ok | fail */
 var apiSyncing=false;
-var apiLastSync=null;
-var apiLastMs=0;
-var apiCallLog=[];             /* {action, ok, ms, ep} */
 var PLAT_URLS={};              /* API 下发的下载地址，优先于内置规则 */
 var API_FAQS=null;             /* API 下发的 FAQ 列表 */
 var routeFetched={};
@@ -975,10 +922,6 @@ function apiPath(action, args){
     case 'apiGetSite': return '/api/site';
   }
   return '/api/home';
-}
-function apiShortEp(ep){
-  if(!ep) return '—';
-  try{ var u=new URL(ep); return u.host+u.pathname.replace(/\/$/,''); }catch(e){ return ep; }
 }
 /* API 下发的文本字段进 HTML 模板前一律转义；仅文档正文（管理平台维护的
    HTML）按原样渲染，其余标题/描述/特性/日志等都走 escT。 */
@@ -1004,24 +947,15 @@ function apiFetch(base, action, args){
   }, function(err){ if(timer) clearTimeout(timer); throw err; });
 }
 function apiCall(action, args){
-  var t0=Date.now();
   var eps = apiEndpoint ? [apiEndpoint] : apiCandidates();
   function attempt(i){
     if(i>=eps.length) return Promise.reject(new Error('no endpoint'));
     return apiFetch(eps[i], action, args).then(function(data){
       apiEndpoint=eps[i];
-      apiCallLog.push({action:'GET '+apiPath(action, args), ok:true, ms:Date.now()-t0, ep:eps[i]});
-      if(apiCallLog.length>20) apiCallLog.shift();
-      renderApiLog();
       return data;
     }, function(){ return attempt(i+1); });
   }
-  return attempt(0).then(function(data){ return data; }, function(err){
-    apiCallLog.push({action:'GET '+apiPath(action, args), ok:false, ms:Date.now()-t0, ep:eps[eps.length-1]||''});
-    if(apiCallLog.length>20) apiCallLog.shift();
-    renderApiLog();
-    throw err;
-  });
+  return attempt(0);
 }
 /* ---- API 数据 → 页面数据结构 ---- */
 function enHeadline(zh){
@@ -1117,49 +1051,10 @@ function updatePlatLabels(){
     if(last && label) last.textContent=label;
   });
 }
-/* ---- 状态条 / 明细 ---- */
-function renderApiStatus(){
-  var dot=$('apiDot'), pillDot=$('apiPillDot'), pillText=$('apiPillText'),
-      title=$('apiTitle'), meta=$('apiMeta'), btn=$('apiResync'), logBtn=$('apiLogToggle');
-  if(!dot || !title) return;
-  var stateCls = apiState==='ok' ? 'ok' : (apiState==='fail' ? 'fail' : 'loading');
-  dot.className='api-dot '+stateCls;
-  if(pillDot) pillDot.className='api-dot '+stateCls;
-  if(btn){ btn.disabled=apiSyncing; btn.textContent=L('重新同步','Resync'); }
-  if(logBtn) logBtn.textContent=L('接口明细','API calls');
-  if(apiState==='loading'){
-    if(pillText) pillText.textContent=L('正在从 API 同步','Syncing from API');
-    title.textContent=L('正在从 API 同步数据…','Syncing data from the API…');
-    meta.textContent=L('正在请求 api.jianim.com 接口 /api/home · /api/releases · /api/faqs','Requesting api.jianim.com /api/home · /api/releases · /api/faqs');
-  } else if(apiState==='ok'){
-    var ts=apiLastSync ? apiLastSync.toLocaleTimeString() : '';
-    if(pillText) pillText.textContent=L('数据来自 API','Live from API');
-    title.textContent=L('数据来源：管理平台 API（实时取数）','Data source: Admin API (fetched live)');
-    meta.textContent=L('接口 '+apiShortEp(apiEndpoint)+' · 同步于 '+ts+' · 耗时 '+apiLastMs+' ms · 在管理平台修改并发布后，点「重新同步」或刷新页面即可更新',
-      'Endpoint '+apiShortEp(apiEndpoint)+' · Synced at '+ts+' · '+apiLastMs+' ms · After publishing changes in the admin console, resync or reload to update');
-  } else if(apiState==='fail'){
-    if(pillText) pillText.textContent=L('本地数据','Local data');
-    title.textContent=L('API 暂不可达，当前显示内置数据','API unreachable — showing built-in data');
-    meta.textContent=L('已尝试接口 '+apiShortEp(apiCandidates()[0])+'，未得到响应。页面功能不受影响；接口恢复后点「重新同步」即可切换为 API 数据',
-      'Tried '+apiShortEp(apiCandidates()[0])+' with no response. The page still works; resync once the API is back');
-  } else {
-    if(pillText) pillText.textContent=L('准备同步','Ready');
-    title.textContent=L('官网数据由管理平台 API 提供','Site data is served by the Admin API');
-    meta.textContent='';
-  }
-}
-function renderApiLog(){
-  var box=$('apiLog'); if(!box || box.hidden) return;
-  if(!apiCallLog.length){ box.innerHTML='<div>'+L('暂无调用记录','No calls yet')+'</div>'; return; }
-  box.innerHTML=apiCallLog.slice().reverse().map(function(r){
-    return '<div class="'+(r.ok?'':'bad')+'">'+(r.ok?'✓':'✗')+' '+escHtml(r.action)+' · '+r.ms+' ms · '+escHtml(apiShortEp(r.ep))+'</div>';
-  }).join('');
-}
 /* ---- 全量同步：首页数据 + 更新日志 + FAQ ---- */
-function syncFromApi(manual){
+function syncFromApi(){
   if(apiSyncing) return;
-  apiSyncing=true; apiState='loading'; renderApiStatus();
-  var t0=Date.now();
+  apiSyncing=true; apiState='loading';
   apiCall('apiGetHome', {}).then(function(home){
     if(!home || typeof home!=='object') throw new Error('empty home');
     applyHome(home);
@@ -1169,14 +1064,11 @@ function syncFromApi(manual){
     ];
     return Promise.all(jobs);
   }).then(function(){
-    apiState='ok'; apiLastSync=new Date(); apiLastMs=Date.now()-t0; apiSyncing=false;
+    apiState='ok'; apiSyncing=false;
     applyI18nTexts(); renderNews(); buildProducts(); updatePlatLabels();
     if(currentRoute) renderRoute();
-    renderApiStatus();
-    if(manual) toastMsg(L('已从 API 同步最新数据','Synced the latest data from the API'));
   }, function(){
-    apiState='fail'; apiSyncing=false; renderApiStatus();
-    if(manual) toastMsg(L('API 暂不可达，当前显示内置数据','API unreachable — showing built-in data'));
+    apiState='fail'; apiSyncing=false;
   });
 }
 /* ---- 里页按需取数：打开里页时向 API 拉该页最新数据 ---- */
@@ -1525,7 +1417,6 @@ function setLocale(next){
   /* 动态区按新语言重渲染；打开中的下载面板/弹窗同步重渲染 */
   renderNews();
   buildProducts();
-  renderApiStatus();
   if(currentRoute) renderRoute();
   toastMsg(next==='en' ? 'Switched to English' : (next==='tw' ? '已切换为繁体中文' : '已切换为简体中文'));
 }
@@ -1835,18 +1726,10 @@ document.addEventListener('click', function(e){
 renderNews();
 buildProducts();
 syncShellText();
-renderApiStatus();
 var _initRoute=parseHash();
 if(_initRoute) openRoute(_initRoute.type, _initRoute.key);
 /* API 取数：先用内置数据渲染，再异步从管理平台 API 同步并替换 */
-$('apiResync').addEventListener('click', function(){ routeFetched={}; syncFromApi(true); });
-$('apiLogToggle').addEventListener('click', function(){
-  var box=$('apiLog');
-  box.hidden=!box.hidden;
-  this.setAttribute('aria-expanded', box.hidden?'false':'true');
-  renderApiLog();
-});
-syncFromApi(false);
+syncFromApi();
 </script>
 </body>
 </html>
