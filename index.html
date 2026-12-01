@@ -63,7 +63,7 @@ button{font-family:inherit;cursor:pointer}
 /* 原站 .banner__logo：默认 154×48，≥1440 时 180×56，≤760 时 141×44 */
 .logo-wrap{text-align:center;padding:0}
 .logo{display:inline-flex;align-items:center;gap:10px}
-.logo-mark{width:58px;height:42px;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
+.logo-mark{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.08))}
 .logo-text{font-size:41px;font-weight:600;letter-spacing:.04em;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.04)}
 .slogan{margin:14px 0 0;font-size:15px;letter-spacing:.22em;opacity:.88;font-weight:300}
 .slogan-en{font-size:12px;letter-spacing:.18em;opacity:.65;margin-top:6px;text-transform:uppercase}
@@ -423,7 +423,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 /* ===== 响应式：对齐原站断点（1440 / 1176 / 1044 / 930 / 760 / 600 / 580 / 414） ===== */
 @media(min-width:1440px){
-  .logo-mark{width:66px;height:48px}
+  .logo-mark{width:54px;height:54px}
   .logo-text{font-size:46px}
   .logo{gap:12px}
   .news,.divider{width:500px}
@@ -449,7 +449,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 }
 @media(max-width:760px){
   .logo-text{font-size:36px}
-  .logo-mark{width:50px;height:36px}
+  .logo-mark{width:40px;height:40px}
   .logo{gap:8px}
   .news,.divider{width:364px}
   .news{font-size:15px}
@@ -493,12 +493,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   <div class="hero-inner">
     <div class="logo-wrap">
       <div class="logo" aria-label="简信">
-        <svg class="logo-mark" viewBox="0 0 100 72" fill="none" aria-hidden="true">
-          <path d="M38 4C20.3 4 6 16.6 6 32.1c0 5.6 1.9 10.8 5.1 15.1L8 62l15.8-7.6c4.3 1.8 9.1 2.8 14.2 2.8 1.2 0 2.4-.06 3.6-.17C40.6 53.6 40 50.4 40 47.1 40 29.9 56.8 16 77.5 16c1.9 0 3.7.13 5.5.38C77.2 8.9 58.7 4 38 4Z" fill="white"/>
-          <circle cx="26" cy="29" r="4" fill="#1db26a"/><circle cx="48" cy="29" r="4" fill="#1db26a"/>
-          <path d="M94 47.1c0 13.2-12.6 23.9-28.1 23.9-4 0-7.8-.7-11.2-2L44 74l2.4-8.6C42.7 60.4 40.6 54 40.6 47.1 40.6 33.9 53.2 23.2 68.7 23.2S94 33.9 94 47.1Z" fill="white" stroke="rgba(0,0,0,.04)"/>
-          <circle cx="59" cy="44" r="3.4" fill="#1db26a"/><circle cx="78" cy="44" r="3.4" fill="#1db26a"/>
-        </svg>
+        <img class="logo-mark" src="/app-icon.png" alt="">
         <span class="logo-text" data-i18n="brand">简信</span>
       </div>
     </div>
