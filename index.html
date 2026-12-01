@@ -563,7 +563,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
     <span class="api-dot loading" id="apiDot"></span>
     <div class="api-text">
       <strong id="apiTitle">正在从 API 同步数据…</strong>
-      <span id="apiMeta">正在请求管理平台接口 apiGetHome / apiListReleases / apiListFaqs</span>
+      <span id="apiMeta">正在请求 api.jianim.com 接口 /api/home · /api/releases · /api/faqs</span>
     </div>
     <button type="button" class="api-resync" id="apiResync">重新同步</button>
     <button type="button" class="api-logbtn" id="apiLogToggle" aria-expanded="false">接口明细</button>
@@ -941,12 +941,13 @@ var PFEATS_EN = [
 ];
 
 /* ============ API 取数层（管理平台接口 → 页面数据） ============
-   官网内容优先从「简信管理平台」的公开 API 读取（与管理平台同源部署时，
-   接口地址为相邻空间的 actions 端点）；接口不可达时保留下方内置数据，
-   页面照常可用，并在状态条里如实标注当前数据来源。
-   接口协议：POST {action, args, actionCallId} → {data}，与管理平台一致。
-   端点只允许同源的管理平台 actions 地址，不接受外部覆盖。 */
-var API_SLUG='jian-xin-guan-li-ping-tai';
+   官网内容优先从「简信管理平台」的公开 API 读取，接口基址为
+   https://api.jianim.com（Render 上的 jianxin-admin 服务）；接口不可达时
+   保留下方内置数据，页面照常可用，并在状态条里如实标注当前数据来源。
+   接口协议：GET /api/home、/api/releases、/api/faqs、/api/platforms/:key、
+   /api/pages/:key、/api/products、/api/extras → {ok:true, data}，公开读取
+   无需密钥。 */
+var API_BASE='https://api.jianim.com';
 var apiEndpoint=null;          /* 已验证可用的端点 */
 var apiState='idle';           /* idle | loading | ok | fail */
 var apiSyncing=false;
@@ -958,39 +959,45 @@ var API_FAQS=null;             /* API 下发的 FAQ 列表 */
 var routeFetched={};
 
 function apiCandidates(){
-  /* 只用同源端点：与官网相邻部署的管理平台空间，外加同源绝对路径兜底 */
-  var base=document.baseURI||'';
-  var list=[];
-  try{ list.push(new URL('../'+API_SLUG+'/actions', base).toString()); }catch(e){}
-  try{ list.push(new URL('/spaces/v2/'+API_SLUG+'/actions', base).toString()); }catch(e){}
-  var out=[];
-  list.forEach(function(u){ if(u && out.indexOf(u)===-1) out.push(u); });
-  return out;
+  /* 接口基址候选：正式域名优先，同服务的 onrender 原地址兜底（域名异常时仍可取数） */
+  return [API_BASE, 'https://jianxin-admin.onrender.com'];
+}
+/* 逻辑动作名 → REST 路径（与 jianxin-admin 服务的公开接口一一对应） */
+function apiPath(action, args){
+  switch(action){
+    case 'apiGetHome': return '/api/home';
+    case 'apiListReleases': return '/api/releases';
+    case 'apiListFaqs': return '/api/faqs';
+    case 'apiListProducts': return '/api/products';
+    case 'apiListExtras': return '/api/extras';
+    case 'apiGetPlatform': return '/api/platforms/'+encodeURIComponent((args&&args.key)||'');
+    case 'apiGetPage': return '/api/pages/'+encodeURIComponent((args&&args.key)||'');
+    case 'apiGetSite': return '/api/site';
+  }
+  return '/api/home';
 }
 function apiShortEp(ep){
   if(!ep) return '—';
-  try{ return new URL(ep, document.baseURI||'').pathname; }catch(e){ return ep; }
+  try{ var u=new URL(ep); return u.host+u.pathname.replace(/\/$/,''); }catch(e){ return ep; }
 }
 /* API 下发的文本字段进 HTML 模板前一律转义；仅文档正文（管理平台维护的
    HTML）按原样渲染，其余标题/描述/特性/日志等都走 escT。 */
 function escT(s){ return escHtml(s==null?'':String(s)); }
-function apiFetch(url, action, args){
+function apiFetch(base, action, args){
   var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 7000) : null;
-  var callId='web-'+Date.now()+'-'+Math.floor(Math.random()*1e6);
-  return fetch(url, {
-    method:'POST',
-    credentials:'same-origin',
-    headers:{'content-type':'application/json','x-request-id':callId},
-    body:JSON.stringify({action:action, args:args||{}, actionCallId:callId}),
+  /* 免费实例冷启动可能要几十秒，超时放宽到 30 秒；页面先用内置数据渲染，不阻塞阅读 */
+  var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 30000) : null;
+  return fetch(base+apiPath(action, args), {
+    method:'GET',
+    headers:{'accept':'application/json'},
     signal: ctrl ? ctrl.signal : undefined
   }).then(function(res){
     if(timer) clearTimeout(timer);
     return res.json().catch(function(){ return null; }).then(function(body){
       if(!res.ok) throw new Error('HTTP '+res.status);
       if(!body || typeof body!=='object') throw new Error('bad response');
-      if(body.error) throw new Error(typeof body.error==='string' ? body.error : 'api error');
-      var data = ('data' in body) ? body.data : (('result' in body) ? body.result : body);
+      if(body.ok===false) throw new Error(typeof body.error==='string' ? body.error : 'api error');
+      var data = ('data' in body) ? body.data : body;
       if(data==null) throw new Error('empty response');
       return data;
     });
@@ -1003,14 +1010,14 @@ function apiCall(action, args){
     if(i>=eps.length) return Promise.reject(new Error('no endpoint'));
     return apiFetch(eps[i], action, args).then(function(data){
       apiEndpoint=eps[i];
-      apiCallLog.push({action:action, ok:true, ms:Date.now()-t0, ep:eps[i]});
+      apiCallLog.push({action:'GET '+apiPath(action, args), ok:true, ms:Date.now()-t0, ep:eps[i]});
       if(apiCallLog.length>20) apiCallLog.shift();
       renderApiLog();
       return data;
     }, function(){ return attempt(i+1); });
   }
   return attempt(0).then(function(data){ return data; }, function(err){
-    apiCallLog.push({action:action, ok:false, ms:Date.now()-t0, ep:eps[eps.length-1]||''});
+    apiCallLog.push({action:'GET '+apiPath(action, args), ok:false, ms:Date.now()-t0, ep:eps[eps.length-1]||''});
     if(apiCallLog.length>20) apiCallLog.shift();
     renderApiLog();
     throw err;
@@ -1123,7 +1130,7 @@ function renderApiStatus(){
   if(apiState==='loading'){
     if(pillText) pillText.textContent=L('正在从 API 同步','Syncing from API');
     title.textContent=L('正在从 API 同步数据…','Syncing data from the API…');
-    meta.textContent=L('正在请求管理平台接口 apiGetHome / apiListReleases / apiListFaqs','Requesting apiGetHome / apiListReleases / apiListFaqs');
+    meta.textContent=L('正在请求 api.jianim.com 接口 /api/home · /api/releases · /api/faqs','Requesting api.jianim.com /api/home · /api/releases · /api/faqs');
   } else if(apiState==='ok'){
     var ts=apiLastSync ? apiLastSync.toLocaleTimeString() : '';
     if(pillText) pillText.textContent=L('数据来自 API','Live from API');
@@ -1145,7 +1152,7 @@ function renderApiLog(){
   var box=$('apiLog'); if(!box || box.hidden) return;
   if(!apiCallLog.length){ box.innerHTML='<div>'+L('暂无调用记录','No calls yet')+'</div>'; return; }
   box.innerHTML=apiCallLog.slice().reverse().map(function(r){
-    return '<div class="'+(r.ok?'':'bad')+'">'+(r.ok?'✓':'✗')+' POST '+escHtml(r.action)+' · '+r.ms+' ms · '+escHtml(apiShortEp(r.ep))+'</div>';
+    return '<div class="'+(r.ok?'':'bad')+'">'+(r.ok?'✓':'✗')+' '+escHtml(r.action)+' · '+r.ms+' ms · '+escHtml(apiShortEp(r.ep))+'</div>';
   }).join('');
 }
 /* ---- 全量同步：首页数据 + 更新日志 + FAQ ---- */
@@ -1183,12 +1190,12 @@ function refreshRouteData(type, key){
     }
   };
   if(type==='download'){
-    apiCall('apiGetPlatform', {key:key}).then(function(d){ if(d) applyPlatform(d.platform); done(); }, function(){});
+    apiCall('apiGetPlatform', {key:key}).then(function(d){ if(d) applyPlatform(d); done(); }, function(){});
   } else if(type==='page' && key==='changelog'){
     apiCall('apiListReleases', {}).then(function(d){ if(d) applyReleases(d.releases); done(); }, function(){});
   } else if(type==='page'){
     apiCall('apiGetPage', {key:key}).then(function(d){
-      if(d) applyPage(d.page);
+      if(d) applyPage(d);
       if(key==='support'){
         apiCall('apiListFaqs', {}).then(function(f){ if(f && f.faqs) API_FAQS=f.faqs; done(); }, function(){ done(); });
       } else done();
@@ -1468,7 +1475,7 @@ function buildStaticPage(key){
   if(key==='support'){
     var sBody=body;
     if(API_FAQS){
-      /* FAQ 由 API 的 apiListFaqs 单独下发，拼到正文之后 */
+      /* FAQ 由 API 的 /api/faqs 单独下发，拼到正文之后 */
       sBody=body+'<h4>'+L('常见问题','FAQ')+'</h4>'+API_FAQS.map(function(f){
         var q=isEn()?(f.questionEn||f.question):(locale==='tw'?s2t(f.question):f.question);
         var a=isEn()?(f.answerEn||f.answer):(locale==='tw'?s2t(f.answer):f.answer);
