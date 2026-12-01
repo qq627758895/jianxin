@@ -791,6 +791,8 @@ function toastMsg(msg){
 function renderNews(){
   var nav=$('newsList'); nav.innerHTML='';
   NEWS.forEach(function(item){
+    /* 指向已下线平台的日志条目不再出现在首页（其下载页已关闭） */
+    if(API_PLAT_KEYS && !API_PLAT_KEYS[canonicalPlatKey(item.plat)]) return;
     var b=document.createElement('button'); b.className='news-item'; b.type='button';
     b.innerHTML='<span></span><span class="date"></span>';
     b.children[0].textContent=L(item.zh, item.en);
@@ -948,6 +950,12 @@ var apiSyncing=false;
 var PLAT_URLS={};              /* API 下发的下载地址，优先于内置规则 */
 var API_FAQS=null;             /* API 下发的 FAQ 列表 */
 var routeFetched={};
+/* 最近一次成功同步时 API 实际下发的条目集合（平台键已归一为正式键）。
+   后台下线（取消发布）的条目不会出现在 API 响应里，也就不在这个集合内；
+   首页入口与对应里页按集合收口（见 applyVisibility 与各 build 函数）。
+   null = 尚未同步成功，此时沿用内置数据全量展示（接口不可达时的既有兜底）。 */
+var API_PLAT_KEYS=null;
+var API_EXTRA_KEYS=null;
 
 function apiCandidates(){
   /* 接口基址候选：正式域名优先，同服务的 onrender 原地址兜底（域名异常时仍可取数） */
@@ -1029,7 +1037,9 @@ function applyPlatform(p){
   if(p.downloadUrl) PLAT_URLS[key]=sanitizeDownloadUrl(p.downloadUrl, key);
 }
 function applyProducts(list){
-  if(!list || !list.length) return;
+  /* 空数组也是有效结果：后台把产品全部下线时，网格应随之清空，
+     不能因为 list 为空就保留内置旧数据 */
+  if(!list) return;
   var oldF=PFEATS, oldFE=PFEATS_EN;
   PRODUCTS=list.map(function(p){
     return {n:p.name, d:p.tagline, c:p.color||'#07c160', icon:p.icon||'', en:p.nameEn||p.name, enD:p.taglineEn||p.tagline,
@@ -1053,7 +1063,7 @@ function applyExtras(list){
   });
 }
 function applyReleases(list){
-  if(!list || !list.length) return;
+  if(!list) return;
   LOGS=list.map(function(r){
     return {v:r.versionLabel, date:r.dateLabel, plat:r.platformKey||'android',
       zh:r.notes||[], en:r.notesEn||r.notes||[]};
@@ -1072,13 +1082,21 @@ function applyHome(home){
     if(home.site.sloganEn) I18N.slogan.en=home.site.sloganEn;
     if(home.site.webUrl) PLAT_URLS.web=sanitizeDownloadUrl(home.site.webUrl, 'web');
   }
+  /* 先记下本次 API 实际下发的平台集合：不在集合内的平台就是后台已下线的，
+     合并数据之后由 applyVisibility 把它们的首页入口隐藏、下载页改为下线提示 */
+  var platKeys={};
+  (home.platforms||[]).forEach(function(p){ if(p && p.key) platKeys[canonicalPlatKey(p.key)]=true; });
+  API_PLAT_KEYS=platKeys;
   (home.platforms||[]).forEach(applyPlatform);
-  if(home.headlines && home.headlines.length){
+  if(home.headlines){
     NEWS=home.headlines.map(function(r){
       return {plat:r.platformKey||'android', zh:r.versionLabel, en:enHeadline(r.versionLabel), date:r.dateLabel};
     });
   }
-  if(home.products && home.products.length) applyProducts(home.products);
+  if(home.products) applyProducts(home.products);
+  var extraKeys={};
+  (home.extras||[]).forEach(function(e){ if(e && e.key) extraKeys[e.key]=true; });
+  API_EXTRA_KEYS=extraKeys;
   if(home.extras && home.extras.length) applyExtras(home.extras);
 }
 function applyI18nTexts(){
@@ -1099,6 +1117,29 @@ function updatePlatLabels(){
     if(last && label) last.textContent=label;
   });
 }
+/* ---- 下线收口：首页入口严格按 API 下发集合显示 ----
+   平台圆钮与特色版本入口是静态 HTML，数据合并只会改文案、不会增删按钮，
+   所以后台下线后必须在这里按集合显隐：集合里没有的按钮隐藏。
+   尚未同步成功（集合为 null）时不动，保留内置数据兜底展示。 */
+function applyVisibility(){
+  document.querySelectorAll('.plat').forEach(function(b){
+    var key=canonicalPlatKey(b.getAttribute('data-key'));
+    b.style.display=(API_PLAT_KEYS && !API_PLAT_KEYS[key]) ? 'none' : '';
+  });
+  document.querySelectorAll('.extra').forEach(function(b){
+    var key=b.getAttribute('data-extra');
+    b.style.display=(API_EXTRA_KEYS && !API_EXTRA_KEYS[key]) ? 'none' : '';
+  });
+}
+/* 已下线条目的里页：直达链接（收藏 / 旧 hash）打开时显示下线说明，不再给下载入口 */
+function offlineHTML(nameHtml){
+  var p=isEn()
+    ? ('&ldquo;'+nameHtml+'&rdquo; has been taken offline and is no longer available to view or download.')
+    : ('「'+nameHtml+'」已下线，暂时无法查看或下载。');
+  if(locale==='tw') p=s2t(p);
+  return '<div class="page-title"><h1>'+L('已下线','No longer available')+'</h1><p>'+p+'</p></div>'
+    +'<section class="sp-sec"><button class="log-go" type="button" data-action="home">'+L('返回首页','Back to home')+'</button></section>';
+}
 /* ---- 全量同步：首页数据 + 更新日志 + FAQ ---- */
 function syncFromApi(){
   if(apiSyncing) return;
@@ -1113,7 +1154,7 @@ function syncFromApi(){
     return Promise.all(jobs);
   }).then(function(){
     apiState='ok'; apiSyncing=false;
-    applyI18nTexts(); renderNews(); buildProducts(); updatePlatLabels();
+    applyI18nTexts(); renderNews(); buildProducts(); updatePlatLabels(); applyVisibility();
     if(currentRoute) renderRoute();
   }, function(){
     apiState='fail'; apiSyncing=false;
@@ -1143,7 +1184,16 @@ function refreshRouteData(type, key){
   } else if(type==='product'){
     apiCall('apiListProducts', {}).then(function(d){ if(d) applyProducts(d.products); done(); }, function(){});
   } else if(type==='extra'){
-    apiCall('apiListExtras', {}).then(function(d){ if(d) applyExtras(d.extras); done(); }, function(){});
+    apiCall('apiListExtras', {}).then(function(d){
+      if(d && d.extras){
+        var ek={};
+        d.extras.forEach(function(e){ if(e && e.key) ek[e.key]=true; });
+        API_EXTRA_KEYS=ek;
+        applyExtras(d.extras);
+        applyVisibility();
+      }
+      done();
+    }, function(){});
   }
 }
 
@@ -1370,6 +1420,8 @@ function mockHTML(key){
 function buildDownloadPage(key){
   key=canonicalPlatKey(key); /* 别名直达（harmonyos / iOS）先归一，再查平台数据 */
   var d=PLAT[key]; if(!d) return '<div class="page-title"><h1>404</h1></div>';
+  /* 后台已下线（同步成功且 API 未下发该平台）：只显示下线说明，不再提供下载 */
+  if(API_PLAT_KEYS && !API_PLAT_KEYS[key]) return offlineHTML(escT(d.apiName||d.file||key));
   var req=PLAT_REQ[key];
   var feats=isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key];
   if(locale==='tw') feats=feats.map(function(f){ return [s2t(f[0]), s2t(f[1])]; });
@@ -1464,7 +1516,7 @@ function buildDownloadPage(key){
     + histHTML
     +'</table><button class="link-btn" type="button" data-route="page:changelog">'+L('查看完整更新日志 →','Full release notes →')+'</button></section>'
     +'<section class="sp-sec"><h2>'+L('其他平台','Other platforms')+'</h2><div class="rel-chips">'
-    + Object.keys(PLAT).filter(function(k){ return k!==key; }).map(function(k){
+    + Object.keys(PLAT).filter(function(k){ return k!==key && (!API_PLAT_KEYS || API_PLAT_KEYS[k]); }).map(function(k){
         return '<button type="button" data-route="download:'+k+'">'+escT(L(PLAT[k].file+' 版', PLAT[k].file))+'</button>';
       }).join('')
     +'</div></section>';
@@ -1481,7 +1533,10 @@ function buildProductPage(idx){
     ? [['Open JianXin','Sign in to JianXin on your phone or computer first'],['Find '+name,'Search for it in JianXin, or open it from Discover'],['Follow the guide','Follow the on-screen steps to start using or activate it']]
     : [['打开简信','先在手机或电脑上登录简信账号'],['进入'+name,'在简信内搜索，或从「发现」页进入'],['按指引使用','按页面提示完成开通或直接开始使用']];
   if(locale==='tw') steps=steps.map(function(s){ return [s2t(s[0]), s2t(s[1])]; });
-  var rel=[(idx+1)%20,(idx+5)%20,(idx+9)%20,(idx+13)%20];
+  /* 相关产品按当前产品总数取模：后台下线产品后总数会变，不能再写死 20，
+     否则会取到不存在的产品导致页面报错 */
+  var rel=[1,5,9,13].map(function(off){ return (idx+off)%PRODUCTS.length; })
+    .filter(function(i, pos, arr){ return i!==idx && arr.indexOf(i)===pos; });
   var html='<section class="portal-hero" style="background:linear-gradient(140deg,'+escT(p.c)+','+escT(p.c)+'dd)">'
     +'<div class="portal-crumb"><button type="button" data-action="home">'+L('简信首页','JianXin Home')+'</button> / '+escT(name)+'</div>'
     +'<div class="portal-top"><span class="portal-icon">'+escT(p.icon)+'</span><div><h1>'+escT(name)+'</h1><p class="portal-d">'+escT(desc)+'</p></div></div>'
@@ -1510,6 +1565,8 @@ var EXTRA_STYLE = {
 };
 function buildExtraPage(key){
   var e=EXTRAS[key]; if(!e) return '<div class="page-title"><h1>404</h1></div>';
+  /* 后台已下线（同步成功且 API 未下发该特色版本）：只显示下线说明 */
+  if(API_EXTRA_KEYS && !API_EXTRA_KEYS[key]) return offlineHTML(escT(L(e.title, e.enTitle)));
   var st=EXTRA_STYLE[key]||EXTRA_STYLE.keyboard;
   var feats=isEn()?e.enFeats:(locale==='tw'?e.feats.map(s2t):e.feats);
   var html='<section class="extra-hero" style="background:'+st.bg+'"><h1>'+escT(L(e.title, e.enTitle))+'</h1><p>'+escT(L(e.intro, e.enIntro))+'</p>'
@@ -1518,7 +1575,7 @@ function buildExtraPage(key){
     + feats.map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
     +'</ul><p style="color:#888;font-size:13.5px;margin:12px 0 0">'+escT(L(e.note, e.enNote))+'</p></section>'
     +'<section class="sp-sec"><h2>'+L('其他版本','More editions')+'</h2><div class="rel-chips">'
-    + Object.keys(EXTRAS).filter(function(k){ return k!==key; }).map(function(k){
+    + Object.keys(EXTRAS).filter(function(k){ return k!==key && (!API_EXTRA_KEYS || API_EXTRA_KEYS[k]); }).map(function(k){
         return '<button type="button" data-route="extra:'+k+'">'+escT(L(EXTRAS[k].title, EXTRAS[k].enTitle))+'</button>';
       }).join('')
     +'</div></section>';
@@ -1563,7 +1620,7 @@ function buildStaticPage(key){
     return '<section class="sec-banner"><h1>'+title+'</h1><p>'+L('简信，是一个生活方式。','JianXin is a way of life.')+'</p></section>'
       +'<div class="doc-wrap"><div class="doc-card"><div class="doc-body">'+body+'</div></div></div>'
       +'<section class="sp-sec"><h2>'+L('下载简信','Download JianXin')+'</h2><div class="rel-chips">'
-      + Object.keys(PLAT).map(function(k){ return '<button type="button" data-route="download:'+k+'">'+escT(L(PLAT[k].file+' 版', PLAT[k].file))+'</button>'; }).join('')
+      + Object.keys(PLAT).filter(function(k){ return !API_PLAT_KEYS || API_PLAT_KEYS[k]; }).map(function(k){ return '<button type="button" data-route="download:'+k+'">'+escT(L(PLAT[k].file+' 版', PLAT[k].file))+'</button>'; }).join('')
       +'</div></section>'+docNavHTML('about');
   }
   /* 协议类文档：仿微信协议页，窄栏长文 */
