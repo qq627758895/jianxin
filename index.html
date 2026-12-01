@@ -1007,7 +1007,9 @@ function enHeadline(zh){
 }
 function applyPlatform(p){
   if(!p || !p.key) return;
-  var key=p.key, prev=PLAT[key]||{};
+  /* API 若下发别名键（如 harmonyos / iOS），先归一到站内正式键再合并数据 */
+  var canonKey=canonicalPlatKey(p.key);
+  var key=PLAT[canonKey] ? canonKey : p.key, prev=PLAT[key]||{};
   var hasVer = p.version && /^\d/.test(p.version);
   var noteZh = hasVer ? ('版本 '+p.version+(p.size&&p.size!=='—'?' · 大小 '+p.size:'')+' · '+(p.sysReq||'')+' · jianim.com') : (prev.note||'jianim.com');
   var noteEn = hasVer ? ('Version '+p.version+(p.size&&p.size!=='—'?' · '+p.size:'')+' · '+(p.sysReqEn||p.sysReq||'')+' · jianim.com') : (prev.enNote||'jianim.com');
@@ -1022,7 +1024,9 @@ function applyPlatform(p){
     date:p.releaseDate||'—', dev:p.devices||'—', enDev:p.devicesEn||p.devices||'—'};
   if(p.features && p.features.length) PLAT_FEATS[key]=p.features;
   if(p.featuresEn && p.featuresEn.length) PLAT_FEATS_EN[key]=p.featuresEn;
-  if(p.downloadUrl) PLAT_URLS[key]=p.downloadUrl;
+  /* API 下发的若是 /download/<平台> 路径式地址（直链 404），一律改写成站内
+     hash 路由再存，按钮 / 二维码 / 复制链接都不会再指向那个 404 地址 */
+  if(p.downloadUrl) PLAT_URLS[key]=sanitizeDownloadUrl(p.downloadUrl, key);
 }
 function applyProducts(list){
   if(!list || !list.length) return;
@@ -1066,7 +1070,7 @@ function applyHome(home){
     if(home.site.nameEn) I18N.brand.en=home.site.nameEn;
     if(home.site.slogan) I18N.slogan.zh=home.site.slogan;
     if(home.site.sloganEn) I18N.slogan.en=home.site.sloganEn;
-    if(home.site.webUrl) PLAT_URLS.web=home.site.webUrl;
+    if(home.site.webUrl) PLAT_URLS.web=sanitizeDownloadUrl(home.site.webUrl, 'web');
   }
   (home.platforms||[]).forEach(applyPlatform);
   if(home.headlines && home.headlines.length){
@@ -1144,11 +1148,54 @@ function refreshRouteData(type, key){
 }
 
 /* ============ 里页路由 ============ */
+/* ============ 平台键别名与下载地址归一 ============
+   正式键：android / ios / harmony / windows / macos / linux / web。
+   别名（含大小写与文件写法）一律归一到正式键：
+   harmonyos → harmony、iOS → ios、HarmonyOS → harmony、mac → macos 等。 */
+var PLAT_ALIASES={harmonyos:'harmony','harmony-os':'harmony',harmonys:'harmony',
+  mac:'macos',osx:'macos','mac-os':'macos',win:'windows',iphone:'ios',ipad:'ios'};
+function canonicalPlatKey(raw){
+  if(raw==null) return raw;
+  var k=String(raw).trim().replace(/\/+$/,'').toLowerCase();
+  return PLAT_ALIASES[k] || k;
+}
+function canonicalRouteKey(type, key){
+  return type==='download' ? canonicalPlatKey(key) : String(key);
+}
+/* 把任意来源的下载地址归一：
+   - 已是 #/download/<平台> 的：取出平台段归一后重拼绝对地址；
+   - 路径式 /download/<平台>（如 https://jianim.com/download/iOS，直链 404）：
+     改写成 https://jianim.com/#/download/<正式键>，不再指向 404；
+   - 其余真实外链（安装包文件、web.jianim.com 等不含 /download/ 段的地址）原样保留。 */
+function sanitizeDownloadUrl(url, fallbackKey){
+  if(!url) return url;
+  var u=String(url).trim();
+  var hm=/#\/download\/([^/?#]+)/.exec(u);
+  if(hm){
+    var hk=canonicalPlatKey(decodeURIComponent(hm[1]));
+    if(PLAT[hk]) return 'https://jianim.com/#/download/'+hk;
+    return u;
+  }
+  var pm=/\/download\/([^/?#]+)/.exec(u);
+  if(pm){
+    var pk=canonicalPlatKey(decodeURIComponent(pm[1]));
+    /* 只有路径段确实是平台名/别名时才改写；真实文件地址（如 /download/xxx.apk）原样保留 */
+    if(PLAT[pk]) return 'https://jianim.com/#/download/'+pk;
+    return u;
+  }
+  return u;
+}
+/* 绝对下载地址：供二维码、复制链接与「官方下载」展示使用，永远是可达的 hash 路由或真实外链 */
 function platUrl(key){
-  if(PLAT_URLS[key]) return PLAT_URLS[key];
+  key=canonicalPlatKey(key);
+  if(PLAT_URLS[key]) return sanitizeDownloadUrl(PLAT_URLS[key], key);
   if(key==='web') return 'https://web.jianim.com';
   /* 无 API 下发地址时走站内路由（#/download/<平台>），避免 /download/<平台> 直链 404 */
   return 'https://jianim.com/#/download/'+key;
+}
+/* 站内路由 hash：下载按钮的 href 用它，点击留在站内打开对应下载页，不跳 404 直链 */
+function platRouteHash(key){
+  return '#/download/'+canonicalPlatKey(key);
 }
 function platField(d, key){
   if(isEn()){
@@ -1220,11 +1267,23 @@ function routeHash(r){ return '#/'+r.type+'/'+r.key; }
 function parseHash(){
   var m=/^#\/(download|product|extra|page)\/(.+)$/.exec(location.hash||'');
   if(!m) return null;
-  return {type:m[1], key:decodeURIComponent(m[2])};
+  var key=decodeURIComponent(m[2]).replace(/\/+$/,'');
+  /* 下载页别名归一：#/download/harmonyos、#/download/iOS 等都落到正式键 */
+  return {type:m[1], key:canonicalRouteKey(m[1], key)};
+}
+/* 路径式直链 /download/<平台>（如 /download/iOS、/download/harmonyos）→ 站内路由：
+   静态托管若把该路径回退到本页，本函数让页面把它接住并转成 hash 路由打开下载页 */
+function routeFromPath(){
+  var m=/\/download\/([^\/]+)\/?$/.exec(location.pathname||'');
+  if(!m) return null;
+  var key=canonicalPlatKey(decodeURIComponent(m[1]));
+  return PLAT[key] ? {type:'download', key:key} : null;
 }
 function openRoute(type, key){
   if(!lastFocus) lastFocus=document.activeElement;
-  currentRoute={type:type, key:String(key)};
+  /* 入口统一归一：任何地方传 harmonyos / iOS 进来，都打开正式键的下载页，
+     地址栏 hash 也同步写成正式路由 */
+  currentRoute={type:type, key:canonicalRouteKey(type, key)};
   var h=routeHash(currentRoute);
   if(location.hash!==h){ hashGuard=true; location.hash=h; }
   $('subpage').hidden=false;
@@ -1309,6 +1368,7 @@ function mockHTML(key){
     +'<div class="mock-chat">'+chat+'</div></div></div></div>';
 }
 function buildDownloadPage(key){
+  key=canonicalPlatKey(key); /* 别名直达（harmonyos / iOS）先归一，再查平台数据 */
   var d=PLAT[key]; if(!d) return '<div class="page-title"><h1>404</h1></div>';
   var req=PLAT_REQ[key];
   var feats=isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key];
@@ -1317,6 +1377,11 @@ function buildDownloadPage(key){
   var isWeb=(key==='web');
   var isMobile=(key==='android'||key==='ios'||key==='harmony');
   var url=platUrl(key);
+  /* 下载按钮走站内路由 #/download/<正式键>：不再用 API 下发的 /download/<平台>
+     路径式地址（直链 404）。网页版按钮的真实目标是 web.jianim.com，保持外链。 */
+  var routeUrl=platRouteHash(key);
+  var primaryHref=isWeb ? url : routeUrl;
+  var primaryTarget=isWeb ? ' target="_blank" rel="noopener"' : '';
   /* 分包 / 分架构入口：格式与架构取自已有平台说明；现有数据没有各分包的独立
      地址，入口统一指向本平台官方下载页，不编造单独的安装包链接 */
   var variants=[];
@@ -1326,7 +1391,7 @@ function buildDownloadPage(key){
   var variantHTML='';
   if(variants.length){
     variantHTML='<div class="dl-variants">'
-      + variants.map(function(v){ return '<a href="'+escT(url)+'" target="_blank" rel="noopener">'+escT(v)+'</a>'; }).join('')
+      + variants.map(function(v){ return '<a href="'+escT(routeUrl)+'">'+escT(v)+'</a>'; }).join('')
       +'</div><p class="dl-variant-note">'+L('以上入口均前往本平台官方下载页，由下载页按你的设备提供对应安装包；官网现有数据未提供各分包的独立地址与校验值。','Each entry opens this platform\u2019s official download page, which serves the right package for your device. Separate per-package URLs and checksums are not part of the current site data.')+'</p>';
   }
   /* 二维码文案按设备类型区分：桌面版扫码是打开本页在电脑上继续，不再写「下载到手机」 */
@@ -1367,7 +1432,7 @@ function buildDownloadPage(key){
     +'<p class="dl-sub">'+escT(platField(d,'desc'))+'</p>'
     +'<div class="dl-chips"><span>'+L('版本','Version')+' '+escT(req.ver)+'</span><span>'+escT(req.date)+'</span><span>'+escT(L(req.sys, req.enSys))+'</span></div>'
     +'<div class="dl-actions2">'
-    +'<a class="btn btn-primary" href="'+escT(url)+'" target="_blank" rel="noopener">'+escT(platField(d,'primary'))+'</a>'
+    +'<a class="btn btn-primary" href="'+escT(primaryHref)+'"'+primaryTarget+'>'+escT(platField(d,'primary'))+'</a>'
     +(isWeb?'':'<button class="btn btn-ghost" type="button" data-action="notes">'+L('下载版本说明 (.txt)', I18N_EN.dlNotes)+'</button>')
     +'</div>'
     + variantHTML
@@ -1386,7 +1451,7 @@ function buildDownloadPage(key){
     +'<tr><th>'+L('系统要求','Requires')+'</th><td>'+escT(L(req.sys, req.enSys))+'</td></tr>'
     +'<tr><th>'+L('适用设备','Devices')+'</th><td>'+escT(L(req.dev, req.enDev))+'</td></tr>'
     +'<tr><th>'+L('发布日期','Released')+'</th><td>'+escT(req.date)+'</td></tr>'
-    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(url)+'" target="_blank" rel="noopener" style="color:#07a854">'+escT(url)+'</a></td></tr>'
+    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(primaryHref)+'"'+primaryTarget+' style="color:#07a854">'+escT(url)+'</a></td></tr>'
     +'</table>'
     +(isWeb
       ? '<p class="pkg-note">'+L('支持的浏览器：Chrome、Edge、Firefox、Safari 最新版。单个文件大小与格式限制以网页版页面内的实时提示为准，官网现有数据未提供固定数值。','Supported browsers: latest Chrome, Edge, Firefox and Safari. Per-file size and format limits follow the live notice shown inside the web app; no fixed values are part of the current site data.')+'</p>'
@@ -1593,6 +1658,10 @@ window.addEventListener('hashchange', function(){
   if(hashGuard){ hashGuard=false; return; }
   var r=parseHash();
   if(r){
+    /* 别名 hash（#/download/harmonyos 等）打开后把地址栏同步成正式路由，不触发二次 hashchange */
+    if(location.hash!==routeHash(r)){
+      try{ history.replaceState(null,'',location.pathname+location.search+routeHash(r)); }catch(e){}
+    }
     if(!currentRoute || currentRoute.type!==r.type || currentRoute.key!==r.key){
       currentRoute=r;
       if(!lastFocus) lastFocus=document.activeElement;
@@ -1844,6 +1913,18 @@ renderNews();
 buildProducts();
 syncShellText();
 var _initRoute=parseHash();
+if(!_initRoute){
+  /* 直接打开 /download/<平台> 路径式地址时：转成站内 hash 路由打开对应下载页，
+     地址栏同步改写为 #/download/<正式键>（harmonyos / iOS 等别名一并归一） */
+  var _pathRoute=routeFromPath();
+  if(_pathRoute){
+    try{
+      var _basePath=(location.pathname||'').replace(/\/download\/[^\/]+\/?$/,'/')||'/';
+      history.replaceState(null,'',_basePath+location.search+routeHash(_pathRoute));
+    }catch(e){}
+    _initRoute=_pathRoute;
+  }
+}
 if(_initRoute) openRoute(_initRoute.type, _initRoute.key);
 /* API 取数：先用内置数据渲染，再异步从管理平台 API 同步并替换 */
 syncFromApi();
