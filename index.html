@@ -224,9 +224,8 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-qr-row .qr{width:120px;height:120px}
 .dl-qr-row p{margin:0;font-size:13px;color:#888;max-width:180px;text-align:left;line-height:1.6}
 .dl-variants{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-.dl-variants a{border:1px solid #bfe9d2;background:#eafaf1;color:#07884a;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600}
-.dl-variants a:hover{background:#d8f5e5}
-.dl-variant-note{margin:10px auto 0;font-size:12.5px;color:#999;line-height:1.6;max-width:520px;text-align:center}
+.dl-variants a,.dl-variants button{border:1px solid #bfe9d2;background:#eafaf1;color:#07884a;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer}
+.dl-variants a:hover,.dl-variants button:hover{background:#d8f5e5}
 .hist-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14px}
 .hist-table th,.hist-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .hist-table th{color:#888;font-weight:500;white-space:normal;width:36%}
@@ -255,17 +254,18 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .mock-file{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #f2f2f2;font-size:13px;color:#444}
 .mock-file i{width:30px;height:30px;border-radius:8px;background:#eafaf1;color:#07884a;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex-shrink:0}
 .mock-file small{margin-left:auto;color:#aaa}
+.req-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14px}
+.req-table th,.req-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.req-table th{width:96px;color:#888;font-weight:500;white-space:normal}
+.req-table td a{overflow-wrap:anywhere;word-break:break-all}
+.req-table tr:last-child th,.req-table tr:last-child td{border-bottom:0}
+.dl-variant-note{margin:10px auto 0;font-size:12.5px;color:#999;line-height:1.6;max-width:520px;text-align:center}
 .sp-sec{background:#fff;border-radius:16px;padding:22px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);min-width:0;max-width:100%}
 .sp-sec h2{margin:0 0 14px;font-size:19px;overflow-wrap:anywhere}
 .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .feat-cell{border:1px solid #f0f0f0;border-radius:12px;padding:14px}
 .feat-cell b{display:block;font-size:14.5px;margin-bottom:5px;color:#191919}
 .feat-cell p{margin:0;font-size:13px;color:#777;line-height:1.6}
-.req-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14px}
-.req-table th,.req-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
-.req-table th{width:96px;color:#888;font-weight:500;white-space:normal}
-.req-table td a{overflow-wrap:anywhere;word-break:break-all}
-.req-table tr:last-child th,.req-table tr:last-child td{border-bottom:0}
 .sp-sec ul.notes{margin:0;padding-left:20px;line-height:1.8;color:#444;font-size:14.5px}
 .link-btn{background:none;border:0;color:#07a854;font-size:14.5px;font-weight:600;padding:6px 2px;font-family:inherit}
 .link-btn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -342,14 +342,12 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 @media(max-width:760px){
   .feat-grid,.steps,.tool-grid{grid-template-columns:1fr}
-  .mock-side{display:none}
   .dl-hero h1,.portal-hero h1,.extra-hero h1{font-size:22px}
   .doc-card{padding:22px 18px 18px}
   .sp-brand span{display:none}
   .dl-actions2 .btn{width:100%}
   .dl-qr-row p{text-align:center}
-  .sp-main{padding:0 12px 24px}
-  .sp-sec{padding:18px 16px}
+  .mock-side{display:none}
   /* 历史版本：手机端三列改纵向堆叠——版本号一行、日期一行、更新说明在下，
      长版本名（如 for Windows / Mac）和英文长句都可换行，不再撑出屏幕 */
   .hist-table,.hist-table tbody,.hist-table tr,.hist-table th,.hist-table td{display:block;width:100%}
@@ -367,12 +365,152 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .req-table th,.req-table td{border-bottom:0;padding:0}
   .req-table th{width:auto;font-size:12.5px;margin-bottom:3px}
   .req-table td{font-size:14px;line-height:1.6}
+  .sp-main{padding:0 12px 24px}
+  .sp-sec{padding:18px 16px}
   /* 更新日志页：版本标题与日期上下排，说明文字可换行 */
   .log-block{padding:16px}
   .log-block .log-top{flex-direction:column;align-items:flex-start;gap:2px}
   .log-block ul{font-size:14px}
   .page-title{padding:20px 2px 2px}
+  .dl-wave{margin-left:-12px;width:calc(100% + 24px);height:48px}
+  .fh-dark{margin:0 -12px;padding:48px 16px 28px;min-height:calc(100vh - 130px)}
+  .mac-side-win{display:none}
+  .mac-win-side{display:none}
+  .mac-win-main{padding:20px 16px}
+  .win-page h1,.lx-page h1{font-size:24px}
+  .mac-win-main h1{font-size:22px}
+  .lx-page{min-height:560px}
+  .lx-tux{width:240px;top:250px}
+  .fh-foot{flex-direction:column;align-items:flex-start;gap:4px}
+  .fh-foot-links .fb{margin-left:0}
 }
+
+/* ===== 下载页（按官方三模板重做：Windows / macOS / Linux 各不相同；Android 用原版页） ===== */
+/* 通用：底部灰色波浪 + 左下角官方式页脚 */
+.dl-wave{display:block;width:calc(100% + 40px);height:64px;margin:38px 0 0 -20px}
+.dl-foot{padding:20px 2px 0;font-size:12.5px;color:#999;line-height:2;text-align:left}
+.dl-foot button{background:none;border:0;padding:0;color:#888;font-size:12.5px;font-family:inherit;text-align:left}
+.dl-foot button:hover{color:#07c160;text-decoration:underline;text-underline-offset:2px}
+.dl-foot .sep{color:#ddd;margin:0 8px}
+.dl-foot p{margin:0}
+/* 下载页是官方式整页：不显示通用页脚；语言切换只留 简 | EN */
+.subpage.dl-page .sp-foot{display:none}
+.subpage.dl-page [data-sp-locale="tw"]{display:none}
+.subpage.dl-page [data-sp-locale="tw"]+i{display:none}
+
+/* --- Windows：单列居中 --- */
+.win-page{max-width:640px;margin:0 auto;padding:44px 12px 0;text-align:center}
+.win-page h1{margin:0;font-size:30px;line-height:1.3}
+.win-sub{margin:12px 0 0;color:#666;font-size:16px}
+.win-div{width:120px;height:1px;background:#e3e3e3;margin:22px auto 0;border:0}
+.win-notes{margin:20px auto 0;padding:0;list-style:none;text-align:center;color:#444;font-size:15px;line-height:1.9}
+.win-more{margin-top:14px}
+.win-dl{margin-top:24px;min-width:280px;min-height:60px;padding:10px 26px;text-align:left;gap:12px}
+.win-dl-ic{width:34px;height:34px;border:2px solid #fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.win-dl-ic svg{width:18px;height:18px}
+.win-dl-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.win-dl-t b{font-size:16px;line-height:1.3}
+.win-dl-t small{font-size:12px;font-weight:400;opacity:.92;line-height:1.3}
+/* --- macOS：中央窗口模型 + 两侧模糊侧窗 --- */
+.mac-stage{position:relative;max-width:880px;margin:0 auto;padding:34px 0 0}
+.mac-side-win{position:absolute;top:64px;width:230px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.10);opacity:.55;filter:blur(2.5px);z-index:0;background:#fff}
+.mac-side-l{left:0;transform:rotate(-3deg)}
+.mac-side-r{right:0;transform:rotate(3deg)}
+.mac-side-win .mac-side-bar{height:26px;background:#f0f0f0;display:flex;align-items:center;gap:5px;padding:0 10px}
+.mac-side-win .mac-side-bar i{width:8px;height:8px;border-radius:50%;background:#ddd;display:block}
+.mac-side-win .mac-side-body{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:150px;background:#f7f8f7}
+.mac-side-win .mac-side-body i{display:block;height:12px;border-radius:6px;background:#e6e6e6}
+.mac-side-win .mac-side-body i.g{background:#95ec69;width:70%;align-self:flex-end}
+.mac-side-win .mac-side-body i.w{background:#fff;border:1px solid #eee;width:80%}
+.mac-win{position:relative;z-index:1;max-width:620px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.14);overflow:hidden;text-align:left}
+.mac-win-bar{display:flex;align-items:center;gap:7px;background:#f6f6f6;padding:11px 14px;border-bottom:1px solid #ececec}
+.mac-win-bar i{width:12px;height:12px;border-radius:50%;display:block}
+.mac-win-bar i.r{background:#ff5f57}.mac-win-bar i.y{background:#febc2e}.mac-win-bar i.g{background:#28c840}
+.mac-win-bar b{font-size:13px;color:#777;margin-left:8px;font-weight:600}
+.mac-win-body{display:flex;min-height:340px}
+.mac-win-side{width:150px;flex-shrink:0;background:#f4f4f4;border-right:1px solid #ececec;padding:16px 12px;display:flex;flex-direction:column;gap:12px}
+.mac-win-side i{display:flex;align-items:center;gap:8px}
+.mac-win-side i::before{content:"";width:22px;height:22px;border-radius:50%;background:#ddd;flex-shrink:0}
+.mac-win-side i::after{content:"";height:10px;width:64px;border-radius:5px;background:#ddd}
+.mac-win-main{flex:1;padding:26px 26px 24px;text-align:center;min-width:0}
+.mac-win-main h1{margin:0;font-size:26px;line-height:1.3}
+.mac-win-main .win-sub{margin:10px 0 0}
+.mac-win-main .win-div{margin:18px auto 0}
+.mac-win-main .win-notes{margin:16px auto 0;font-size:14.5px}
+.mac-win-main .win-more{margin-top:10px}
+.mac-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.mac-btns .btn{min-width:200px}
+.mac-store{background:#333;color:#fff}
+.mac-store:hover{background:#222}
+.mac-store svg{width:18px;height:18px}
+.mac-help{margin-top:14px}
+.mac-sys{margin:10px 0 0;color:#999;font-size:13px}
+/* 安装遇到问题弹窗里的示意图（通用 CSS 图示，无品牌文案，待真实截图替换） */
+.mac-diagrams{display:flex;gap:14px;margin:4px 0 14px;flex-wrap:wrap}
+.mac-diag{flex:1;min-width:180px;background:#f7f7f7;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden}
+.mac-diag-bar{display:flex;align-items:center;gap:6px;background:#ececec;padding:8px 10px}
+.mac-diag-bar i{width:10px;height:10px;border-radius:50%;background:#d5d5d5;display:block}
+.mac-diag-body{padding:14px;text-align:center}
+.mac-diag-alert{width:34px;height:34px;border-radius:50%;background:#f5c542;color:#fff;font-weight:800;font-size:20px;display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+.mac-diag-body .bar{height:11px;border-radius:6px;background:#e3e3e3;margin:10px 18px 0}
+.mac-diag-btns{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.mac-diag-btns span{border:1px solid #ddd;background:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;color:#555}
+.mac-diag-btns span.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.mac-diag-menu{padding:8px 0;text-align:left}
+.mac-diag-menu span{display:block;padding:8px 16px;font-size:13.5px;color:#444}
+.mac-diag-menu span.on{background:#0a84ff;color:#fff}
+/* --- Linux：最简模板 --- */
+.lx-page{position:relative;max-width:680px;margin:0 auto;padding:52px 12px 0;text-align:center;min-height:660px}
+.lx-page h1{margin:0;font-size:30px;line-height:1.3;position:relative;z-index:1}
+.lx-ver{margin:12px 0 0;color:#999;font-size:15px;position:relative;z-index:1}
+.lx-arch{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+.lx-arch-item{position:relative}
+.lx-btn{min-width:150px;min-height:52px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:16px;font-weight:700;font-family:inherit;padding:0 20px}
+.lx-btn:hover{background:var(--green-dark)}
+.lx-drop{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:190px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.12);padding:6px 0;z-index:5;text-align:left}
+.lx-arch-item:hover .lx-drop,.lx-arch-item:focus-within .lx-drop,.lx-arch-item.open .lx-drop{display:block}
+.lx-drop button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:11px 16px;font-size:14.5px;font-family:inherit;color:#333;text-align:left}
+.lx-drop button:hover{background:#f4fbf7;color:#07884a}
+.lx-drop button svg{width:16px;height:16px;flex-shrink:0}
+.lx-tux{position:absolute;left:50%;top:230px;transform:translateX(-50%);width:300px;height:auto;opacity:.55;pointer-events:none;z-index:0}
+/* --- 文件传输助手：整页深炭灰 --- */
+.subpage.fh-page{background:#2e3236}
+.subpage.fh-page .sp-head{background:#2e3236;border-bottom-color:#3a3f44}
+.subpage.fh-page .sp-brand{color:#c8ccd0}
+.subpage.fh-page .sp-brand svg{filter:grayscale(1) opacity(.9)}
+.subpage.fh-page .sp-lang{display:none}
+.subpage.fh-page .sp-node-toggle{background:#3a3f44;border-color:#4a5055;color:#c8ccd0}
+.subpage.fh-page .sp-bottom{background:rgba(46,50,54,.96);border-top-color:#3a3f44}
+.fh-dark{margin:0 -20px;padding:64px 20px 36px;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;background:#2e3236;color:#fff;text-align:center}
+.fh-title{margin:0;font-size:26px;line-height:1.45;max-width:560px}
+.fh-card2{background:#fff;border-radius:18px;padding:26px 22px 22px;margin-top:30px;width:340px;max-width:92vw;box-shadow:0 18px 40px rgba(0,0,0,.25);color:#191919}
+.fh-card2 .fh-card-title{margin:0 0 18px;color:#0f766e;font-size:15px;font-weight:700}
+.fh-card2 .qr{width:150px;height:150px;margin:0 auto}
+.fh-card2 .fh-card-note{margin:16px 0 0;color:#777;font-size:14px;line-height:1.6}
+.qr-spin{width:30px;height:30px;border:3px solid rgba(0,0,0,.12);border-top-color:#07c160;border-radius:50%;animation:apispin 1s linear infinite;margin:auto}
+.fh-foot{margin:auto auto 0;padding:44px 0 0;width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.9;text-align:left}
+.fh-foot-links{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.fh-foot-links button{background:none;border:0;padding:0;color:rgba(255,255,255,.75);font-size:12.5px;font-family:inherit}
+.fh-foot-links button:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.fh-foot-links .sep{margin:0 8px;color:rgba(255,255,255,.3)}
+.fh-foot-links .fb{margin-left:18px}
+.fh-foot p{margin:0}
+/* --- 首页 iOS 圆圈原地变二维码 --- */
+.plat.ios-qr{background:#fff;color:#191919;border-radius:18px;padding:8px 6px 6px;gap:2px}
+.plat.ios-qr:hover{background:#fff;transform:none}
+.plat.ios-qr .ios-qr-box{display:flex;align-items:center;justify-content:center;min-height:78px}
+.plat.ios-qr .ios-qr-grid{width:78px;height:78px;padding:5px;border:0;border-radius:0}
+.plat.ios-qr .ios-qr-note{font-size:11.5px;color:#888;line-height:1.5;padding:0 8px;text-align:center}
+.plat.ios-qr span:last-child{font-size:12px;line-height:1.3}
+/* 通用弹窗（下载说明 / 演示入口）：可关闭，点背景与按 Esc 也可关闭 */
+.dlg-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg-overlay[hidden]{display:none}
+.dlg{position:relative;background:#fff;border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:82vh;overflow-y:auto}
+.dlg h3{margin:0 0 10px;font-size:18px;padding-right:30px}
+.dlg p{margin:0 0 12px;color:#555;font-size:14.5px;line-height:1.7}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dlg-actions .btn{min-height:44px}
+.dlg-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f0f0f0;font-size:19px;line-height:1;flex-shrink:0}
 
 /* ===== 节点模式（内页节点级检视） ===== */
 .sp-node-toggle{
@@ -634,6 +772,15 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   </div>
 </div>
 
+<div class="dlg-overlay" id="dlgOverlay" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <button class="dlg-close" type="button" data-action="dlg-close" aria-label="关闭">×</button>
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -795,7 +942,7 @@ function platHistory(key){
   });
   return rel.concat(rest);
 }
-/* 20 个产品的核心能力（与 PRODUCTS 同序） */
+
 var PFEATS = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 var PFEATS_EN = []; /* 内容全部来自管理平台 API，此处不再保留内置数据（2026-12-02 去本地兜底） */
 
@@ -811,6 +958,9 @@ var apiEndpoint=null;          /* 已验证可用的端点 */
 var apiState='idle';           /* idle | loading | ok | fail */
 var apiSyncing=false;
 var PLAT_URLS={};              /* API 下发的下载地址，优先于内置规则 */
+var PLAT_STORE={};           /* 管理平台下发的商店外链（storeUrl）：App Store / AppGallery 等，未配置时为空 */
+var PLAT_STORE_VER={};       /* 商店版版本号（storeVersion），未配置时为空 */
+var PLAT_FILES={};           /* 管理平台下发的分包文件地址（files：{分包键: 外链}），未配置时为空 */              /* API 下发的下载地址，优先于内置规则 */
 var API_FAQS=null;             /* API 下发的 FAQ 列表 */
 var routeFetched={};
 /* 最近一次成功同步时 API 实际下发的条目集合（平台键已归一为正式键）。
@@ -899,6 +1049,11 @@ function applyPlatform(p){
   /* API 下发的若是 /download/<平台> 路径式地址（直链 404），一律改写成站内
      hash 路由再存，按钮 / 二维码 / 复制链接都不会再指向那个 404 地址 */
   if(p.downloadUrl) PLAT_URLS[key]=sanitizeDownloadUrl(p.downloadUrl, key);
+  /* 商店外链与分包文件地址：只接受站外 http(s) 地址，微信域名一律拒绝；
+     管理平台尚未提供这些字段时保持为空，页面按“未配置”处理（不编造链接） */
+  if(isStoreUrl(p.storeUrl)) PLAT_STORE[key]=p.storeUrl;
+  if(p.storeVersion) PLAT_STORE_VER[key]=String(p.storeVersion);
+  if(p.files && typeof p.files==='object') PLAT_FILES[key]=p.files;
 }
 function applyProducts(list){
   /* 空数组也是有效结果：后台把产品全部下线时，网格应随之清空，
@@ -973,6 +1128,7 @@ function updatePlatLabels(){
   document.querySelectorAll('.plat').forEach(function(b){
     var key=b.getAttribute('data-key');
     if(key==='web') return;
+    if(key==='ios' && iosQrOn) return; /* iOS 圆圈处于二维码态时不改写“扫描二维码下载” */
     var p=PLAT[key];
     if(!p) return;
     var label=p.apiName||p.file;
@@ -1026,10 +1182,14 @@ function syncFromApi(){
   }).then(function(){
     apiState='ok'; apiSyncing=false; setApiUi('ok');
     applyI18nTexts(); renderNews(); buildProducts(); updatePlatLabels(); applyVisibility();
+    /* 同步后才知道某移动端平台是否已下线：地址栏若正指着它，打开下线说明页 */
+    var _hr=parseHash();
+    if(_hr && _hr.type==='download' && isMobileDownloadKey(_hr.key) && isDelisted(_hr.key)){ openRoute(_hr.type, _hr.key); }
     if(currentRoute){
+      var _rk=currentRoute.type+':'+currentRoute.key;
       renderRoute();
-      var rk=currentRoute.type+':'+currentRoute.key;
-      if(!routeFetched[rk]){ routeFetched[rk]=1; refreshRouteData(currentRoute.type, currentRoute.key); }
+      /* renderRoute 可能因移动端路由拦截而关掉里页（currentRoute 被清空），此时不再拉取里页数据 */
+      if(currentRoute && !routeFetched[_rk]){ routeFetched[_rk]=1; refreshRouteData(currentRoute.type, currentRoute.key); }
     }
   }, function(){
     apiState='fail'; apiSyncing=false; setApiUi('fail');
@@ -1049,6 +1209,9 @@ function refreshRouteData(type, key){
   };
   var fail=function(){ routeFailed[rk]=1; done(); };
   if(type==='download'){
+    /* 已下线平台：首页同步已确认其下线，不再单独拉取（接口会 404，
+       否则会把已下线提示翻成加载失败） */
+    if(API_PLAT_KEYS && !API_PLAT_KEYS[canonicalPlatKey(key)]){ done(); return; }
     apiCall('apiGetPlatform', {key:key}).then(function(d){ if(d) applyPlatform(d); done(); }, fail);
   } else if(type==='page' && key==='changelog'){
     apiCall('apiListReleases', {}).then(function(d){ if(d) applyReleases(d.releases); done(); }, fail);
@@ -1062,6 +1225,8 @@ function refreshRouteData(type, key){
   } else if(type==='product'){
     apiCall('apiListProducts', {}).then(function(d){ if(d) applyProducts(d.products); done(); }, fail);
   } else if(type==='extra'){
+    /* 已下线特色版本：同下载页，不再单独拉取 */
+    if(API_EXTRA_KEYS && !API_EXTRA_KEYS[key]){ done(); return; }
     apiCall('apiListExtras', {}).then(function(d){
       if(d && d.extras){
         var ek={};
@@ -1099,6 +1264,10 @@ function canonicalRouteKey(type, key){
    - 路径式 /download/<平台>（如 https://jianim.com/download/iOS，直链 404）：
      改写成 https://jianim.com/#/download/<正式键>，不再指向 404；
    - 其余真实外链（安装包文件、web.jianim.com 等不含 /download/ 段的地址）原样保留。 */
+/* 商店外链是否可用：必须是站外 http(s) 地址；jianim.com 站内地址与微信域名一律不算商店链接 */
+function isStoreUrl(u){
+  return typeof u==='string' && /^https?:\/\//i.test(u) && !/jianim\.com/i.test(u) && !/weixin|tencent|dldir1v6/i.test(u);
+}
 function sanitizeDownloadUrl(url, fallbackKey){
   if(!url) return url;
   var u=String(url).trim();
@@ -1117,6 +1286,10 @@ function sanitizeDownloadUrl(url, fallbackKey){
   }
   return u;
 }
+/* 站内路由 hash：下载按钮的 href 用它，点击留在站内打开对应下载页，不跳 404 直链 */
+function platRouteHash(key){
+  return '#/download/'+canonicalPlatKey(key);
+}
 /* 绝对下载地址：供二维码、复制链接与「官方下载」展示使用，永远是可达的 hash 路由或真实外链 */
 function platUrl(key){
   key=canonicalPlatKey(key);
@@ -1124,10 +1297,6 @@ function platUrl(key){
   if(key==='web') return 'https://web.jianim.com';
   /* 无 API 下发地址时走站内路由（#/download/<平台>），避免 /download/<平台> 直链 404 */
   return 'https://jianim.com/#/download/'+key;
-}
-/* 站内路由 hash：下载按钮的 href 用它，点击留在站内打开对应下载页，不跳 404 直链 */
-function platRouteHash(key){
-  return '#/download/'+canonicalPlatKey(key);
 }
 function platField(d, key){
   if(isEn()){
@@ -1188,7 +1357,9 @@ function downloadNotesFor(key){
   var blob=new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
   var url=URL.createObjectURL(blob);
   var a=document.createElement('a');
-  a.href=url; a.download='JianXin-'+(PLAT_REQ[key].ver||'4.2.1')+'-'+d.file+'-release-notes.txt';
+  /* 文件名里的版本号只取 API 下发的版本；没有有效版本时不写版本号 */
+  var fv=(PLAT_REQ[key].ver && PLAT_REQ[key].ver!=='—') ? PLAT_REQ[key].ver : '';
+  a.href=url; a.download='JianXin-'+(fv?fv+'-':'')+d.file+'-release-notes.txt';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
   toastMsg(isEn()?I18N_EN.dlDone:'已下载版本说明，安装包请从 jianim.com 官方获取');
@@ -1211,8 +1382,62 @@ function routeFromPath(){
   var key=canonicalPlatKey(decodeURIComponent(m[1]));
   return PLAT[key] ? {type:'download', key:key} : null;
 }
+/* ============ 移动端下载：iOS / HarmonyOS 没有独立下载页，走首页圆圈行为 ============
+   iOS：圆圈原地变成二维码方块（编码管理平台下发的 storeUrl；未配置时显示“待配置”提示，不编造二维码）；
+   HarmonyOS：已发布且管理平台配置了应用市场外链时同标签页跳过去，未配置时圆圈无动作。
+   Android 用原版下载页（正常里页），不在此列。 */
+function isMobileDownloadKey(key){ key=canonicalPlatKey(key); return key==='ios' || key==='harmony'; }
+function isDelisted(key){ return !!(API_PLAT_KEYS && !API_PLAT_KEYS[canonicalPlatKey(key)]); }
+var iosQrOn=false, iosQrOrigHTML=null;
+function showIosQr(on){
+  var b=document.querySelector('.plat[data-key="ios"]');
+  if(!b) return;
+  if(on){
+    if(!iosQrOn) iosQrOrigHTML=b.innerHTML;
+    iosQrOn=true;
+    b.classList.add('ios-qr');
+    var store=PLAT_STORE.ios;
+    var inner='<span class="ios-qr-box">';
+    if(store) inner+='<div class="qr ios-qr-grid" data-qr="'+escT(store)+'" aria-label="QR"></div>';
+    else inner+='<span class="ios-qr-note">'+L('App Store 链接待配置','App Store link not configured yet')+'</span>';
+    inner+='</span><span>'+L('扫描二维码下载','Scan to download')+'</span>';
+    b.innerHTML=inner;
+    var q=b.querySelector('.ios-qr-grid');
+    if(q) buildQR(store, q);
+    if(location.hash!=='#/download/ios'){ hashGuard=true; location.hash='#/download/ios'; }
+  } else {
+    if(!iosQrOn) return;
+    iosQrOn=false;
+    b.classList.remove('ios-qr');
+    if(iosQrOrigHTML!=null) b.innerHTML=iosQrOrigHTML;
+    if(location.hash==='#/download/ios'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  }
+}
+function openMobileDownload(key){
+  key=canonicalPlatKey(key);
+  /* 先关里页（若正开着），回到首页 */
+  if(currentRoute){
+    currentRoute=null;
+    $('subpage').hidden=true;
+    document.body.style.overflow='';
+    $('subpage').classList.remove('dl-page','fh-page');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus=null;
+  }
+  if(key==='ios'){ showIosQr(true); return; }
+  var h='#/download/'+key;
+  if(location.hash!==h){ hashGuard=true; location.hash=h; }
+  if(key==='harmony'){
+    var u=PLAT_STORE.harmony;
+    if(u) location.href=u; /* 管理平台配置了应用市场外链：同标签页跳过去（与官方一致） */
+  }
+}
 function openRoute(type, key){
   if(!lastFocus) lastFocus=document.activeElement;
+  /* iOS / HarmonyOS 没有独立下载页：已发布时走首页圆圈行为（二维码 / 应用市场外链或无动作）；
+     已下线时走正常里页流程，显示下线说明 */
+  if(type==='download' && isMobileDownloadKey(key) && !isDelisted(key)){ openMobileDownload(key); return; }
+  showIosQr(false); /* 打开其他里页时，首页 iOS 圆圈恢复为苹果图标 */
   /* 入口统一归一：任何地方传 harmonyos / iOS 进来，都打开正式键的下载页，
      地址栏 hash 也同步写成正式路由 */
   currentRoute={type:type, key:canonicalRouteKey(type, key)};
@@ -1232,6 +1457,8 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
+  $('subpage').classList.remove('dl-page','fh-page');
+  showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.hash){ hashGuard=true; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; } }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
   lastFocus=null;
@@ -1263,16 +1490,23 @@ function renderRoute(){
     $('spMain').innerHTML=apiLoadingHTML(true);
     syncShellText(); onRouteRendered(); $('subpage').scrollTop=0; return;
   }
+  /* iOS / HarmonyOS 没有独立下载页：已发布时走首页圆圈行为，不渲染下载页 */
+  if(r.type==='download' && isMobileDownloadKey(r.key) && !isDelisted(r.key)){ openMobileDownload(r.key); return; }
   if(r.type==='download') html=buildDownloadPage(r.key);
   else if(r.type==='product') html=buildProductPage(parseInt(r.key,10));
   else if(r.type==='extra') html=buildExtraPage(r.key);
   else if(r.type==='page') html=buildStaticPage(r.key);
   $('spMain').innerHTML=html;
   syncShellText();
-  if(r.type==='download'){
-    var box=document.querySelector('#spMain .qr');
-    if(box) buildQR(platUrl(r.key), box);
-  }
+  /* 二维码：所有带 data-qr 的二维码节点都按各自地址绘制（下载页 / 文件助手 / 登录卡）；
+     带 data-qr-delay 的节点先显示加载圈，稍后才绘制二维码（与官方一致） */
+  document.querySelectorAll('#spMain .qr').forEach(function(box){
+    var u=box.getAttribute('data-qr') || (r.type==='download' ? platUrl(r.key) : null);
+    if(!u) return;
+    if(box.hasAttribute('data-qr-delay')){
+      setTimeout(function(){ if(document.body.contains(box)) buildQR(u, box); }, 800);
+    } else buildQR(u, box);
+  });
   onRouteRendered();
   $('subpage').scrollTop=0;
 }
@@ -1280,7 +1514,14 @@ function syncShellText(){
   var back=L('← 返回首页','← Back to home');
   $('spBackTop').textContent=back;
   $('spBackBottom').textContent=back;
-  $('spBrandName').textContent=L('简信','JianXin');
+  /* 下载页是官方式整页：隐藏通用页脚，语言切换只留 简 | EN；文件传输助手页无语言切换，导航名改为“简信传输助手” */
+  var _isDl = !!(currentRoute && currentRoute.type==='download');
+  var _isFh = _isDl && currentRoute.key==='web';
+  $('subpage').classList.toggle('dl-page', _isDl);
+  $('subpage').classList.toggle('fh-page', _isFh);
+  var _zhBtn=document.querySelector('#subpage [data-sp-locale="zh"]');
+  if(_zhBtn) _zhBtn.textContent=_isDl?'简':'简体';
+  $('spBrandName').textContent=_isFh?L('简信传输助手','JianXin File Transfer'):L('简信','JianXin');
   document.querySelectorAll('[data-sp-locale]').forEach(function(b){
     b.classList.toggle('active', b.getAttribute('data-sp-locale')===locale);
   });
@@ -1291,7 +1532,91 @@ function syncShellText(){
   });
 }
 
-/* ============ 里页：下载页（仿微信各端下载站） ============ */
+/* ============ 通用弹窗：下载说明 / 演示入口（可关闭；点背景与按 Esc 也可关闭） ============ */
+var dlgReturnFocus=null;
+function openDialog(title, bodyHTML, actions){
+  var ov=$('dlgOverlay'); if(!ov) return;
+  dlgReturnFocus=document.activeElement;
+  $('dlgTitle').textContent=title;
+  $('dlgBody').innerHTML=bodyHTML;
+  var box=$('dlgActions'); box.innerHTML='';
+  (actions||[]).forEach(function(a){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='btn '+(a.primary?'btn-primary':'btn-ghost');
+    b.textContent=a.label;
+    if(a.action) b.setAttribute('data-action', a.action);
+    if(a.route) b.setAttribute('data-route', a.route);
+    box.appendChild(b);
+  });
+  ov.hidden=false;
+  var c=ov.querySelector('.dlg-close'); if(c) c.focus();
+}
+function closeDialog(){
+  var ov=$('dlgOverlay'); if(!ov) return;
+  ov.hidden=true;
+  $('dlgBody').innerHTML=''; $('dlgActions').innerHTML='';
+  if(dlgReturnFocus && dlgReturnFocus.focus) dlgReturnFocus.focus();
+  dlgReturnFocus=null;
+}
+
+/* 管理平台下发的真实安装包外链：分包地址（files）优先于整包地址（downloadUrl）；
+   只有站外 http(s) 地址才算文件地址；jianim.com 站内路由与微信域名一律不算。
+   分包键约定（管理平台 files 字段用这些键）：Android {"64","32"}；Windows {"win64"}；
+   macOS {"mac"}；Linux {"x86-deb","x86-rpm","x86-appimage","arm-deb","arm-rpm","arm-appimage","loong-deb"} */
+function platFileUrl(key, fileKey){
+  key=canonicalPlatKey(key);
+  function ok(u){
+    if(!u || typeof u!=='string') return null;
+    if(!/^https?:\/\//i.test(u)) return null;
+    if(/weixin|tencent|dldir1v6/i.test(u)) return null; /* 微信域名永不外链 */
+    if(/^https?:\/\/jianim\.com\/#\/download\//i.test(u)) return null;
+    if(/^https?:\/\/jianim\.com\/download\//i.test(u)) return null;
+    return u;
+  }
+  if(fileKey && PLAT_FILES[key]){ var fu=ok(PLAT_FILES[key][fileKey]); if(fu) return fu; }
+  if(!fileKey) return ok(PLAT_URLS[key]);
+  return null;
+}
+/* 用临时 <a> 触发一次真实文件下载（新标签页，不离开本站） */
+function triggerDownload(url){
+  var a=document.createElement('a');
+  a.href=url; a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+/* 分包入口有真实文件地址时直接下载；没有则返回 false，调用方改开说明弹窗 */
+function tryDirectDownload(key, fileKey){
+  var u=platFileUrl(key, fileKey);
+  if(!u) return false;
+  triggerDownload(u);
+  return true;
+}
+/* 下载说明弹窗：管理平台未提供安装包文件地址时，主下载按钮打开它；
+   里面是真实可做的事（下载版本说明 .txt / 复制链接），不假装正在下载安装包 */
+function downloadDialogFor(key, variant){
+  key=canonicalPlatKey(key);
+  var d=PLAT[key]; if(!d) return;
+  var req=PLAT_REQ[key]||{};
+  var title=L('下载简信 '+d.file+' 版','Download JianXin for '+d.file)+(variant?' · '+variant:'');
+  var body;
+  if(key==='ios'){
+    body='<p>'+L('管理平台尚未配置 iOS 版在 App Store 的下载链接。当前可以先下载版本说明，或复制官方下载链接，稍后在手机上打开。','The admin platform has not configured an App Store link for the iOS edition yet. For now you can download the release notes or copy the official download link and open it on your phone later.')+'</p>';
+  } else {
+    body='<p>'+L('管理平台尚未提供 '+escT(req.ver||'—')+' 的安装包文件下载地址。当前可以先下载版本说明，或复制官方下载链接。','The admin platform has not provided an installer file URL for version '+escT(req.ver||'—')+' yet. For now you can download the release notes or copy the official download link.')+'</p>';
+  }
+  body+='<p style="color:#999;font-size:13px">'+L('安装包文件名与校验值（MD5 / SHA）请以管理平台提供的官方下载页为准；请勿从非官方渠道下载。','Installer file names and checksums (MD5 / SHA) follow the official download page provided by the admin platform; do not download from unofficial sources.')+'</p>';
+  openDialog(title, body, [
+    {label:L('下载版本说明 (.txt)', I18N_EN.dlNotes), action:'dlg-notes', primary:true},
+    {label:L('复制下载链接','Copy download link'), action:'dlg-copy'},
+    {label:L('关闭','Close'), action:'dlg-close'}
+  ]);
+}
+
+/* ============ 里页：下载页（按官方三模板 + 原版 Android 页） ============
+   Windows / macOS / Linux 是三个不同模板（见 CAPTURE2.md）；Android 用原版
+   下载页（mock 预览 + 安装步骤 + 版本信息表 + 历史版本表，见 buildAndroidPage）；
+   iOS / HarmonyOS 没有独立下载页（首页圆圈行为，见 openMobileDownload）；
+   文件传输助手是深灰扫码页（见 buildFileHelperPage）。版本/日期/系统要求只取 API。 */
 function mockHTML(key){
   var chat='<div class="bub l">'+L('文件发你了，查收一下','Sent you the file, check it out')+'</div>'
     +'<div class="bub r">'+L('收到，电脑上也能同步看到','Got it — synced on my computer too')+'</div>'
@@ -1324,58 +1649,199 @@ function mockHTML(key){
     +'<div class="mock-body"><div class="mock-side"><div class="on">'+L('工作群','Work group')+'</div><div>'+L('家人群','Family')+'</div><div>'+L('文件传输助手','File Transfer')+'</div><div>'+L('公众号','Accounts')+'</div></div>'
     +'<div class="mock-chat">'+chat+'</div></div></div></div>';
 }
+/* 底部灰色波浪（Windows / macOS / Linux 三页共用） */
+var DL_WAVE='<svg class="dl-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,50 C240,85 480,15 720,45 C960,75 1200,20 1440,50 L1440,90 L0,90 Z" fill="#ededed"/></svg>';
+/* 白色下载箭头（放在圆圈里的图标） */
+var DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 11.5 12 17l5.5-5.5"/><path d="M4 20h16"/></svg>';
+/* 桌面下载页的官方式页脚：Windows（隐私 + 许可协议 + 版权） */
+function dlFootWin(){
+  return '<footer class="dl-foot">'
+    +'<p><button type="button" data-route="page:privacy">《'+L('简信隐私保护指引','JianXin Privacy Guide')+'》</button></p>'
+    +'<p><button type="button" data-route="page:terms">《'+L('简信软件许可及服务协议','JianXin Software License and Service Agreement')+'》</button></p>'
+    +'<p>Copyright © 2024 - 2026 JianXin. All Rights Reserved.</p></footer>';
+}
+/* macOS / Linux 页脚：关于我们 | 服务条款 | 客服中心 | 隐私保护指引 + 版权 */
+function dlFootDocs(){
+  return '<footer class="dl-foot">'
+    +'<p><button type="button" data-route="page:about">'+L('关于我们','About')+'</button><span class="sep">|</span>'
+    +'<button type="button" data-route="page:terms">'+L('服务条款','Terms')+'</button><span class="sep">|</span>'
+    +'<button type="button" data-route="page:support">'+L('客服中心','Support')+'</button><span class="sep">|</span>'
+    +'<button type="button" data-route="page:privacy">'+L('隐私保护指引','Privacy Guide')+'</button></p>'
+    +'<p>Copyright © 2024 - 2026 JianXin. All Rights Reserved.</p></footer>';
+}
 function buildDownloadPage(key){
-  key=canonicalPlatKey(key); /* 别名直达（harmonyos / iOS）先归一，再查平台数据 */
-  /* 后台已下线（同步成功且 API 未下发该平台）：只显示下线说明，不再提供下载；
-     下线判定在查数据之前，平台数据为空时也不应走到 404 */
+  key=canonicalPlatKey(key);
+  /* 后台已下线：只显示下线说明；下线判定在查数据之前 */
+  if(API_PLAT_KEYS && !API_PLAT_KEYS[key]){ var lb=PLAT_LABEL[key]||{zh:key,en:key}; return offlineHTML(escT(L(lb.zh, lb.en))); }
+  if(key==='web') return buildFileHelperPage();
+  if(key==='windows') return buildWindowsPage();
+  if(key==='macos') return buildMacPage();
+  if(key==='linux') return buildLinuxPage();
+  if(key==='android') return buildAndroidPage();
+  /* iOS / HarmonyOS 没有独立下载页，正常路由不会走到这里 */
+  return '<div class="page-title"><h1>404</h1></div>';
+}
+/* ============ Windows 下载页（单列居中：标题 + 副标题 + 更新说明 + 两行下载按钮） ============
+   官方页底部还有一张产品截图——本站没有真实的简信 Windows 截图，不画假聊天界面，
+   该区域直接留空（待真实截图素材）；QQ 群行官方有、本站没有，不显示。 */
+function buildWindowsPage(){
+  var d=PLAT.windows; if(!d) return '<div class="page-title"><h1>404</h1></div>';
+  var req=PLAT_REQ.windows||{};
+  var notes=platNotes('windows').slice(0,2);
+  var ver=(req.ver && req.ver!=='—') ? req.ver : '';
+  var sysTxt=(req.sys && req.sys!=='—') ? escT(L(req.sys, req.enSys)) : '';
+  var fileUrl=platFileUrl('windows');
+  var line1=L('下载 ','Download ')+(ver?escT(ver)+' ':'')+L('(64位）','(64-bit)');
+  var line2=sysTxt ? L('适用于 ','For ')+sysTxt : '';
+  var btnInner='<span class="win-dl-ic">'+DL_ICON+'</span><span class="win-dl-t"><b>'+line1+'</b>'+(line2?'<small>'+line2+'</small>':'')+'</span>';
+  var btn = fileUrl
+    ? '<a class="btn btn-primary win-dl" href="'+escT(fileUrl)+'" target="_blank" rel="noopener">'+btnInner+'</a>'
+    : '<button class="btn btn-primary win-dl" type="button" data-action="dl-dialog" data-file="win64">'+btnInner+'</button>';
+  var html='<section class="win-page">'
+    +'<h1>'+L('简信 Windows 版','JianXin for Windows')+'</h1>'
+    +'<p class="win-sub">'+L('多桌面端统一','Unified across desktops')+'</p>'
+    +'<hr class="win-div">'
+    +(notes.length?'<ul class="win-notes">'+notes.map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')+'</ul>':'')
+    +'<div class="win-more"><button class="link-btn" type="button" data-route="page:changelog">'+L('更多日志 >','More release notes >')+'</button></div>'
+    + btn
+    +'</section>'
+    + DL_WAVE
+    + dlFootWin();
+  return html;
+}
+/* ============ macOS 下载页（中央 macOS 窗口模型 + 两侧模糊侧窗） ============
+   窗口内文案与 Windows 完全相同（副标题 + 同两条更新说明）；App Store 按钮仅当管理平台
+   同时提供 storeUrl 与 storeVersion 时出现（当前未配置，不显示、不硬编码 4.2.0）。 */
+function buildMacPage(){
+  var d=PLAT.macos; if(!d) return '<div class="page-title"><h1>404</h1></div>';
+  var req=PLAT_REQ.macos||{};
+  var notes=platNotes('windows').slice(0,2); /* 与 Windows 同文案、同两条更新说明 */
+  var ver=(req.ver && req.ver!=='—') ? req.ver : '';
+  var sysTxt=(req.sys && req.sys!=='—') ? escT(L(req.sys, req.enSys)) : '';
+  var fileUrl=platFileUrl('macos');
+  var greenInner='<span class="win-dl-ic">'+DL_ICON+'</span><span class="win-dl-t"><b>'+L('立即下载 ','Download now ')+(ver?escT(ver):'')+'</b></span>';
+  var greenBtn = fileUrl
+    ? '<a class="btn btn-primary" href="'+escT(fileUrl)+'" target="_blank" rel="noopener">'+greenInner+'</a>'
+    : '<button class="btn btn-primary" type="button" data-action="dl-dialog" data-file="mac">'+greenInner+'</button>';
+  var storeBtn='';
+  if(PLAT_STORE.macos && PLAT_STORE_VER.macos){
+    storeBtn='<a class="btn mac-store" href="'+escT(PLAT_STORE.macos)+'" target="_blank" rel="noopener">'+PLAT_ICONS.macos+'<span>'+L('Mac App Store 下载 ','Download on the Mac App Store ')+escT(PLAT_STORE_VER.macos)+'</span></a>';
+  }
+  var html='<section class="mac-stage">'
+    +'<div class="mac-side-win mac-side-l" aria-hidden="true"><div class="mac-side-bar"><i></i><i></i><i></i></div><div class="mac-side-body"><i class="w"></i><i class="g"></i><i class="w"></i><i class="g"></i></div></div>'
+    +'<div class="mac-side-win mac-side-r" aria-hidden="true"><div class="mac-side-bar"><i></i><i></i><i></i></div><div class="mac-side-body"><i class="g"></i><i class="w"></i><i class="g"></i></div></div>'
+    +'<div class="mac-win"><div class="mac-win-bar"><i class="r"></i><i class="y"></i><i class="g"></i><b>'+L('简信','JianXin')+'</b></div>'
+    +'<div class="mac-win-body"><div class="mac-win-side" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
+    +'<div class="mac-win-main">'
+    +'<h1>'+L('简信 macOS 版','JianXin for macOS')+'</h1>'
+    +'<p class="win-sub">'+L('多桌面端统一','Unified across desktops')+'</p>'
+    +'<hr class="win-div">'
+    +(notes.length?'<ul class="win-notes">'+notes.map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')+'</ul>':'')
+    +'<div class="win-more"><button class="link-btn" type="button" data-route="page:changelog">'+L('更多日志 >','More release notes >')+'</button></div>'
+    +'<div class="mac-btns">'+greenBtn+storeBtn+'</div>'
+    +'<div><button class="link-btn mac-help" type="button" data-action="mac-help">'+L('安装遇到问题','Installation problem')+'</button></div>'
+    +(sysTxt?'<p class="mac-sys">'+L('适用于 ','For ')+sysTxt+'</p>':'')
+    +'</div></div></div></section>'
+    + DL_WAVE
+    + dlFootDocs();
+  return html;
+}
+/* 「安装遇到问题」弹窗：两张示意图为通用 CSS 图示（macOS 报错对话框 + 访达右键菜单，
+   图内无品牌文案），下方两段文字按官方改写为简信；待真实截图后替换图示。 */
+function openMacHelpDialog(){
+  var body='<div class="mac-diagrams">'
+    +'<div class="mac-diag"><div class="mac-diag-bar"><i></i><i></i><i></i></div><div class="mac-diag-body"><span class="mac-diag-alert">!</span><div class="bar"></div><div class="bar" style="margin-left:34px;margin-right:34px"></div><div class="mac-diag-btns"><span>'+L('取消','Cancel')+'</span><span class="on">'+L('移到废纸篓','Move to Trash')+'</span></div></div></div>'
+    +'<div class="mac-diag"><div class="mac-diag-menu"><span>'+L('打开','Open')+'</span><span>'+L('显示简介','Get Info')+'</span><span>'+L('压缩','Compress')+'</span><span class="on">'+L('移到废纸篓','Move to Trash')+'</span></div></div>'
+    +'</div>'
+    +'<p>'+L('若安装时遇到以上提示，则参考后图进行操作。','If you see the prompt above during installation, follow the illustration below.')+'</p>'
+    +'<p>'+L('打开访达 > 应用程序，找到简信后，右键“移到废纸篓”。这样删除将保留简信数据。然后重新安装简信即可。','Open Finder > Applications, find JianXin, then right-click “Move to Trash”. This keeps your JianXin data. Then reinstall JianXin.')+'</p>';
+  openDialog(L('安装遇到问题','Installation problem'), body, [
+    {label:L('关闭','Close'), action:'dlg-close'}
+  ]);
+}
+
+/* ============ Linux 下载页（最简模板：标题 + 版本号 + 三架构按钮 + 悬停下拉） ============
+   悬停/聚焦任一架构按钮，在其下方弹出白色下拉框，列出带下载图标的格式链接；
+   X86 与 ARM 为 deb / rpm / AppImage，LoongArch 只有 deb。格式链接无真实文件地址时
+   打开说明弹窗，管理平台下发对应分包地址后变直接下载。 */
+var DL_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 11.5 12 17l5.5-5.5"/><path d="M4 20h16"/></svg>';
+function lxFormatBtn(arch, fmt, fileKey){
+  return '<button type="button" data-action="dl-dialog" data-variant="'+arch+' · '+fmt+'" data-file="'+fileKey+'">'+DL_ARROW+fmt+'</button>';
+}
+function buildLinuxPage(){
+  var d=PLAT.linux; if(!d) return '<div class="page-title"><h1>404</h1></div>';
+  var req=PLAT_REQ.linux||{};
+  var ver=(req.ver && req.ver!=='—') ? escT(req.ver) : '—';
+  var tux='<svg class="lx-tux" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 6 C68 6 56 42 56 82 C56 106 50 124 42 144 C34 164 28 184 32 204 C36 224 64 234 100 234 C136 234 164 224 168 204 C172 184 166 164 158 144 C150 124 144 106 144 82 C144 42 132 6 100 6 Z" fill="#e9e9e9"/><ellipse cx="100" cy="150" rx="38" ry="58" fill="#f6f6f6"/><ellipse cx="80" cy="66" rx="6" ry="8" fill="#fff"/><ellipse cx="120" cy="66" rx="6" ry="8" fill="#fff"/><circle cx="81" cy="68" r="3" fill="#c6c6c6"/><circle cx="119" cy="68" r="3" fill="#c6c6c6"/><path d="M93 84 L100 94 L107 84 Z" fill="#e3cd9a"/><ellipse cx="66" cy="222" rx="18" ry="8" fill="#e3cd9a"/><ellipse cx="134" cy="222" rx="18" ry="8" fill="#e3cd9a"/><ellipse cx="52" cy="140" rx="10" ry="34" fill="#dedede" transform="rotate(12 52 140)"/><ellipse cx="148" cy="140" rx="10" ry="34" fill="#dedede" transform="rotate(-12 148 140)"/></svg>';
+  var html='<section class="lx-page">'
+    +'<h1>'+L('简信 Linux 版','JianXin for Linux')+'</h1>'
+    +'<p class="lx-ver">'+ver+'</p>'
+    +'<div class="lx-arch">'
+    +'<div class="lx-arch-item"><button class="lx-btn" type="button" data-action="lx-arch">'+L('X86 版','X86')+'</button><div class="lx-drop">'
+      + lxFormatBtn('X86','.deb','x86-deb') + lxFormatBtn('X86','.rpm','x86-rpm') + lxFormatBtn('X86','AppImage','x86-appimage')
+      +'</div></div>'
+    +'<div class="lx-arch-item"><button class="lx-btn" type="button" data-action="lx-arch">'+L('ARM 版','ARM')+'</button><div class="lx-drop">'
+      + lxFormatBtn('ARM','.deb','arm-deb') + lxFormatBtn('ARM','.rpm','arm-rpm') + lxFormatBtn('ARM','AppImage','arm-appimage')
+      +'</div></div>'
+    +'<div class="lx-arch-item"><button class="lx-btn" type="button" data-action="lx-arch">'+L('LoongArch 版','LoongArch')+'</button><div class="lx-drop">'
+      + lxFormatBtn('LoongArch','.deb','loong-deb')
+      +'</div></div>'
+    +'</div>'
+    + tux
+    +'</section>'
+    + DL_WAVE
+    + dlFootDocs();
+  return html;
+}
+/* ============ 文件传输助手网页版（深炭灰扫码页，不是下载页） ============
+   整页深炭灰，无语言切换、无版本号、无下载按钮；中央白色圆角卡片：深青色小标题 +
+   二维码（先显示灰色加载圈，稍后出现）+ 扫码提示；页脚左为隐私/许可/反馈，右为版权。 */
+function buildFileHelperPage(){
+  /* 后台已下线：只显示下线说明；下线判定在查数据之前 */
+  if(API_PLAT_KEYS && !API_PLAT_KEYS.web){ var lb=PLAT_LABEL.web; return offlineHTML(escT(L(lb.zh, lb.en))); }
+  var url=platUrl('web');
+  var html='<div class="fh-dark">'
+    +'<h1 class="fh-title">'+L('使用文件传输助手，手机电脑轻松互传文件。','Transfer files between phone and computer with File Transfer.')+'</h1>'
+    +'<div class="fh-card2"><p class="fh-card-title">'+L('简信文件传输助手网页版','JianXin File Transfer — Web')+'</p>'
+    +'<div class="qr fh-qr" data-qr="'+escT(url)+'" data-qr-delay="1" aria-label="QR"><span class="qr-spin"></span></div>'
+    +'<p class="fh-card-note">'+L('使用手机简信扫码传输文件','Open JianXin on your phone and scan to transfer files')+'</p></div>'
+    +'<div class="fh-foot"><div class="fh-foot-links">'
+    +'<button type="button" data-route="page:privacy">'+L('隐私保护指引','Privacy Guide')+'</button><span class="sep">|</span>'
+    +'<button type="button" data-route="page:terms">'+L('软件许可及服务协议','Software License and Service Agreement')+'</button>'
+    +'<button type="button" class="fb" data-route="page:support">'+L('反馈与建议','Feedback')+'</button>'
+    +'</div><p>Copyright © 2024 - 2026 JianXin. All Rights Reserved.</p></div>'
+    +'</div>';
+  return html;
+}
+/* ============ Android 下载页（原版页原样恢复，仅下载动作改为诚实做法） ============
+   原版结构：标题 + 版本标签 + 主下载按钮 + 下载版本说明 + 64/32 位入口 + 二维码
+   + 手机预览 + 功能亮点 + 安装步骤 + 版本信息表 + 最新更新内容 + 历史版本表 + 其他平台。
+   主按钮与分包入口：管理平台下发真实安装包地址时直接下载，否则打开说明弹窗（不指向本站自链）。 */
+function buildAndroidPage(){
+  var key='android';
   if(API_PLAT_KEYS && !API_PLAT_KEYS[key]){ var lb=PLAT_LABEL[key]||{zh:key,en:key}; return offlineHTML(escT(L(lb.zh, lb.en))); }
   var d=PLAT[key]; if(!d) return '<div class="page-title"><h1>404</h1></div>';
   var req=PLAT_REQ[key]||{};
   var feats=(isEn()?PLAT_FEATS_EN[key]:PLAT_FEATS[key])||[];
   if(locale==='tw') feats=feats.map(function(f){ return [s2t(f[0]), s2t(f[1])]; });
   var notes=platNotes(key);
-  var isWeb=(key==='web');
-  var isMobile=(key==='android'||key==='ios'||key==='harmony');
   var url=platUrl(key);
-  /* 下载按钮走站内路由 #/download/<正式键>：不再用 API 下发的 /download/<平台>
-     路径式地址（直链 404）。网页版按钮的真实目标是 web.jianim.com，保持外链。 */
   var routeUrl=platRouteHash(key);
-  var primaryHref=isWeb ? url : routeUrl;
-  var primaryTarget=isWeb ? ' target="_blank" rel="noopener"' : '';
-  /* 分包 / 分架构入口：格式与架构取自已有平台说明；现有数据没有各分包的独立
-     地址，入口统一指向本平台官方下载页，不编造单独的安装包链接 */
-  var variants=[];
-  if(key==='android') variants=[L('64 位版','64-bit'), L('32 位版','32-bit')];
-  else if(key==='macos') variants=[L('Apple Silicon 版','Apple Silicon'), L('Intel 版','Intel')];
-  else if(key==='linux') variants=['.deb','.rpm','AppImage'];
-  var variantHTML='';
-  if(variants.length){
-    variantHTML='<div class="dl-variants">'
-      + variants.map(function(v){ return '<a href="'+escT(routeUrl)+'">'+escT(v)+'</a>'; }).join('')
-      +'</div><p class="dl-variant-note">'+L('以上入口均前往本平台官方下载页，由下载页按你的设备提供对应安装包；官网现有数据未提供各分包的独立地址与校验值。','Each entry opens this platform\u2019s official download page, which serves the right package for your device. Separate per-package URLs and checksums are not part of the current site data.')+'</p>';
-  }
-  /* 二维码文案按设备类型区分：桌面版扫码是打开本页在电脑上继续，不再写「下载到手机」 */
-  var qrText;
-  if(isWeb) qrText=L('手机打开简信扫一扫，即可在浏览器中使用文件传输助手。','Open JianXin on your phone and scan to use File Transfer in the browser.');
-  else if(isMobile) qrText=L('用手机扫一扫二维码，直接下载到手机；也可以复制链接到手机浏览器打开。','Scan with your phone to download, or copy the link and open it on your phone.');
-  else qrText=L('当前在电脑上：直接点上方按钮即可下载安装。用手机扫码打开的是本页，方便在手机上查看版本信息。','On a computer? Just use the download button above. Scanning with a phone opens this page, handy for checking version info on the go.');
-  /* 安装 / 使用步骤：按设备类型给已有流程，不涉及虚构步骤 */
-  var steps;
-  if(isWeb){
-    steps=isEn()
-      ? [['Open web.jianim.com','Type web.jianim.com in your desktop browser'],['Scan to sign in','Open JianXin on your phone and scan the QR code on the page'],['Start transferring','Pick files on either side; they arrive on the other in seconds']]
-      : [['打开 web.jianim.com','在电脑浏览器地址栏输入 web.jianim.com'],['扫码登录','用手机简信扫一扫页面上的二维码登录'],['开始互传','在手机或电脑上选文件，对方立即收到']];
-  } else if(isMobile){
-    steps=isEn()
-      ? [['Scan or tap download','Scan the QR code on this page, or tap the download button'],['Follow the system prompts','Allow the install if your system asks, then finish setup'],['Sign in and sync','Sign in with your account; chats sync across devices automatically']]
-      : [['扫码或点下载','扫描本页二维码，或点击上方下载按钮'],['按系统提示安装','如系统询问是否允许安装，确认后完成安装'],['登录并同步','用你的账号登录，聊天记录自动多端同步']];
-  } else {
-    steps=isEn()
-      ? [['Download the installer','Use the download button above on this computer'],['Run the installer','Open the downloaded file and follow the setup prompts'],['Sign in and sync','Sign in with your account; chats sync across devices automatically']]
-      : [['下载安装包','在本台电脑上点击上方按钮下载'],['运行安装','打开下载好的文件，按提示完成安装'],['登录并同步','用你的账号登录，聊天记录自动多端同步']];
-  }
+  var fileUrl=platFileUrl(key);
+  /* 主下载按钮：有真实安装包外链时直接下载，否则打开下载说明弹窗 */
+  var primaryHTML = fileUrl
+    ? '<a class="btn btn-primary" href="'+escT(fileUrl)+'" target="_blank" rel="noopener">'+escT(platField(d,'primary'))+'</a>'
+    : '<button class="btn btn-primary" type="button" data-action="dl-dialog" data-file="64">'+escT(platField(d,'primary'))+'</button>';
+  /* 64 / 32 位入口：有对应分包地址时直接下载，否则打开下载说明弹窗 */
+  var variantHTML='<div class="dl-variants">'
+    +'<button type="button" data-action="dl-dialog" data-variant="'+L('64 位版','64-bit')+'" data-file="64">'+L('64 位版','64-bit')+'</button>'
+    +'<button type="button" data-action="dl-dialog" data-variant="'+L('32 位版','32-bit')+'" data-file="32">'+L('32 位版','32-bit')+'</button>'
+    +'</div><p class="dl-variant-note">'+L('64 位安装包适合大部分手机设备；32 位安装包适合较早面世的手机设备。','The 64-bit installer fits most phones; the 32-bit installer fits earlier models.')+'</p>';
+  var qrText=L('用手机扫一扫二维码，直接下载到手机；也可以复制链接到手机浏览器打开。','Scan with your phone to download, or copy the link and open it on your phone.');
+  var steps=isEn()
+    ? [['Scan or tap download','Scan the QR code on this page, or tap the download button'],['Follow the system prompts','Allow the install if your system asks, then finish setup'],['Sign in and sync','Sign in with your account; chats sync across devices automatically']]
+    : [['扫码或点下载','扫描本页二维码，或点击上方下载按钮'],['按系统提示安装','如系统询问是否允许安装，确认后完成安装'],['登录并同步','用你的账号登录，聊天记录自动多端同步']];
   if(locale==='tw') steps=steps.map(function(s){ return [s2t(s[0]), s2t(s[1])]; });
-  /* 历史版本：来自完整更新日志的已有条目 */
   var hist=platHistory(key);
   var histHTML=hist.map(function(log){
     var hit = log.plat===key || ((key==='windows'||key==='macos') && log.plat==='windows');
@@ -1392,17 +1858,17 @@ function buildDownloadPage(key){
     +'<p class="dl-sub">'+escT(platField(d,'desc'))+'</p>'
     +'<div class="dl-chips"><span>'+L('版本','Version')+' '+escT(req.ver)+'</span><span>'+escT(req.date)+'</span><span>'+escT(L(req.sys, req.enSys))+'</span></div>'
     +'<div class="dl-actions2">'
-    +'<a class="btn btn-primary" href="'+escT(primaryHref)+'"'+primaryTarget+'>'+escT(platField(d,'primary'))+'</a>'
-    +(isWeb?'':'<button class="btn btn-ghost" type="button" data-action="notes">'+L('下载版本说明 (.txt)', I18N_EN.dlNotes)+'</button>')
+    + primaryHTML
+    +'<button class="btn btn-ghost" type="button" data-action="notes">'+L('下载版本说明 (.txt)', I18N_EN.dlNotes)+'</button>'
     +'</div>'
     + variantHTML
-    +'<div class="dl-qr-row"><div class="qr" aria-label="QR"></div><p>'+qrText+'<br><button class="link-btn" type="button" data-action="copy">'+L('复制下载链接','Copy download link')+'</button></p></div>'
+    +'<div class="dl-qr-row"><div class="qr" data-qr="'+escT(url)+'" aria-label="QR"></div><p>'+qrText+'<br><button class="link-btn" type="button" data-action="copy">'+L('复制下载链接','Copy download link')+'</button></p></div>'
     + mockHTML(key)
     +'</section>'
     +'<section class="sp-sec"><h2>'+L('功能亮点','Highlights')+'</h2><div class="feat-grid">'
     + feats.map(function(f){ return '<div class="feat-cell"><b>'+escT(f[0])+'</b><p>'+escT(f[1])+'</p></div>'; }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+(isWeb?L('使用步骤','How to use'):L('安装步骤','Install steps'))+'</h2><div class="steps">'
+    +'<section class="sp-sec"><h2>'+L('安装步骤','Install steps')+'</h2><div class="steps">'
     + steps.map(function(s,i){ return '<div class="step"><i>'+(i+1)+'</i><b>'+escT(s[0])+'</b><p>'+escT(s[1])+'</p></div>'; }).join('')
     +'</div></section>'
     +'<section class="sp-sec"><h2>'+L('版本信息','Version info')+'</h2><table class="req-table">'
@@ -1411,11 +1877,9 @@ function buildDownloadPage(key){
     +'<tr><th>'+L('系统要求','Requires')+'</th><td>'+escT(L(req.sys, req.enSys))+'</td></tr>'
     +'<tr><th>'+L('适用设备','Devices')+'</th><td>'+escT(L(req.dev, req.enDev))+'</td></tr>'
     +'<tr><th>'+L('发布日期','Released')+'</th><td>'+escT(req.date)+'</td></tr>'
-    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(primaryHref)+'"'+primaryTarget+' style="color:#07a854">'+escT(url)+'</a></td></tr>'
+    +'<tr><th>'+L('官方下载','Official')+'</th><td><a href="'+escT(routeUrl)+'" style="color:#07a854">'+escT(url)+'</a></td></tr>'
     +'</table>'
-    +(isWeb
-      ? '<p class="pkg-note">'+L('支持的浏览器：Chrome、Edge、Firefox、Safari 最新版。单个文件大小与格式限制以网页版页面内的实时提示为准，官网现有数据未提供固定数值。','Supported browsers: latest Chrome, Edge, Firefox and Safari. Per-file size and format limits follow the live notice shown inside the web app; no fixed values are part of the current site data.')+'</p>'
-      : '<p class="pkg-note">'+L('安装包文件名与校验值（MD5 / SHA）现有数据未提供，请以官方下载页显示为准；请勿从非官方渠道下载。','Installer file names and checksums (MD5 / SHA) are not part of the current site data — rely on the official download page, and do not download from unofficial sources.')+'</p>')
+    +'<p class="pkg-note">'+L('安装包文件名与校验值（MD5 / SHA）现有数据未提供，请以官方下载页显示为准；请勿从非官方渠道下载。','Installer file names and checksums (MD5 / SHA) are not part of the current site data — rely on the official download page, and do not download from unofficial sources.')+'</p>'
     +'</section>'
     +'<section class="sp-sec"><h2>'+L('最新更新内容','Latest changes')+' · '+escT(req.ver)+'</h2><ul class="notes">'
     + notes.map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
@@ -1553,6 +2017,7 @@ function buildChangelogPage(){
 function setLocale(next){
   if(next===locale) return;
   locale=next;
+  showIosQr(false); /* 切换语言时，首页 iOS 圆圈恢复为苹果图标 */
   document.documentElement.lang = next==='en' ? 'en' : (next==='tw' ? 'zh-Hant' : 'zh-CN');
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.locale===next); });
   /* 静态文案：全部查三语字典赋值，不再改写/缓存 DOM 文本节点 */
@@ -1574,7 +2039,11 @@ document.querySelectorAll('.lang-btn').forEach(function(b){
   b.addEventListener('click', function(){ setLocale(b.getAttribute('data-locale')); });
 });
 document.querySelectorAll('.plat').forEach(function(b){
-  b.addEventListener('click', function(){ openRoute('download', b.getAttribute('data-key')); });
+  b.addEventListener('click', function(){
+    /* iOS 圆圈处于二维码态时，再点一次恢复为苹果图标（不走 openRoute，避免 hashchange 再次打开） */
+    if(b.getAttribute('data-key')==='ios' && iosQrOn){ showIosQr(false); return; }
+    openRoute('download', b.getAttribute('data-key'));
+  });
 });
 document.querySelectorAll('.extra').forEach(function(b){
   b.addEventListener('click', function(){ openRoute('extra', b.getAttribute('data-extra')); });
@@ -1593,6 +2062,7 @@ document.addEventListener('click', function(e){
   while(t && t!==document){
     if(t.nodeType===1 && t.hasAttribute){
       if(t.hasAttribute('data-route')){
+        closeDialog(); /* 弹窗里的跳转先关弹窗，再打开目标里页 */
         var parts=t.getAttribute('data-route').split(':');
         openRoute(parts[0], parts[1]);
         return;
@@ -1602,6 +2072,17 @@ document.addEventListener('click', function(e){
         if(act==='home'){ closeSub(); return; }
         if(act==='copy' && currentRoute && currentRoute.type==='download'){ copyLinkFor(currentRoute.key); return; }
         if(act==='notes' && currentRoute && currentRoute.type==='download'){ downloadNotesFor(currentRoute.key); return; }
+        if(act==='dl-dialog' && currentRoute && currentRoute.type==='download'){
+          var _fk=t.getAttribute('data-file');
+          if(_fk && tryDirectDownload(currentRoute.key, _fk)) return;
+          downloadDialogFor(currentRoute.key, t.getAttribute('data-variant')); return;
+        }
+        if(act==='mac-help'){ openMacHelpDialog(); return; }
+        if(act==='lx-arch'){ var _it=t.closest('.lx-arch-item'); if(_it) _it.classList.toggle('open'); return; }
+        if(act==='dlg-close'){ closeDialog(); return; }
+        if(act==='dlg-notes' && currentRoute && currentRoute.type==='download'){ downloadNotesFor(currentRoute.key); return; }
+        if(act==='dlg-copy' && currentRoute && currentRoute.type==='download'){ copyLinkFor(currentRoute.key); return; }
+        if(act==='dlg-home'){ closeDialog(); closeSub(); return; }
         if(act==='scroll-feats'){ var f=$('spFeats'); if(f) f.scrollIntoView({behavior:'smooth'}); return; }
         if(act==='retry-api'){ setApiUi('loading'); syncFromApi(); return; }
         if(act==='retry-route'){ if(currentRoute){ var rk=currentRoute.type+':'+currentRoute.key; delete routeFailed[rk]; renderRoute(); refreshRouteData(currentRoute.type, currentRoute.key); } return; }
@@ -1610,6 +2091,8 @@ document.addEventListener('click', function(e){
     t=t.parentNode;
   }
 });
+/* 弹窗背景点击关闭（点中弹窗本体不关闭） */
+$('dlgOverlay').addEventListener('click', function(e){ if(e.target===$('dlgOverlay')) closeDialog(); });
 /* 客服中心里页的 FAQ 搜索过滤 */
 document.addEventListener('input', function(e){
   if(e.target && e.target.id==='supportQ'){
@@ -1630,6 +2113,9 @@ window.addEventListener('hashchange', function(){
     if(location.hash!==routeHash(r)){
       try{ history.replaceState(null,'',location.pathname+location.search+routeHash(r)); }catch(e){}
     }
+    /* iOS / HarmonyOS 没有独立下载页：已发布时走首页圆圈行为 */
+    if(r.type==='download' && isMobileDownloadKey(r.key) && !isDelisted(r.key)){ openMobileDownload(r.key); return; }
+    if(!(r.type==='download' && r.key==='ios')) showIosQr(false);
     if(!currentRoute || currentRoute.type!==r.type || currentRoute.key!==r.key){
       currentRoute=r;
       if(!lastFocus) lastFocus=document.activeElement;
@@ -1637,16 +2123,21 @@ window.addEventListener('hashchange', function(){
       document.body.style.overflow='hidden';
       renderRoute();
     }
-  } else if(currentRoute){
-    currentRoute=null;
-    $('subpage').hidden=true;
-    document.body.style.overflow='';
+  } else {
+    showIosQr(false);
+    if(currentRoute){
+      currentRoute=null;
+      $('subpage').hidden=true;
+      document.body.style.overflow='';
+    }
   }
 });
 
-/* ============ 键盘：Esc 关闭 ============ */
+/* ============ 键盘：Esc 关闭（弹窗优先于里页） ============ */
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){
+    var ov=$('dlgOverlay');
+    if(ov && !ov.hidden){ closeDialog(); return; }
     if(currentRoute) closeSub();
   }
 });
