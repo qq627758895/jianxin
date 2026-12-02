@@ -2901,10 +2901,37 @@ function buildShopPage(p){
 /* ---- 6 表情开放平台：注册流 + 投稿规格 + 变现（付费表情不套用原站货币） ---- */
 function buildStickerPage(p){
   var PG=p.page||{};
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+  /* 原站顶栏：Logo 与登录为 javascript:;（无直接跳转，不虚构登录弹窗）；登录开诚实演示登录弹窗，
+     常见问题开指引未发布弹窗，注册指向本页注册流程区（scroll-sec，真实跳转）。无死按钮。 */
+  var html='<div class="nav-row"><span style="font-weight:700;padding:9px 12px;font-size:15px">'+escT(pgL(PG,'navLogo'))+'</span><span class="nav-spacer"></span>'
+    +'<button type="button" data-action="demo" data-demo="guide" data-entry="'+escT(pgL(PG,'navFaq'))+'">'+pgL(PG,'navFaq')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="login">'+pgL(PG,'navLogin')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sticker-reg">'+pgL(PG,'navRegister')+'</button></div>'
+    +'<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'noticeTitle')+'</h2>'
+    + pgArr(PG,'notices').map(function(n){
+        return '<div class="flow-step"><div><h3>'+pgT(n.title)+'</h3><p>'+pgT(n.desc)+'</p></div></div>';
+      }).join('')
+    +'<p class="sec-note">'+pgL(PG,'noticesNote')+'</p>'
+    +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'noticesMore'))+'">'+pgL(PG,'noticesMore')+'</button></section>'
+    +'<section class="sp-sec"><h2 style="margin:0 0 8px;font-size:24px">'+pgL(PG,'heroTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'heroSub')+'</p>'
+    +'<button class="btn btn-primary" type="button" data-action="scroll-sec" data-target="sticker-reg">'+pgL(PG,'heroCta')+'</button></section>'
+    +'<section class="sp-sec"><div class="flow-steps">'
+    + pgArr(PG,'flowSteps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p>'
+          +'<button class="link-btn" type="button" data-action="demo" data-demo="guide" data-guide="'+pgT(s.guide)+'">'+L('了解“'+pgT(s.guide)+'”指引','About the “'+pgT(s.guide)+'” guide')+'</button></div></div>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><div class="feat-grid">'
+    + pgArr(PG,'cards').map(function(c){
+        return '<div class="feat-cell">'+(c.badge?'<span class="mini-tag">'+pgT(c.badge)+'</span>':'')+'<b>'+pgT(c.title)+'</b><p>'+pgT(c.artist)+'</p></div>';
+      }).join('')
+    +'</div><p class="sec-note">'+pgL(PG,'cardsNote')+'</p>'
+    +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'hotlistLink')+'">'+pgL(PG,'hotlistLink')+'</button></section>'
     +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
     +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'regEntry')+'">'+pgL(PG,'regBtn')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'regTitle')+'</h2><div class="flow-steps">'
+    +'<section class="sp-sec" id="sticker-reg"><h2>'+pgL(PG,'regTitle')+'</h2><div class="flow-steps">'
     + pgArr(PG,'regSteps').map(function(s){
         return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
       }).join('')
@@ -2923,7 +2950,14 @@ function buildStickerPage(p){
     + pgArr(PG,'monetCells').map(function(c){
         return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
       }).join('')
-    +'</div></section>';
+    +'</div></section>'
+    +'<footer class="pay-foot">'
+    + pgArr(PG,'footerLinks').map(function(lk,i,arr){
+        var sep=i<arr.length-1?'<span class="sep">|</span>':'';
+        if(lk.route) return '<button type="button" data-route="'+lk.route+'">'+pgT(lk.label)+'</button>'+sep;
+        return '<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgT(lk.label))+'">'+pgT(lk.label)+'</button>'+sep;
+      }).join('')
+    +'<br>'+pgL(PG,'footerCopy')+'</footer>';
   return html;
 }
 
@@ -2998,6 +3032,24 @@ function buildChatbotPage(p){
         return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
       }).join('')
     +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'bindTitle')+'</h2><div class="rel-chips">'
+    + pgArr(PG,'bindChips').map(function(ch,i){
+        if(ch.entry) return '<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgT(ch.entry)+'">'+pgT(ch.label)+'</button>';
+        return '<button type="button" data-route="'+(bindRoutes[i]||'product:2')+'">'+pgT(ch.label)+'</button>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'aiToolsTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'aiTools').map(function(t){
+        return '<div class="feat-cell"><b>'+pgT(t.title)+'</b>'+(t.desc?'<p>'+pgT(t.desc)+'</p>':'')+'</div>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'lowBarrierTitle')+'</h2><div class="model-grid">'
+    + pgArr(PG,'lowBarrier').map(function(x){
+        return '<span>'+escT(pgT(x))+'</span>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'mobileTitle')+'</h2><p class="sec-lead">'+pgL(PG,'mobileDesc')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'weknoraTitle')+'</h2><p class="sec-lead">'+pgL(PG,'weknoraDesc')+'</p></section>'
     +'<section class="sp-sec"><h2>'+pgL(PG,'skillsTitle')+'</h2><div class="feat-grid">'
     + pgArr(PG,'skills').map(function(c){
         return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
@@ -3006,12 +3058,6 @@ function buildChatbotPage(p){
     +'<section class="sp-sec"><h2>'+pgL(PG,'flowTitle')+'</h2><div class="flow-steps">'
     + pgArr(PG,'flowSteps').map(function(s){
         return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
-      }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'bindTitle')+'</h2><div class="rel-chips">'
-    + pgArr(PG,'bindChips').map(function(ch,i){
-        if(ch.entry) return '<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgT(ch.entry)+'">'+pgT(ch.label)+'</button>';
-        return '<button type="button" data-route="'+(bindRoutes[i]||'product:2')+'">'+pgT(ch.label)+'</button>';
       }).join('')
     +'</div></section>';
   return html;
@@ -3143,7 +3189,11 @@ function buildWorkPage(p){
     +'</div>'
     +(f1?'<p class="sec-note">'+escT(f1[0])+'：'+escT(f1[1])+'</p>':'')
     +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'moreAppsEntry')+'">'+pgL(PG,'moreAppsLabel')+'</button></section>'
-    +'<section class="sp-sec" id="work-global"><h2>'+pgL(PG,'globalTitle')+'</h2><p class="sec-note">'+pgL(PG,'globalDesc')+'</p></section>'
+    +'<section class="sp-sec" id="work-global"><h2>'+pgL(PG,'globalTitle')+'</h2><p class="sec-note">'+pgL(PG,'globalDesc')+'</p><div class="work-cols" style="margin-top:14px">'
+    + pgArr(PG,'globalBlocks').map(function(it){
+        return '<div class="work-block"><h3>'+pgT(it.title)+'</h3><p>'+pgT(it.desc)+'</p></div>';
+      }).join('')
+    +'</div></section>'
     +'<section class="sp-sec" id="work-industry"><h2>'+pgL(PG,'industryTitle')+'</h2>'
     + emptyStateHTML(pgL(PG,'industryEmpty'))
     +'</section>'
@@ -3151,9 +3201,10 @@ function buildWorkPage(p){
     +'<div class="work-block"><h3>'+pgL(PG,'idTitle')+'</h3><p>'+pgL(PG,'idDesc')+'</p></div>'
     +'<div class="work-block"><h3>'+pgL(PG,'openPlatTitle')+'</h3><p>'+pgL(PG,'openPlatDesc')+'</p><button class="link-btn" type="button" data-route="product:18">'+pgL(PG,'openPlatCta')+'</button></div>'
     +'</div></section>'
-    +'<section class="sp-sec" id="work-security"><h2>'+pgL(PG,'secTitle')+'</h2>'
+    /* sec* 键已从数据中删除：标题为空时整段不渲染，避免留一张空白白卡 */
+    +(pgL(PG,'secTitle')?'<section class="sp-sec" id="work-security"><h2>'+pgL(PG,'secTitle')+'</h2>'
     +'<p class="sec-lead">'+pgL(PG,'secLead')+'</p>'
-    +'<p class="sec-note">'+pgL(PG,'certNoteSec')+'</p></section>'
+    +'<p class="sec-note">'+pgL(PG,'certNoteSec')+'</p></section>':'')
     +'<section class="sp-sec" id="work-deploy"><h2>'+pgL(PG,'deployTitle')+'</h2><ul class="notes">'
     + pgArr(PG,'deployItems').map(function(x){ return '<li>'+escT(pgT(x))+'</li>'; }).join('')
     +'</ul></section>'
@@ -3239,7 +3290,13 @@ function buildDesignPage(p){
         var s=swHex[i]||['',''];
         return '<div class="swatch"><i style="background:'+s[1]+';'+(s[0]==='#ffffff'?'border-bottom:1px solid #eee':'')+'"></i><span><b>'+escT(pgT(lb))+'</b><br>'+escT(s[0])+'</span></div>';
       }).join('')
-    +'</div></section>'
+    +'</div>'
+    + pgArr(PG,'weuiGroups').map(function(g){
+        return '<div style="margin-top:20px"><h3 style="margin:0 0 10px;font-size:16px">'+pgT(g.title)+'</h3><div class="model-grid">'
+          + (Array.isArray(g.items)?g.items:[]).map(function(it){ return '<span>'+escT(pgT(it))+'</span>'; }).join('')
+          +'</div></div>';
+      }).join('')
+    +'</section>'
     +'</div></div>';
   return html;
 }
