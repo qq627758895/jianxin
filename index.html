@@ -478,7 +478,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .subpage.fh-page .sp-head{background:#2e3236;border-bottom-color:#3a3f44}
 .subpage.fh-page .sp-brand{color:#c8ccd0}
 .subpage.fh-page .sp-lang{display:none}
-.subpage.fh-page .sp-node-toggle{background:#3a3f44;border-color:#4a5055;color:#c8ccd0}
 .subpage.fh-page .sp-bottom{background:rgba(46,50,54,.96);border-top-color:#3a3f44}
 .fh-dark{margin:0 -20px;padding:64px 20px 36px;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;background:#2e3236;color:#fff;text-align:center}
 .fh-title{margin:0;font-size:26px;line-height:1.45;max-width:560px}
@@ -511,56 +510,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dlg-actions .btn{min-height:44px}
 .dlg-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f0f0f0;font-size:19px;line-height:1;flex-shrink:0}
 
-/* ===== 节点模式（内页节点级检视） ===== */
-.sp-node-toggle{
-  min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9d9d9;background:#fff;
-  color:#555;font-size:13px;font-weight:600;font-family:inherit;flex-shrink:0;
-}
-.sp-node-toggle.on{background:#191919;color:#fff;border-color:#191919}
-.node-on #spMain [data-nid]{outline:1px dashed rgba(7,160,84,.5);outline-offset:-1px;cursor:crosshair}
-.node-on #spMain [data-nid]:hover{outline:2px solid rgba(7,160,84,.85);outline-offset:-2px}
-.node-on #spMain .node-sel{outline:2.5px solid #07c160!important;outline-offset:-2px;background:rgba(7,193,96,.07)}
-.node-rel{position:relative}
-.node-on #spMain [data-nid]::after{
-  content:attr(data-nlabel);position:absolute;top:0;left:var(--nx,0);z-index:2;
-  background:rgba(10,120,60,.92);color:#fff;font-size:9px;line-height:1.5;padding:0 4px;
-  border-radius:0 0 4px 0;pointer-events:none;white-space:nowrap;font-weight:600;letter-spacing:.02em;
-}
-.node-on #spMain .node-nolabel::after{display:none}
-.node-panel{
-  position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:75;
-  background:#fff;border:1px solid #e2e2e2;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);
-  overflow:hidden;max-width:1060px;margin:0 auto;
-}
-.node-panel[hidden]{display:none}
-.np-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eee;background:#fafafa;flex-wrap:wrap}
-.np-head strong{font-size:14.5px}
-.np-count{font-size:12px;color:#07884a;background:#eafaf1;border-radius:999px;padding:2px 9px;font-weight:700}
-.np-tabs{margin-left:auto;display:flex;gap:6px}
-.np-tabs button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-family:inherit;min-height:32px}
-.np-tabs button.active{background:#07c160;border-color:#07c160;color:#fff;font-weight:700}
-.np-close{width:36px;height:36px;border-radius:50%;border:0;background:#f0f0f0;font-size:19px;line-height:1;flex-shrink:0}
-.np-body{max-height:38vh;overflow-y:auto;padding:12px 14px;font-size:13.5px;-webkit-overflow-scrolling:touch}
-.np-body[hidden]{display:none}
-.np-kv{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;margin:0}
-.np-kv dt{color:#888}
-.np-kv dd{margin:0;word-break:break-word;color:#222}
-.np-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-.np-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.np-actions button{border:1px solid #bfe9d2;background:#eafaf1;color:#07884a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;font-family:inherit;min-height:36px}
-.np-actions button[disabled]{opacity:.4}
-.np-tree{padding:6px}
-.np-row{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f5f5f5;padding:7px 8px;font-family:inherit;font-size:13px;color:#333}
-.np-row:hover{background:#f4fbf7}
-.np-row.sel{background:#eafaf1;font-weight:700}
-.np-row .np-nid{color:#07884a;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;flex-shrink:0}
-.np-row small{color:#999;margin-left:auto;flex-shrink:0;font-size:11.5px}
-.subpage.np-open .sp-main{padding-bottom:46vh}
-@media(max-width:760px){
-  .sp-node-toggle{padding:0 10px;font-size:12px}
-  .np-kv{grid-template-columns:74px 1fr}
-  .np-tabs{margin-left:0}
-}
 
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
@@ -639,6 +588,125 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-foot button:hover,.pay-foot a:hover{color:#07c160;text-decoration:underline;text-underline-offset:2px}
 .pay-foot .sep{color:#ddd;margin:0 8px}
 .pay-foot a{color:#888}
+/* 简信支付：真实二维码 + 横幅手机样机 */
+.pay-qr-img{display:block;object-fit:contain}
+.pay-qr-sm{width:118px;height:118px}
+.pay-qr-lg{width:150px;height:150px}
+.pay-qr-md{width:104px;height:104px}
+.pay-banner-phone{flex:none;width:210px;align-self:center}
+.pay-phone{width:210px;height:400px;background:#fff;border:6px solid #222;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.pay-phone-head{background:#07c160;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:12px 8px;flex:none}
+.pay-phone-body{flex:1;background:#f5f5f5;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pay-phone-date{align-self:center;font-size:11px;color:#999}
+.pay-msg{max-width:88%;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.55}
+.pay-msg b{display:block;font-size:13px;margin-bottom:2px}
+.pay-msg span{color:#666}
+.pay-msg.in{background:#fff;border:1px solid #eee;align-self:flex-start}
+.pay-msg.out{background:#95ec69;align-self:flex-end}
+.pay-msg.out span{color:#222}
+.pay-phone-input{flex:none;height:44px;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;gap:8px;padding:0 12px}
+.pay-phone-input span{flex:1;color:#999;font-size:13px}
+.pay-phone-input i{width:22px;height:22px;border:1px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;color:#888;font-size:15px;line-height:1}
+
+
+/* ===== 简信支付首页（仿 pay.weixin.qq.com 首页结构） ===== */
+.pay-topbar{background:#000;color:#bbb;display:flex;justify-content:flex-end;align-items:center;height:36px;padding:0 16px;margin:0 -20px;font-size:13px}
+.pay-topbar button{background:none;border:0;color:#bbb;font-size:13px;font-family:inherit;padding:6px 10px;cursor:pointer}
+.pay-topbar button:hover{color:#fff}
+.pay-top-cur{color:#07c160;font-weight:600;padding:6px 10px}
+.pay-top-sep{width:1px;height:14px;background:#333;margin:0 4px;flex:none}
+.pay-nav{background:#fff;display:flex;align-items:center;gap:28px;padding:14px 4px;margin:0 -20px;border-bottom:1px solid #f0f0f0}
+.pay-nav-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#333;white-space:nowrap}
+.pay-nav-logo img{width:32px;height:32px;border-radius:8px}
+.pay-nav-links{display:flex;gap:4px;flex:1;min-width:0}
+.pay-nav-links button{background:none;border:0;font-size:15px;font-family:inherit;color:#333;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pay-nav-links button:hover{color:#07c160}
+.pay-nav-links button.on{color:#07c160;border-bottom-color:#07c160;font-weight:700}
+.pay-nav-cta{background:#07c160;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.pay-nav-cta:hover{background:#06ad56}
+.pay-banner{margin:0 -20px;background:linear-gradient(120deg,#f4f7f5 0%,#eaf3ee 55%,#e2efe8 100%);position:relative}
+.pay-banner-in{max-width:1120px;margin:0 auto;padding:44px 24px 86px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pay-banner-left{flex:1;min-width:280px;padding-top:16px}
+.pay-banner-left h1{margin:0;font-size:40px;line-height:1.25;color:#191919;font-weight:800}
+.pay-banner-sub{margin:18px 0 0;font-size:17px;color:#444;line-height:1.7}
+.pay-banner-qr{margin-top:22px;width:150px;height:150px;background:#fff;border:1px solid #ececec;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pay-banner-login{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.10);padding:22px 22px 16px;width:320px;max-width:100%;text-align:center;flex:none}
+.pay-login-t{margin:0 0 14px;font-size:17px;font-weight:700;color:#191919}
+.pay-banner-login .login-qr{width:190px;height:190px;margin:0 auto}
+.pay-login-links{display:flex;align-items:center;justify-content:center;margin-top:14px}
+.pay-login-links button{background:none;border:0;color:#07c160;font-size:14px;font-family:inherit;padding:6px 8px;cursor:pointer;white-space:nowrap}
+.pay-login-links button:hover{text-decoration:underline}
+.pay-login-sep{width:1px;height:13px;background:#ddd;flex:none}
+.pay-ann-bar{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;gap:12px;padding:0 24px;height:50px}
+.pay-ann-ico{display:flex;align-items:center;flex:none}
+.pay-ann-links{flex:1;display:flex;gap:26px;overflow:hidden;white-space:nowrap;min-width:0}
+.pay-ann-link{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:0;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pay-ann-link:hover{text-decoration:underline}
+.pay-ann-empty{color:#ddd;font-size:14px}
+.pay-ann-more{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:0;cursor:pointer;flex:none;white-space:nowrap}
+.pay-ann-more:hover{text-decoration:underline}
+.pay-sec{padding:44px 0 8px}
+.pay-sec-full{margin:0 -20px;padding:44px 0 0}
+.pay-sec-head{position:relative;max-width:1120px;margin:0 auto;padding:0 24px;text-align:center}
+.pay-sec-head h2{margin:0;font-size:28px;color:#191919;font-weight:700}
+.pay-sec-head h2::after{content:"";display:block;width:44px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
+.pay-sec-title{margin:0;text-align:center;font-size:28px;color:#191919;font-weight:700}
+.pay-sec-title::after{content:"";display:block;width:44px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
+.pay-sec-more{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:0;color:#999;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
+.pay-sec-more:hover{color:#07c160}
+.pay-cap4{max-width:1120px;margin:30px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pay-cap-card{background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:26px 18px 24px;text-align:center;font-family:inherit;cursor:pointer}
+.pay-cap-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.pay-cap-ico{width:64px;height:64px;border-radius:50%;background:#f2f2f2;color:#666;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.pay-cap-card h3{margin:0 0 10px;font-size:17px;color:#191919}
+.pay-cap-card p{margin:0;font-size:13.5px;color:#777;line-height:1.7}
+.pay-ind-strip{display:flex;height:490px;margin-top:30px}
+.pay-ind-col{flex:1;position:relative;overflow:hidden;cursor:pointer;transition:flex .35s ease;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;min-width:0}
+.pay-ind-col.on,.pay-ind-col:hover{flex:3}
+.pay-ind-strip:hover .pay-ind-col.on:not(:hover){flex:1}
+.pay-ind-top{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.38);padding:16px;text-align:center}
+.pay-ind-top b{font-size:19px;font-weight:700}
+.pay-ind-line{width:30px;height:2px;background:#fff;border-radius:1px}
+.pay-ind-panel{display:none;background:#07c160;padding:22px 24px;position:relative;z-index:1}
+.pay-ind-col.on .pay-ind-panel,.pay-ind-col:hover .pay-ind-panel{display:block}
+.pay-ind-col.on .pay-ind-top,.pay-ind-col:hover .pay-ind-top{display:none}
+.pay-ind-strip:hover .pay-ind-col.on:not(:hover) .pay-ind-panel{display:none}
+.pay-ind-strip:hover .pay-ind-col.on:not(:hover) .pay-ind-top{display:flex}
+.pay-ind-panel b{display:block;font-size:19px;margin:10px 0 8px}
+.pay-ind-panel p{margin:0;font-size:14px;line-height:1.8;color:#eafff3}
+.pay-steps{max-width:1120px;margin:30px auto 0;padding:0 24px;display:flex;align-items:stretch}
+.pay-step-card{flex:1;background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:26px 22px;position:relative;min-width:0}
+.pay-step-num{font-size:34px;font-weight:800;color:#191919;line-height:1}
+.pay-step-ico{position:absolute;top:24px;right:22px;color:#999}
+.pay-step-card h3{margin:14px 0 10px;font-size:17px;color:#191919}
+.pay-step-card p{margin:0;font-size:14px;color:#777;line-height:1.8}
+.pay-step-arrow{align-self:center;font-size:28px;color:#ccc;padding:0 14px;flex:none}
+.pay-join-cta{text-align:center;margin:28px 0 10px}
+.pay-join-cta .btn{min-width:220px}
+.pay-footer{margin:36px -20px 0;background:#2b2b2b;color:#bbb;padding:36px 24px 24px}
+.pay-foot-cols{max-width:1120px;margin:0 auto;display:flex;gap:40px;flex-wrap:wrap}
+.pay-foot-col{flex:1;min-width:130px}
+.pay-foot-col h4{margin:0 0 14px;color:#fff;font-size:15px}
+.pay-foot-col button,.pay-foot-col a{display:block;background:none;border:0;padding:0;color:#bbb;font-size:13.5px;font-family:inherit;line-height:2.3;cursor:pointer;text-align:left;text-decoration:none}
+.pay-foot-col button:hover,.pay-foot-col a:hover{color:#fff}
+.pay-foot-col span{display:block;font-size:13.5px;line-height:2.3;color:#999}
+.pay-foot-qr{flex:none;border-left:1px solid #444;padding-left:40px;text-align:center}
+.pay-foot-qr p{margin:0 0 12px;color:#fff;font-size:14px}
+.pay-foot-qr .login-qr{width:130px;height:130px;background:#fff}
+.pay-foot-copy{max-width:1120px;margin:26px auto 0;text-align:center;color:#888;font-size:12.5px}
+@media (max-width:640px){
+  .pay-topbar,.pay-nav,.pay-banner,.pay-sec-full,.pay-footer{margin-left:-12px;margin-right:-12px}
+  .pay-nav{gap:12px;flex-wrap:wrap}
+  .pay-banner-in{padding:30px 16px 78px}
+  .pay-banner-left h1{font-size:30px}
+  .pay-cap4{grid-template-columns:1fr 1fr}
+  .pay-ind-strip{height:420px}
+  .pay-steps{flex-direction:column}
+  .pay-step-arrow{transform:rotate(90deg);padding:6px 0;align-self:center}
+  .pay-foot-qr{border-left:0;padding-left:0}
+  .pay-sec-more{position:static;transform:none;display:inline-block;margin-top:10px}
+  .pay-banner-phone{display:none}
+}
 
 /* ===== 产品 1/2 公众号 / 小程序：同站分类页 ===== */
 .mp-hero{margin:0 -20px;padding:44px 20px 34px;background:radial-gradient(ellipse 90% 120% at 50% 0%,#1b2a4a 0%,#0d1526 55%,#070d18 100%);color:#fff;text-align:center}
@@ -723,6 +791,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .fuwu-cat b{display:block;font-size:15.5px;margin-bottom:6px;color:#191919}
 .fuwu-cat small{color:#888;font-size:12.5px;line-height:1.5;display:block}
 .fuwu-cat:hover{border-color:#bfe9d2;background:#f4fbf7}
+.fuwu-cat.on{border-color:#07c160;background:#eafaf1}
 .svc-search{display:flex;gap:8px;margin-bottom:14px}
 .svc-search input{flex:1;min-height:44px;border:1px solid #e3e3e3;border-radius:999px;padding:0 18px;font-size:14.5px;font-family:inherit;min-width:0}
 .svc-search input:focus{outline:2px solid #07c160;outline-offset:1px}
@@ -1156,7 +1225,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
       <img src="/app-icon.png" alt="" aria-hidden="true">
       <span id="spBrandName">简信</span>
     </div>
-    <button class="sp-node-toggle" type="button" id="spNodeToggle" aria-pressed="false">节点模式</button>
     <div class="sp-lang">
       <button type="button" data-sp-locale="zh">简体</button><i>|</i>
       <button type="button" data-sp-locale="tw">繁體</button><i>|</i>
@@ -1176,20 +1244,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
     <p class="copy"><a href="https://jianim.com" target="_blank" rel="noopener">jianim.com</a> · Copyright © 2024 - 2026 JianXin. All Rights Reserved.</p>
   </div>
   <div class="sp-bottom"><button type="button" id="spBackBottom">← 返回首页</button></div>
-  <div class="node-panel" id="nodePanel" hidden>
-    <div class="np-head">
-      <strong id="npTitle">节点检查器</strong>
-      <span class="np-count" id="npCount"></span>
-      <div class="np-tabs">
-        <button type="button" data-np-tab="detail" class="active">详情</button>
-        <button type="button" data-np-tab="tree">节点树</button>
-      </div>
-      <button class="np-close" type="button" id="npClose" aria-label="关闭节点面板">×</button>
-    </div>
-    <div class="np-body" id="npDetail"></div>
-    <div class="np-body np-tree" id="npTree" hidden></div>
-  </div>
-</div>
+
 
 <div class="dlg-overlay" id="dlgOverlay" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -1282,6 +1337,12 @@ function isEn(){ return locale==='en'; }
 function s2t(s){ return String(s).split('').map(function(ch){ return S2T[ch]||ch; }).join(''); }
 /* 按当前语言取字符串：zh 原文 / tw 字形转换 / en 英文字段 */
 function L(zh, en){ return locale==='en' ? en : (locale==='tw' ? s2t(zh) : zh); }
+/* ---- 产品页文案：全部来自 API 下发的 product.page（管理后台编辑）。
+   page 结构：单条文本为 {zh,en}，列表为 [{title:{zh,en}, desc:{zh,en}, ...}]。
+   缺字段时返回空串（不崩溃、不兜底假文案）；语言切换仍走 L()（繁体由 s2t 生成）。 */
+function pgT(v){ if(!v) return ''; if(typeof v==='string') return v; return L(v.zh||'', v.en||''); }
+function pgL(pg, key){ return pgT(pg && pg[key]); }
+function pgArr(pg, key){ var v = pg && pg[key]; return Array.isArray(v) ? v : []; }
 function Lhtml(zh, en){ return locale==='en' ? en : (locale==='tw' ? s2t(zh) : zh); }
 var toastTimer;
 function toastMsg(msg){
@@ -1409,6 +1470,9 @@ function apiPath(action, args){
 }
 /* API 下发的文本字段进 HTML 模板前一律转义；仅文档正文（管理平台维护的
    HTML）按原样渲染，其余标题/描述/特性/日志等都走 escT。 */
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 function escT(s){ return escHtml(s==null?'':String(s)); }
 function apiFetch(base, action, args){
   var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
@@ -1481,7 +1545,7 @@ function applyProducts(list){
   var oldF=PFEATS, oldFE=PFEATS_EN;
   PRODUCTS=list.map(function(p){
     return {n:p.name, d:p.tagline, c:p.color||'#07c160', icon:p.icon||'', en:p.nameEn||p.name, enD:p.taglineEn||p.tagline,
-      intro:p.intro||'', enIntro:p.introEn||p.intro||''};
+      intro:p.intro||'', enIntro:p.introEn||p.intro||'', page:p.page||null};
   });
   PFEATS=list.map(function(p,i){ return (p.features&&p.features.length)?p.features:(oldF[i]||[]); });
   PFEATS_EN=list.map(function(p,i){ return (p.featuresEn&&p.featuresEn.length)?p.featuresEn:(oldFE[i]||[]); });
@@ -1944,7 +2008,6 @@ function syncShellText(){
   document.querySelectorAll('[data-sp-locale]').forEach(function(b){
     b.classList.toggle('active', b.getAttribute('data-sp-locale')===locale);
   });
-  syncNodeChrome();
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -2347,24 +2410,27 @@ function demoDialog(kind, param){
   else { t=String(param||''); b=L('该入口由管理平台维护，暂未开放。','This entry is maintained in the admin platform and is not open yet.'); }
   openDialog(t, '<p>'+b+'</p>', [{label:L('关闭','Close'), action:'dlg-close'}]);
 }
-/* 演示登录卡：二维码区只显示“加载失败，点击重试”（与官方实拍一致），不画假二维码；
-   重试先转圈再恢复失败态并 toast，账号登录开演示弹窗。 */
-function loginQrFailHTML(){
-  return '<div class="login-qr-fail"><p>'+L('二维码加载失败','QR code failed to load')+'</p><button class="link-btn" type="button" data-action="demo-login-retry">'+L('点击重试','Tap to retry')+'</button></div>';
-}
+/* 全站真实二维码：指向 https://jianim.com/，各产品页复用（不要再渲染“二维码加载失败”）。
+   商户登录 / 公众号的真实码接入后，可按产品替换为对应码。 */
+var JX_QR_URI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAADoCAIAAABqyz8vAAAEHElEQVR4nO3dQY5bNxBAwSjI/a882WZhGqBBovmiqr2l79EDFw2i/+fn5+cvqPl7+gHgTwiXJOGSJFyShEuScEkSLknCJUm4JAmXJOGSJFyShEuScEkSLkn/7P6Dz+dz4zmOW90z3n3+3fvKq88/9Twrtz//tt2/sxOXJOGSJFyShEuScEkSLknCJWl7jrsytZ/h1Fx29Tm7c9ndzz81J95V+b1WnLgkCZck4ZIkXJKES5JwSRIuScfmuCuVueNr92V358SnVH4vJy5JwiVJuCQJlyThkiRckoRL0vU57mtu39+duo/7be+rc+KSJFyShEuScEkSLknCJUm4JH3dHPeU2/Ndfs+JS5JwSRIuScIlSbgkCZck4ZJ0fY77bfdEd/+/U/txVyq/lxOXJOGSJFyShEuScEkSLknCJenYHLd+r3Rqf8LUnoT67+XEJUm4JAmXJOGSJFyShEuScEnanuNW7mvuOjVPfe3v89rznOLEJUm4JAmXJOGSJFyShEuScEnanuPevj/6f90ve+o5X/s7TL2nzYlLknBJEi5JwiVJuCQJlyThkvSp7Ged2m9wyu3vvT1H3/3e2/N+Jy5JwiVJuCQJlyThkiRckoRLUmaOu/Jtz3NKZa684sQlSbgkCZck4ZIkXJKES5JwSTr2nrPb885T9zun3iu2Utlfuzv3dR8XfkG4JAmXJOGSJFyShEuScEnavo+7/QVD+3RXXrtf+9peiNf2Tqw4cUkSLknCJUm4JAmXJOGSJFySxt5z9trccWoe/Noeg8q9ZycuScIlSbgkCZck4ZIkXJKES9L1+7jLLx6aB782jzz1vZX3up3ixCVJuCQJlyThkiRckoRLknBJGturcMpr+2Vvz1Nf20cx9fxOXJKES5JwSRIuScIlSbgkCZek7Tnua/dfv21/bYX7uPALwiVJuCQJlyThkiRckoRL0thehSlT+wpe21879fmnOHFJEi5JwiVJuCQJlyThkiRcko695+w1t+8Zv/Yetd3vfW0uu8uJS5JwSRIuScIlSbgkCZck4ZK0Pcddee19aStT89GpeWpln+7uczpxSRIuScIlSbgkCZck4ZIkXJKOzXFXTt3frcxfp+4rV+5Jn+LEJUm4JAmXJOGSJFyShEuScEm6Psd9zdT919Wc9fY9112n9lHcnis7cUkSLknCJUm4JAmXJOGSJFySvm6OO+X2vt5dp55nao+EE5ck4ZIkXJKES5JwSRIuScIl6foct/I+rVNzx6k9DLfvAa9M7XNw4pIkXJKES5JwSRIuScIlSbgkHZvjVvaz1ue1u27P0Xf/X95zxlcTLknCJUm4JAmXJOGSJFySPpX7svBfTlyShEuScEkSLknCJUm4JAmXJOGSJFyShEuScEkSLknCJUm4JAmXpH8BU1GB44KW/yIAAAAASUVORK5CYII=';
+function qrImg(cls){ return '<img class="'+(cls||'pay-qr-img')+'" src="'+JX_QR_URI+'" alt="简信二维码">'; }
+/* 演示登录卡：二维码区为真实可扫码；账号登录开演示弹窗。 */
+
 function demoLoginCardHTML(title, note){
   return '<div class="login-card"><p class="login-card-t">'+escT(title)+'</p>'
-    +'<div class="login-qr" data-login-qr>'+loginQrFailHTML()+'</div>'
+    +'<div class="login-qr" data-login-qr>'+qrImg('pay-qr-img pay-qr-lg')+'</div>'
     +'<p class="login-card-note">'+escT(note)+'</p>'
     +'<button class="link-btn" type="button" data-action="demo-login">'+L('使用账号登录','Sign in with account')+'</button></div>';
 }
 /* 客服热线表（7 行）：号码全部为原站专属，简信版一律留空并注“待配置”，不编造号码 */
 function hotlineTableHTML(){
   var rows=[
-    L('简信支付专线','JianXin Pay hotline'),
+    L('简信支付专线（大陆）','JianXin Pay hotline (Mainland)'),
+    L('简信支付专线（海外及港澳台）','JianXin Pay hotline (overseas, HK / Macau / Taiwan)'),
     L('理财服务专线','Wealth services hotline'),
-    L('简信支付境外专线','JianXin Pay overseas hotline'),
-    L('信贷服务专线','Credit services hotline'),
+    L('简信支付香港专线','JianXin Pay Hong Kong hotline'),
+    L('信贷服务专线（大陆）','Credit services hotline (Mainland)'),
+    L('信贷服务专线（海外）','Credit services hotline (overseas)'),
     L('未成年人家长服务专线','Parents of minors hotline'),
     L('游戏服务专线','Gaming services hotline'),
     L('综合服务专线','General services hotline')
@@ -2506,61 +2572,131 @@ function buildProductPage(idx){
   return '<div class="page-title"><h1>404</h1></div>';
 }
 
-/* ---- 0 简信支付：商家侧平台（扫码登录 + 公告 + 4 能力组 + 6 行业方案 + 3 步接入） ----
-   旧版消费者文案（扫码付款/收款码/转账/资金变动提醒）已删除；登录失败分支为官方原样。 */
+/* ---- 0 简信支付：仿 pay.weixin.qq.com 首页结构（黑顶栏 + 白导航头 + 横幅 + 能力 + 行业图片带 + 接入流程 + 五栏页脚） ---- */
+function payIcon(key){
+  var s='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var p={
+    qr:'<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM20.5 14v.01M14 20.5v.01M20.5 20.5v.01"/>',
+    gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8s-4.5.3-4.5-2.2C7.5 3.5 12 4 12 8zm0 0s4.5.3 4.5-2.2C16.5 3.5 12 4 12 8z"/>',
+    wallet:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 9.5h16"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+    shield:'<path d="M12 3l7 2.8v5.4c0 4.8-3.4 7.7-7 8.8-3.6-1.1-7-4-7-8.8V5.8z"/><path d="M9 11.8l2.2 2.2 4-4.2"/>',
+    bag:'<path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+    cart:'<circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L20 8H6"/>',
+    food:'<path d="M7 3v4.5M5 3v4.5M9 3v4.5"/><path d="M7 7.5V21"/><path d="M17 3c-2.2 1-2.2 4.5-2.2 6.5V21"/><path d="M17 3v18"/>',
+    bus:'<rect x="4" y="3" width="16" height="13.5" rx="2"/><path d="M4 10h16"/><path d="M8 13.5h2.5M13.5 13.5H16"/><circle cx="8" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/>',
+    box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M12 3v10"/><path d="M4 7l8 4 8-4"/>',
+    badge:'<circle cx="12" cy="9.5" r="5.5"/><path d="M9.2 14.5L7.5 21l4.5-2.6L16.5 21l-1.7-6.5"/>',
+    file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12.5h6M9 16.5h6"/>',
+    filecheck:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 15l2 2 4-4.2"/>',
+    link:'<path d="M10 14.5a4 4 0 0 0 5.8 0l2.7-2.7a4 4 0 0 0-5.8-5.8l-1.2 1.2"/><path d="M14 9.5a4 4 0 0 0-5.8 0l-2.7 2.7a4 4 0 0 0 5.8 5.8l1.2-1.2"/>'
+  };
+  return s+(p[key]||p.qr)+'</svg>';
+}
+function payCapCard(icon, title, desc){
+  return '<button type="button" class="pay-cap-card" data-action="demo" data-demo="entry" data-entry="'+escT(title)+'"><span class="pay-cap-ico">'+payIcon(icon)+'</span><h3>'+escT(title)+'</h3><p>'+escT(desc)+'</p></button>';
+}
+function payIndCol(idx, on, bg, icon, title, desc){
+  return '<div class="pay-ind-col'+(on?' on':'')+'" style="background:'+bg+'">'
+    +'<div class="pay-ind-top"><span class="pay-ind-ico">'+payIcon(icon)+'</span><b>'+escT(title)+'</b><i class="pay-ind-line"></i></div>'
+    +'<div class="pay-ind-panel"><span class="pay-ind-ico">'+payIcon(icon)+'</span><b>'+escT(title)+'</b><p>'+escT(desc)+'</p></div>'
+    +'</div>';
+}
+function payStepCard(num, icon, title, desc){
+  return '<div class="pay-step-card"><span class="pay-step-num">'+num+'</span><span class="pay-step-ico">'+payIcon(icon)+'</span><h3>'+escT(title)+'</h3><p>'+escT(desc)+'</p></div>';
+}
+function payFootCol(title, links){
+  var h='<div class="pay-foot-col"><h4>'+escT(title)+'</h4>';
+  links.forEach(function(lk){
+    if(!lk[1]){ h+='<span>'+escT(lk[0])+'</span>'; }
+    else if(lk[1].indexOf('mailto:')===0){ h+='<a href="'+lk[1]+'">'+escT(lk[0])+'</a>'; }
+    else { h+='<button type="button" data-route="'+lk[1]+'">'+escT(lk[0])+'</button>'; }
+  });
+  return h+'</div>';
+}
+/* 产品 0 沿用全站二维码（JX_QR_URI / qrImg 的别名）。 */
+var PAY_QR_URI=JX_QR_URI;
+function payQrImg(cls){ return qrImg(cls); }
 function buildPayPage(p){
   var name=L(p.n, p.en);
-  var html='<section class="pay-hero">'
-    +'<h1>'+escT(name)+'</h1>'
-    +'<p class="pay-slogan">'+L('连接智慧生活','Connecting smart living')+'</p>'
-    +'<div class="pay-login"><div class="login-copy"><h2>'+L('商户平台登录','Merchant platform sign-in')+'</h2>'
-    +'<p class="sec-lead">'+L('简信支付是面向商家的收款与经营平台：入驻、收款、对账与资金管理都在这里完成。','JianXin Pay is the merchant platform for collections and operations: onboarding, payments, reconciliation and fund management all happen here.')+'</p>'
-    +'<div class="pay-links">'
-    +'<button type="button" data-action="demo" data-demo="pay-merchant">'+L('成为商家','Become a merchant')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="pay-bind">'+L('绑定简信号','Link a JianXin account')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="pay-recover">'+L('找回商户号','Recover merchant ID')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="pay-pwd">'+L('账号密码登录','Sign in with account & password')+'</button>'
-    +'</div>'
-    +'<ul class="pay-fail"><li><b>'+L('登录遇到问题？','Sign-in trouble?')+'</b></li>'
-    +'<li><b>'+L('未绑定商户号','No merchant ID linked')+'</b> — '+L('该简信号尚未绑定商户号，请先成为商家或完成绑定。','This account has no merchant ID linked yet. Become a merchant or link one first.')+'</li>'
-    +'<li><b>'+L('员工账号无权限','Employee account has no permission')+'</b> — '+L('请联系商户超级管理员为你开通权限。','Ask the merchant super admin to grant you permission.')+'</li>'
-    +'<li><b>'+L('商户不支持登录商户平台','Merchant cannot sign in to the merchant platform')+'</b> — '+L('该商户类型暂不支持登录商户平台。','This merchant type cannot sign in to the merchant platform yet.')+'</li>'
-    +'<li><b>'+L('网络错误','Network error')+'</b> — '+L('请检查网络后重试。','Check your connection and try again.')+'</li>'
-    +'</ul></div>'
-    + demoLoginCardHTML(L('扫码登录','Scan to sign in'), L('使用手机简信扫一扫，选择商户平台账号登录','Open JianXin on your phone and scan to sign in to the merchant platform'))
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('最新公告','Latest announcements')+'</h2>'
-    + emptyStateHTML(L('暂无公告','No announcements yet'))
-    +'<button class="link-btn" type="button" data-route="page:changelog">'+L('更多公告 >','More announcements >')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+L('平台开放能力','Platform capabilities')+'</h2><div class="cap-grid">'
-    +'<div class="cap-cell"><h3>'+L('支付产品','Payment products')+'</h3><p>'+L('面向商家的收款、付款与退款等支付产品能力。','Payment products for merchants: collections, payouts and refunds.')+'</p></div>'
-    +'<div class="cap-cell"><h3>'+L('运营工具','Operations tools')+'</h3><p>'+L('营销、账单与经营数据等日常运营工具。','Daily operations tools: promotions, billing and business insights.')+'</p></div>'
-    +'<div class="cap-cell"><h3>'+L('资金管理','Fund management')+'</h3><p>'+L('结算、提现与资金流水管理。','Settlement, withdrawals and fund-flow management.')+'</p></div>'
-    +'<div class="cap-cell"><h3>'+L('拓展工具','Growth tools')+'</h3><p>'+L('面向合作伙伴与开发者的拓展能力。','Growth tools for partners and developers.')+'</p></div>'
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('行业解决方案','Industry solutions')+'</h2><div class="ind-grid">'
-    +[['生活服务','Daily services'],['智慧零售','Smart retail'],['智慧餐饮','Smart dining'],['智慧出行','Smart mobility'],['教育医疗','Education & healthcare'],['政务民生','Government & public services']].map(function(it){
-        return '<div class="ind-cell"><b>'+L(it[0], it[1])+'</b><p>'+L(it[0]+'行业的收款与经营方案。', it[1]+' payment and operations solutions.')+'</p></div>';
-      }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('接入简信支付','Get started with JianXin Pay')+'</h2><div class="flow-steps">'
-    +[['1','提交资料','Submit documents','提交企业与商户资料，完成入驻申请。','Submit business and merchant documents to apply.'],
-       ['2','签署协议','Sign the agreement','在线签署支付服务相关协议。','Sign the payment service agreements online.'],
-       ['3','绑定场景','Link your scenario','绑定经营场景并配置收款方式，开始收款。','Link your business scenario and set up collections to start receiving payments.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
-      }).join('')
-    +'</div></section>'
-    +'<footer class="pay-foot">'
-    +'<button type="button" data-route="page:about">'+L('关于我们','About')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="page:terms">'+L('平台使用协议','Platform terms')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="page:terms">'+L('支付服务协议','Payment service agreement')+'</button><span class="sep">|</span>'
-    +'<a href="mailto:help@jianim.com">'+L('联系我们','Contact us')+'</a><span class="sep">|</span>'
-    +'<button type="button" data-route="product:18">'+L('开发文档（商户）','Docs (merchants)')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="product:18">'+L('开发文档（合作伙伴）','Docs (partners)')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="product:14">'+L('物料下载','Brand assets')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="page:support">'+L('客服中心','Support')+'</button>'
-    +'<br>'+L('客服邮箱：','Support email: ')+'<a href="mailto:help@jianim.com">help@jianim.com</a>'
-    +'</footer>';
+  var PG=p.page||{};
+  var anns=(typeof LOGS!=='undefined'?LOGS:[]).slice(0,2);
+  var annHTML=anns.length
+    ? anns.map(function(a){ return '<button type="button" class="pay-ann-link" data-route="page:changelog">['+escT(a.date)+'] '+escT(a.v)+'</button>'; }).join('')
+    : '<span class="pay-ann-empty">'+pgL(PG,'annEmpty')+'</span>';
+  /* 结构固定（图标/渐变/演示入口/编号）：文案全部来自 PG（管理后台 page 字段） */
+  var capIcons=['qr','gift','wallet','shield'];
+  var indIcons=['bag','cart','food','bus','box','badge'];
+  var indBgs=['linear-gradient(160deg,#3aa76d,#1e7a4c)','linear-gradient(160deg,#4a90d9,#2b6cb0)','linear-gradient(160deg,#e08a3c,#c96a1e)','linear-gradient(160deg,#38b2ac,#2c8a85)','linear-gradient(160deg,#7c6bd9,#5b4bb0)','linear-gradient(160deg,#4a5a75,#33405a)'];
+  var stepIcons=['file','filecheck','link'];
+  var loginDemos=['pay-merchant','pay-bind','pay-recover'];
+  var phoneKinds=['in','out','in'];
+  var html=''
+  /* 黑顶栏 */
+  +'<div class="pay-topbar"><span class="pay-top-cur">'+pgL(PG,'topCur')+'</span><span class="pay-top-sep"></span>'
+  +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topPartners')+'">'+pgL(PG,'topPartners')+'</button><span class="pay-top-sep"></span>'
+  +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgT(PG.topIntl)+'">'+pgT(PG.topIntl)+'</button></div>'
+  /* 白导航头 */
+  +'<div class="pay-nav"><div class="pay-nav-logo"><img src="/app-icon.png" alt=""><span>'+escT(name)+'</span></div>'
+  +'<nav class="pay-nav-links">'
+  +'<button type="button" class="on" data-action="scroll-sec" data-target="pay-hero">'+pgL(PG,'navHome')+'</button>'
+  +'<button type="button" data-action="scroll-sec" data-target="pay-join">'+pgL(PG,'navGuide')+'</button>'
+  +'<button type="button" data-action="scroll-sec" data-target="pay-cap">'+pgL(PG,'navProducts')+'</button>'
+  +'<button type="button" data-action="scroll-sec" data-target="pay-ind">'+pgL(PG,'navSolutions')+'</button>'
+  +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+  +'</nav>'
+  +'<button type="button" class="pay-nav-cta" data-action="scroll-sec" data-target="pay-join">'+pgL(PG,'navCta')+'</button></div>'
+  /* 横幅：左标题 + 右扫码登录卡，底部叠加公告栏 */
+  +'<section class="pay-banner" id="pay-hero"><div class="pay-banner-in">'
+  +'<div class="pay-banner-left"><h1>'+pgL(PG,'heroTitle')+'</h1>'
+  +'<p class="pay-banner-sub">'+pgL(PG,'heroSub')+'</p>'
+  +'<div class="pay-banner-qr">'+payQrImg('pay-qr-img pay-qr-sm')+'</div></div>'
+  /* 横幅中部手机样机（官方是手拿手机的照片；此处为 CSS 样机示意，非真实截图） */
+  +'<div class="pay-banner-phone" aria-hidden="true"><div class="pay-phone">'
+  +'<div class="pay-phone-head">'+escT(PG.phoneHead)+'</div>'
+  +'<div class="pay-phone-body"><div class="pay-phone-date">'+escT(PG.phoneDate)+'</div>'
+  + pgArr(PG,'phoneMsgs').map(function(m,i){
+      var kind=phoneKinds[i]||'in';
+      return '<div class="pay-msg '+kind+'">'+(m.b?'<b>'+escT(m.b)+'</b>':'')+'<span>'+escT(m.s)+'</span></div>';
+    }).join('')
+  +'</div><div class="pay-phone-input"><span>'+escT(PG.phoneInput)+'</span><i>+</i></div>'
+  +'</div></div>'
+  +'<div class="pay-banner-login"><p class="pay-login-t">'+pgL(PG,'loginTitle')+'</p>'
+  +'<div class="login-qr">'+payQrImg('pay-qr-img pay-qr-lg')+'</div>'
+  +'<div class="pay-login-links">'
+  + pgArr(PG,'loginLinks').map(function(lk,i){
+      return '<button type="button" data-action="demo" data-demo="'+(loginDemos[i]||'pay-merchant')+'">'+pgT(lk.label)+'</button>';
+    }).join('<span class="pay-login-sep"></span>')
+  +'</div></div>'
+  +'</div>'
+  +'<div class="pay-ann-bar"><span class="pay-ann-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M17 8.5a4 4 0 0 1 0 7"/><path d="M7 13.5V18a2 2 0 0 0 4 0v-3.5"/></svg></span>'
+  +'<div class="pay-ann-links">'+annHTML+'</div>'
+  +'<button type="button" class="pay-ann-more" data-route="page:changelog">'+pgL(PG,'annMore')+'</button></div>'
+  +'</section>'
+  /* 平台开放能力 */
+  +'<section class="pay-sec" id="pay-cap"><div class="pay-sec-head"><h2>'+pgL(PG,'capsTitle')+'</h2>'
+  +'<button type="button" class="pay-sec-more" data-route="product:18">'+pgL(PG,'capsMore')+'</button></div>'
+  +'<div class="pay-cap4">'
+  + pgArr(PG,'caps').map(function(c,i){ return payCapCard(capIcons[i]||'qr', pgT(c.title), pgT(c.desc)); }).join('')
+  +'</div></section>'
+  /* 行业解决方案：全宽横向图片带，悬停展开 */
+  +'<section class="pay-sec pay-sec-full" id="pay-ind"><h2 class="pay-sec-title">'+pgL(PG,'indsTitle')+'</h2>'
+  +'<div class="pay-ind-strip">'
+  + pgArr(PG,'inds').map(function(c,i){ return payIndCol(i, i===0, indBgs[i]||'', indIcons[i]||'bag', pgT(c.title), pgT(c.desc)); }).join('')
+  +'</div></section>'
+  /* 接入简信支付 */
+  +'<section class="pay-sec" id="pay-join"><h2 class="pay-sec-title">'+pgL(PG,'stepsTitle')+'</h2>'
+  +'<div class="pay-steps">'
+  + pgArr(PG,'steps').map(function(s,i){ return payStepCard(String(i+1), stepIcons[i]||'file', pgT(s.title), pgT(s.desc)); }).join('<span class="pay-step-arrow" aria-hidden="true">›</span>')
+  +'</div>'
+  +'<div class="pay-join-cta"><button type="button" class="btn btn-primary" data-action="demo" data-demo="pay-merchant">'+pgL(PG,'stepsCta')+'</button></div></section>'
+  /* 五栏页脚 */
+  +'<footer class="pay-footer"><div class="pay-foot-cols">'
+  + pgArr(PG,'footCols').map(function(col){
+      return payFootCol(pgT(col.title), (col.links||[]).map(function(lk){ return [pgT(lk.label), lk.route||null]; }));
+    }).join('')
+  +'<div class="pay-foot-qr"><p>'+pgL(PG,'footQrTitle')+'</p><div class="login-qr">'+payQrImg('pay-qr-img pay-qr-md')+'</div></div>'
+  +'</div>'
+  +'<p class="pay-foot-copy">'+escT(PG.footCopy)+'</p></footer>';
   return html;
 }
 
@@ -2591,382 +2727,462 @@ function mpHeroHTML(p, slogan, sub){
     +(sub?'<p class="mp-sub">'+escT(sub)+'</p>':'')
     +'</div><div class="mp-login-wrap">'
     + demoLoginCardHTML(L('扫码登录','Scan to sign in'), L('使用手机简信扫一扫，选择公众平台账号登录','Open JianXin on your phone and scan to sign in to the Official Accounts platform'))
+    +'<div style="text-align:center;margin-top:12px"><button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('还没有账号？去注册 →','No account yet? Register →')+'</button></div>'
     +'</div>';
 }
 function buildMpPage(p, idx){
-  var html=mpHeroHTML(p, L('再小的个体，也有自己的品牌','Even the smallest individual has a brand'),
-      L('公众号与小程序是同一站点的两个分类：内容与服务账号、轻应用，都在这里管理。','Official Accounts and Mini Programs are two categories of the same site: content & service accounts and light apps are all managed here.'))
+  var PG=p.page||{};
+  /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对 */
+  var acctDots=['#07c160','#576b95','#7b61ff','#267ef0'];
+  var html=mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<section class="sp-sec"><div class="mp-same-site" style="margin-top:0;background:#f4fbf7;border-color:#d8f5e5;color:#333">'
-    +L('本页与「小程序」为同一站点。','This page and “Mini Programs” belong to the same site.')
-    +' <button type="button" data-route="product:2">'+L('进入小程序 →','Go to Mini Programs →')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+L('系统公告','System announcements')+'</h2>'
-    + emptyStateHTML(L('暂无系统公告','No system announcements yet'))
+    +pgL(PG,'sameSiteNote')
+    +' <button type="button" data-route="product:2">'+pgL(PG,'goMini')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'annTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'annEmpty'))
+    +'<button class="link-btn" type="button" data-route="page:changelog">'+pgL(PG,'annMore')+'</button>'
     +'</section>'
-    +'<section class="sp-sec"><h2>'+L('账号分类','Account types')+'</h2><div class="acct-grid">'
-    + acctCellHTML('#07c160', L('服务号','Service account'),
-        L('给企业和组织提供更强大的业务服务与用户管理能力，帮助企业在简信内快速实现全新的服务平台。','Gives businesses and organizations stronger service and user-management capabilities, helping them build a brand-new service platform inside JianXin.'),
-        [{label:L('开发文档','Developer docs'), route:'product:18'},{label:L('运营规范','Operations rules'), route:'page:rules'},{label:L('服务市场','Service marketplace'), route:'product:11'}])
-    + acctCellHTML('#576b95', L('公众号','Official account'),
-        L('为媒体和个人提供一种新的信息传播方式，构建与读者之间更好的沟通与管理模式。','Gives media and individuals a new way to share information and build better communication with readers.'),
-        [{label:L('开发文档','Developer docs'), route:'product:18'},{label:L('运营规范','Operations rules'), route:'page:rules'},{label:L('服务市场','Service marketplace'), route:'product:11'}])
-    + acctCellHTML('#7b61ff', L('小程序','Mini Programs'),
-        L('一种新的开放能力，可以在简信内被便捷地获取和传播，同时具有出色的使用体验。','A new open capability that can be reached and shared easily inside JianXin, with an excellent user experience.'),
-        [{label:L('设计','Design'), route:'product:14'},{label:L('运营','Operations'), route:'product:11'},{label:L('社区','Community'), route:'product:10'},{label:L('服务市场','Service marketplace'), route:'product:11'},{label:L('小程序开发文档','Mini Program docs'), route:'product:18'},{label:L('小游戏开发文档','Mini Game docs'), route:'product:4'}])
-    + acctCellHTML('#267ef0', L('企业简信','JianXin for Work'),
-        L('企业的专业办公管理工具。与简信一致的沟通体验，提供丰富免费的办公应用，并与简信消息、小程序、简信支付等互通，助力企业高效办公和管理。','A professional office-management tool for businesses. The same messaging experience as JianXin, with rich free office apps, connected to JianXin messages, Mini Programs and JianXin Pay.'),
-        [{label:L('进入企业简信','Go to JianXin for Work'), route:'product:12'}])
+    +'<section class="sp-sec"><h2>'+pgL(PG,'acctTitle')+'</h2><div class="acct-grid">'
+    + pgArr(PG,'acctCells').map(function(c,i){
+        return acctCellHTML(acctDots[i]||'#07c160', pgT(c.title), pgT(c.desc),
+          (c.links||[]).map(function(lk){ return {label:pgT(lk.label), route:lk.route||null}; }));
+      }).join('')
     +'</div></section>'
     + mpFooterHTML();
   return html;
 }
 function buildMiniPage(p){
-  var html=mpHeroHTML(p, L('一种新的开放能力','A new open capability'),
-      L('可以在简信内被便捷地获取和传播，同时具有出色的使用体验。','Can be reached and shared easily inside JianXin, with an excellent user experience.'))
+  var PG=p.page||{};
+  /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对 */
+  var acctDots=['#7b61ff'];
+  var html=mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<section class="sp-sec"><div class="mp-same-site" style="margin-top:0;background:#f4fbf7;border-color:#d8f5e5;color:#333">'
-    +L('小程序是公众号平台的账号分类之一，与「公众号」为同一站点。','Mini Programs is one of the Official Accounts platform’s account categories, on the same site as “Official Accounts”.')
-    +' <button type="button" data-route="product:1">'+L('进入公众号 →','Go to Official Accounts →')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+L('小程序','Mini Programs')+'</h2><div class="acct-grid">'
-    + acctCellHTML('#7b61ff', L('小程序','Mini Programs'),
-        L('一种新的开放能力，可以在简信内被便捷地获取和传播，同时具有出色的使用体验。','A new open capability that can be reached and shared easily inside JianXin, with an excellent user experience.'),
-        [{label:L('设计','Design'), route:'product:14'},{label:L('运营','Operations'), route:'product:11'},{label:L('社区','Community'), route:'product:10'},{label:L('服务市场','Service marketplace'), route:'product:11'},{label:L('小程序开发文档','Mini Program docs'), route:'product:18'},{label:L('小游戏开发文档','Mini Game docs'), route:'product:4'}])
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('开发者文档','Developer docs')+'</h2><div class="dev-list">'
-    +[['开发指南','Development guide'],['框架','Framework'],['组件','Components'],['接口','APIs'],['云开发','Cloud development']].map(function(it){
-        return '<button type="button" data-route="product:18"><span>'+L(it[0], it[1])+'</span><small>'+L('官方文档 →','Docs →')+'</small></button>';
+    +pgL(PG,'sameSiteNote')
+    +' <button type="button" data-route="product:1">'+pgL(PG,'goMp')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'secMiniTitle')+'</h2><div class="acct-grid">'
+    + pgArr(PG,'acctCells').map(function(c,i){
+        return acctCellHTML(acctDots[i]||'#7b61ff', pgT(c.title), pgT(c.desc),
+          (c.links||[]).map(function(lk){ return {label:pgT(lk.label), route:lk.route||null}; }));
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('能力','Capabilities')+'</h2><div class="feat-grid">'+prodFeatCells(2)+'</div></section>'
-    + relProductsHTML(2)
+    +'<section class="sp-sec"><h2>'+pgL(PG,'devTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'devLead')+'</p><div class="dev-list">'
+    + pgArr(PG,'devItems').map(function(it){
+        return '<button type="button" data-route="product:18"><span>'+pgT(it.label)+'</span><small>'+pgL(PG,'devDocSuffix')+'</small></button>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'designTitle')+'</h2><div class="dev-list">'
+    + pgArr(PG,'designItems').map(function(it){
+        return '<button type="button" data-route="product:14"><span>'+pgT(it.label)+'</span><small>'+pgL(PG,'designResSuffix')+'</small></button>';
+      }).join('')
+    +'</div><p class="sec-note">'+pgL(PG,'designNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'flowTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'steps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+      }).join('')
+    +'</div></section>'
     + mpFooterHTML();
   return html;
 }
 
 /* ---- 3 视频号助手：黑底登录页（左大标题 + 登录按钮，右登录二维码卡；实拍为“加载失败，点击重试”） ---- */
 function buildChannelsPage(p){
+  var PG=p.page||{};
   var html='<div class="chan-dark">'
     +'<div class="chan-top">'
-    +'<button type="button" class="on">'+L('视频号助手','Channels Assistant')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('加热平台','Boost platform')+'">'+L('加热平台','Boost platform')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('机构管理','Agency management')+'">'+L('机构管理','Agency management')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('特效平台','Effects platform')+'">'+L('特效平台','Effects platform')+'</button>'
-    +'<button type="button" data-route="product:5">'+L('简信小店','JianXin Shop')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('联盟带货机构','Affiliate agencies')+'">'+L('联盟带货机构','Affiliate agencies')+'</button>'
+    +'<button type="button" class="on">'+pgL(PG,'topCur')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topBoost')+'">'+pgL(PG,'topBoost')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topAgency')+'">'+pgL(PG,'topAgency')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topEffects')+'">'+pgL(PG,'topEffects')+'</button>'
+    +'<button type="button" data-route="product:5">'+pgL(PG,'topShop')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topAffiliate')+'">'+pgL(PG,'topAffiliate')+'</button>'
     +'</div>'
-    +'<div class="chan-main"><div class="chan-left"><h1>'+L('视频号助手','Channels Assistant')+'</h1>'
-    +'<p>'+L('视频创作的得力助手','A creator’s best assistant for video')+'</p>'
-    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+L('登录','Sign in')+'</button></div>'
-    + demoLoginCardHTML(L('扫码登录','Scan to sign in'), L('打开手机简信扫一扫，登录视频号助手','Open JianXin on your phone and scan to sign in to Channels Assistant'))
+    +'<div class="chan-main"><div class="chan-left"><h1>'+pgL(PG,'heroTitle')+'</h1>'
+    +'<p>'+pgL(PG,'heroSub')+'</p>'
+    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+pgL(PG,'loginBtn')+'</button></div>'
+    + demoLoginCardHTML(pgL(PG,'loginTitle'), pgL(PG,'loginNote'))
     +'</div>'
-    +'<div class="chan-note"><p>'+L('请在电脑上打开简信视频号助手登录；手机端请在简信「发现 → 视频号 → 创作者中心」使用对应功能。','Sign in to Channels Assistant on a computer. On your phone, use the matching features in JianXin under Discover → Channels → Creator Center.')+'</p></div>'
+    +'<div class="chan-note"><p>'+pgL(PG,'chanNote')+'</p></div>'
     +'</div>'
-    +'<section class="sp-sec"><h2>'+L('功能','Features')+'</h2><div class="fn-grid">'
-    +[['多人运营','Multi-operator','可邀请 20 个运营者简信号共同发表和管理。','Invite up to 20 operator accounts to publish and manage together.'],
-       ['内容管理','Content management','发表和管理视频或直播推流，获取视频/直播链接，创建活动或合集。','Publish and manage videos and live streams, get video/live links, and create events or collections.'],
-       ['互动管理','Interaction management','评论、弹幕与粉丝互动统一管理。','Comments, danmaku and fan interactions in one place.'],
-       ['数据中心','Data center','视频、直播与粉丝数据。','Video, live-stream and follower data.'],
-       ['变现功能','Monetization','直播带货、广告分成等变现能力。','Live commerce, ad revenue sharing and more.'],
-       ['认证管理','Verification management','账号认证与资质管理。','Account verification and qualification management.']].map(function(f){
-        return '<div class="fn-cell"><b>'+L(f[0], f[1])+'</b><p>'+L(f[2], f[3])+'</p></div>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'featsTitle')+'</h2><div class="fn-grid">'
+    + pgArr(PG,'feats').map(function(f){
+        return '<div class="fn-cell"><b>'+pgT(f.title)+'</b><p>'+pgT(f.desc)+'</p></div>';
       }).join('')
-    +'</div></section>';
+    +'</div></section>'
+    +'<footer class="pay-foot">'
+    + pgArr(PG,'footLinks').map(function(lk){
+        return '<button type="button" data-route="'+lk.route+'">'+pgT(lk.label)+'</button>';
+      }).join('<span class="sep">|</span>')
+    +'<br>'+escT(PG.footCopy)+'</footer>';
   return html;
 }
 
 /* ---- 4 小游戏：根路径 404，无玩家向官网；以公众号平台注册流 + 开发者文档为准 ---- */
 function buildMinigamePage(p){
+  var PG=p.page||{};
+  /* 文档列表按钮行为：固定结构，按索引与 PG.docs 配对（前两项跳文档页，第三项为演示入口） */
+  var docMeta=[{kind:'route',target:'product:18'},{kind:'route',target:'product:18'},{kind:'demo',target:'tool'}];
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<section class="sp-sec"><p class="sec-lead">'+L('小游戏是小程序的一个类目，即点即玩、无需下载；没有面向玩家的独立官网，开发者入口在公众号平台。','Mini Games are a Mini Program category: tap and play, no download. There is no player-facing official site; developers enter through the Official Accounts platform.')+'</p>'
-    +'<div class="rel-chips"><button type="button" data-route="product:1">'+L('公众号平台','Official Accounts platform')+'</button>'
-    +'<button type="button" data-route="product:2">'+L('小程序','Mini Programs')+'</button>'
-    +'<button type="button" data-route="product:18">'+L('官方文档','Documentation')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+L('开发者注册流程','Developer registration')+'</h2><div class="flow-steps">'
-    +[['1','注册开发者账号','Register a developer account','在公众号平台注册开发者账号。','Register a developer account on the Official Accounts platform.'],
-       ['2','补充小程序信息','Complete Mini Program info','完善小程序名称、类目与基本信息。','Fill in the Mini Program name, category and basic info.'],
-       ['3','游戏设置','Game settings','完成游戏类目设置与相关配置。','Finish the game category settings and related configuration.'],
-       ['4','提交自审自查报告','Submit the self-review report','提交自审自查报告，等待审核。','Submit the self-review report and wait for review.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
+    +'<section class="sp-sec"><p class="sec-lead">'+pgL(PG,'lead')+'</p>'
+    +'<div class="rel-chips">'
+    + pgArr(PG,'relChips').map(function(ch){
+        return '<button type="button" data-route="'+ch.route+'">'+pgT(ch.label)+'</button>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('开发文档与工具','Docs & tools')+'</h2><div class="dev-list">'
-    +'<button type="button" data-route="product:18"><span>'+L('小游戏开发文档','Mini Game developer docs')+'</span><small>'+L('官方文档 →','Docs →')+'</small></button>'
-    +'<button type="button" data-route="product:18"><span>'+L('小程序开发文档','Mini Program developer docs')+'</span><small>'+L('官方文档 →','Docs →')+'</small></button>'
-    +'<button type="button" data-action="demo" data-demo="tool"><span>'+L('简信开发者工具','JianXin DevTools')+'</span><small>'+L('下载地址待配置','Download link not configured yet')+'</small></button>'
+    +'<section class="sp-sec shop-mint"><h2>'+pgL(PG,'creativeTitle')+'</h2>'
+    +'<div class="feat-grid">'
+    + pgArr(PG,'creativeCells').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
+      }).join('')
+    +'</div><div style="margin-top:16px;text-align:center"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'applyEntry')+'">'+pgL(PG,'applyBtn')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'regTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'steps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+      }).join('')
     +'</div></section>'
-    + relProductsHTML(4);
+    +'<section class="sp-sec"><h2>'+pgL(PG,'tutTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'tutCells').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
+      }).join('')
+    +'</div><button class="link-btn" type="button" data-route="product:18">'+pgL(PG,'tutMore')+'</button></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'docsTitle')+'</h2><div class="dev-list">'
+    + pgArr(PG,'docs').map(function(d,i){
+        var m=docMeta[i]||{kind:'route',target:'product:18'};
+        if(m.kind==='demo') return '<button type="button" data-action="demo" data-demo="'+m.target+'"><span>'+pgT(d.label)+'</span><small>'+pgT(d.note)+'</small></button>';
+        return '<button type="button" data-route="'+m.target+'"><span>'+pgT(d.label)+'</span><small>'+pgT(d.note)+'</small></button>';
+      }).join('')
+    +'</div></section>';
   return html;
 }
 
 /* ---- 5 简信小店：商家开店后台（导航 + 薄荷底 + 中央扫码卡；无店铺链接时不画假二维码） ---- */
 function buildShopPage(p){
+  var PG=p.page||{};
+  /* 导航栏与页脚共用同一组标签；行为（滚动定位 / 跳转 / 演示入口）为固定结构，按索引与 PG.navLinks 配对 */
+  var navMeta=[
+    {kind:'scroll',target:'sec-join'},
+    {kind:'scroll',target:'sec-grow'},
+    {kind:'route',target:'page:rules'},
+    {kind:'route',target:'product:18'},
+    {kind:'route',target:'product:11'},
+    {kind:'demo',target:'shop-assistant'},
+    {kind:'demo',target:'shop-admin'}
+  ];
+  function navBtn(lk,i){
+    var m=navMeta[i]||{kind:'route',target:'page:rules'};
+    if(m.kind==='scroll') return '<button type="button" data-action="scroll-sec" data-target="'+m.target+'">'+pgT(lk.label)+'</button>';
+    if(m.kind==='demo') return '<button type="button" data-action="demo" data-demo="'+m.target+'">'+pgT(lk.label)+'</button>';
+    return '<button type="button" data-route="'+m.target+'">'+pgT(lk.label)+'</button>';
+  }
   var html='<div class="nav-row">'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-join">'+L('入驻指引','Onboarding guide')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-grow">'+L('成长中心','Growth center')+'</button>'
-    +'<button type="button" data-route="page:rules">'+L('运营规则','Operations rules')+'</button>'
-    +'<button type="button" data-route="product:18">'+L('开发文档','Developer docs')+'</button>'
-    +'<button type="button" data-route="product:11">'+L('找服务商','Find providers')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="shop-assistant">'+L('下载小店助手','Download Shop Assistant')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="shop-admin">'+L('更换超级管理员','Change super admin')+'</button>'
+    + pgArr(PG,'navLinks').map(navBtn).join('')
     +'</div>'
     +'<div class="shop-mint"><div class="shop-sign">'+escT(p.icon||'店')+'</div>'
     +'<h1>'+escT(L(p.n, p.en))+'</h1>'
     +'<p style="margin:8px 0 0;color:#3d7a57;font-size:14.5px">'+escT(L(p.d, p.enD))+'</p>'
-    +'<div class="shop-qr-card"><p class="shop-qr-t">'+L('扫码进入我的小店','Scan to open my shop')+'</p>'
-    +'<p>'+L('店铺链接待配置：请联系管理员在管理平台配置店铺链接后扫码进入。','Shop link not configured yet: ask the admin to set the shop link in the admin platform, then scan to enter.')+'</p>'
-    +'<div style="margin-top:16px"><a class="btn btn-primary" href="mailto:help@jianim.com">'+L('联系客服','Contact support')+'</a></div>'
+    +'<div class="shop-qr-card"><p class="shop-qr-t">'+pgL(PG,'qrTitle')+'</p>'
+    +'<p>'+pgL(PG,'qrNote')+'</p>'
+    +'<div style="margin-top:16px"><a class="btn btn-primary" href="mailto:help@jianim.com">'+pgL(PG,'contactBtn')+'</a></div>'
     +'</div></div>'
-    +'<section class="sp-sec" id="sec-join"><h2>'+L('入驻指引','Onboarding guide')+'</h2><div class="flow-steps">'
-    +[['1','注册开店','Register your shop', (prodFeatAt(5,0)||['',''])[1]||L('注册即可开店，上架商品简单。','Register and start selling right away.')],
-       ['2','上架商品','List products', L('完善商品信息并上架。','Add product details and list them.')],
-       ['3','开始经营','Start selling', L('配置营销活动，开始接单。','Set up promotions and start taking orders.')]].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+escT(s[3])+'</p></div></div>';
+    +'<section class="sp-sec" id="sec-join"><h2>'+pgL(PG,'joinTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'steps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+escT(pgT(s.desc))+'</p></div></div>';
       }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec" id="sec-grow"><h2>'+L('成长中心','Growth center')+'</h2><div class="feat-grid">'
-    + [prodFeatAt(5,1), prodFeatAt(5,2)].map(function(f){
-        return f ? '<div class="feat-cell"><b>'+escT(f[0])+'</b><p>'+escT(f[1])+'</p></div>' : '';
-      }).join('')
-    +'</div><p class="sec-note">'+escT(L(p.intro, p.enIntro))+'</p></section>'
+    +'</div><p class="sec-note">'+pgL(PG,'joinNote')+'</p></section>'
+    +'<section class="sp-sec" id="sec-grow"><h2>'+pgL(PG,'growTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'growEmpty'))
+    +'<p class="sec-note">'+escT(L(p.intro, p.enIntro))+'</p></section>'
     +'<footer class="shop-foot">'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-join">'+L('入驻指引','Onboarding guide')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-grow">'+L('成长中心','Growth center')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="page:rules">'+L('运营规则','Operations rules')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="product:18">'+L('开发文档','Developer docs')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-route="product:11">'+L('找服务商','Find providers')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-action="demo" data-demo="shop-assistant">'+L('下载小店助手','Download Shop Assistant')+'</button><span class="sep">|</span>'
-    +'<button type="button" data-action="demo" data-demo="shop-admin">'+L('更换超级管理员','Change super admin')+'</button>'
-    +'<br>Copyright © 2024 - 2026 JianXin. All Rights Reserved.</footer>';
+    + pgArr(PG,'navLinks').map(navBtn).join('<span class="sep">|</span>')
+    +'<br>'+escT(PG.footCopy)+'</footer>';
   return html;
 }
 
 /* ---- 6 表情开放平台：注册流 + 投稿规格 + 变现（付费表情不套用原站货币） ---- */
 function buildStickerPage(p){
+  var PG=p.page||{};
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
     +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
-    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册表情开放平台','Register for the Sticker Platform')+'">'+L('注册','Register')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+L('注册流程','Registration')+'</h2><div class="flow-steps">'
-    +[['1','填写资料','Fill in your details','个人账号：姓名、身份证号、邮箱、登录密码。','Personal account: name, ID number, email and password.'],
-       ['2','邮箱激活','Activate by email','邮箱激活链接 48 小时内有效。','The email activation link is valid for 48 hours.'],
-       ['3','扫码验证身份','Verify identity by scan','使用简信扫码验证身份。','Scan with JianXin to verify your identity.'],
-       ['4','支付实名核对','Payment real-name check','通过简信支付完成实名核对。','Complete the real-name check through JianXin Pay.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
+    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'regEntry')+'">'+pgL(PG,'regBtn')+'</button></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'regTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'regSteps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
       }).join('')
-    +'</div><p class="sticker-note">'+L('企业账号暂不支持开通赞赏。','Business accounts cannot enable tips yet.')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+L('投稿规格','Submission specs')+'</h2><table class="spec-table">'
-    +[[L('表情图','Stickers'), L('8–24 张 GIF，240×240，单张 ≤500KB','8–24 GIFs, 240×240, each ≤500KB')],
-       [L('含义词','Meaning words'), L('每张含义词 ≤4 字，且不重复','Each meaning word ≤4 characters, no duplicates')],
-       [L('封面','Cover'), L('240×240 透明 PNG','240×240 transparent PNG')],
-       [L('聊天面板图标','Chat panel icon'), L('50×50 透明 PNG','50×50 transparent PNG')],
-       [L('详情页横幅','Detail banner'), L('750×400，不含文字','750×400, no text')],
-       [L('名称','Name'), L('≤8 字','≤8 characters')],
-       [L('介绍','Intro'), L('≤80 字','≤80 characters')],
-       [L('版权','Copyright'), L('≤10 字','≤10 characters')],
-       [L('审核','Review'), L('约 5 个工作日','About 5 working days')]].map(function(r){
-        return '<tr><th>'+escT(r[0])+'</th><td>'+escT(r[1])+'</td></tr>';
+    +'</div><p class="sticker-note">'+pgL(PG,'regNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'specsTitle')+'</h2><table class="spec-table">'
+    + pgArr(PG,'specs').map(function(r){
+        return '<tr><th>'+escT(pgT(r.label))+'</th><td>'+escT(pgT(r.value))+'</td></tr>';
       }).join('')
-    +'</table></section>'
-    +'<section class="sp-sec"><h2>'+L('变现','Monetization')+'</h2><div class="feat-grid">'
-    +'<div class="feat-cell"><b>'+L('赞赏','Tips')+'</b><p>'+L('用户打赏收入归创作者所有，需创作者资料审核通过。','Tips from users go to the creator, once the creator profile passes review.')+'</p></div>'
-    +'<div class="feat-cell"><b>'+L('付费表情','Paid stickers')+'</b><p>'+L('付费表情按套出售；结算货币与分成比例由管理平台维护。','Paid sticker sets are sold per set; the settlement currency and revenue split are maintained in the admin platform.')+'</p></div>'
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('能力','Capabilities')+'</h2><div class="feat-grid">'+prodFeatCells(6)+'</div></section>';
+    +'</table><p class="sec-note">'+pgL(PG,'specsNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'submitTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'submitSteps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+      }).join('')
+    +'</div><p class="sec-note">'+pgL(PG,'submitNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'monetTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'monetCells').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
+      }).join('')
+    +'</div></section>';
   return html;
 }
 
 /* ---- 7 搜一搜开放平台：无对应内容页，以功能说明 + 接入指引为准 ---- */
 function buildSearchPage(p){
+  var PG=p.page||{};
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
     +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
-    +'<p class="sec-note">'+L('搜一搜是简信内的搜索引擎；开放平台侧为服务搜索的接入配置，没有独立内容站。','Search is the in-app search engine of JianXin; the open platform side is the configuration entry for service search, not a standalone content site.')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+L('搜一搜索引什么','What Search indexes')+'</h2><div class="model-grid">'
-    +[[L('公众号文章','Official Account articles')],[L('小程序（含内页）','Mini Programs (incl. inner pages)')],[L('视频号','Channels')],[L('小店商品','Shop products')],[L('朋友圈公开内容','Public Moments')],[L('品牌专区','Brand zones')],[L('合作内容','Partner content')]].map(function(it){
-        return '<span>'+escT(it[0])+'</span>';
+    +'<p class="sec-note">'+pgL(PG,'introNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'idxTitle')+'</h2><div class="model-grid">'
+    + pgArr(PG,'idxItems').map(function(it){
+        return '<span>'+escT(pgT(it.label))+'</span>';
       }).join('')
-    +'</div><p class="sec-note">'+L('合作内容包括知乎、豆瓣等合作方内容。','Partner content includes content from partners such as Zhihu and Douban.')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+L('功能直达','Direct to service')+'</h2>'
-    +'<p class="sec-lead">'+L('搜索关键词直达小程序服务页。「功能直达」于 2018 年开放，并于 2025-09-28 向符合条件的商家全面开放。','Search a keyword to jump straight to a Mini Program service page. “Direct to service” opened in 2018 and fully opened to eligible merchants on 2025-09-28.')+'</p>'
-    +'<button class="btn btn-primary" type="button" data-route="product:1">'+L('去公众号后台配置服务搜索','Configure service search in the Official Accounts backend')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+L('接入指引','Onboarding guide')+'</h2><div class="flow-steps">'
-    +[['1','确认商家资质','Check eligibility','符合条件的商家可接入服务搜索。','Eligible merchants can connect to service search.'],
-       ['2','在公众号后台配置服务搜索','Configure in the Official Accounts backend','在公众号后台找到「服务搜索」并完成配置。','Find “Service search” in the Official Accounts backend and complete the setup.'],
-       ['3','提交审核并上线','Submit for review','审核通过后，服务即可在搜一搜中被直达。','Once approved, your service becomes reachable directly from Search.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
+    +'</div><p class="sec-note">'+pgL(PG,'idxNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'capsTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'caps').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('能力','Capabilities')+'</h2><div class="feat-grid">'+prodFeatCells(7)+'</div></section>'
-    + relProductsHTML(7);
+    +'<section class="sp-sec"><h2>'+pgL(PG,'brandTitle')+'</h2><div class="model-grid">'
+    + pgArr(PG,'brandItems').map(function(it){
+        return '<span>'+escT(pgT(it.label))+'</span>';
+      }).join('')
+    +'</div><p class="sec-note">'+pgL(PG,'brandNote')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'rankTitle')+'</h2><p class="sec-lead">'+pgL(PG,'rankLead')+'</p><div class="model-grid">'
+    + pgArr(PG,'rankItems').map(function(it){
+        return '<span>'+escT(pgT(it.label))+'</span>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'directTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'directLead')+'</p>'
+    +'<button class="btn btn-primary" type="button" data-route="product:1">'+pgL(PG,'directBtn')+'</button></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'guideTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'guideSteps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+      }).join('')
+    +'</div></section>';
   return html;
 }
 
 /* ---- 8 红包封面开放平台：5 步流程（官方结构最清晰的一页，直接采用） ---- */
 function buildCoverPage(p){
-  var steps=[
-    ['1','注册','Register','注册前需已完成简信公众号企业认证，或个人视频号/公众号粉丝达100个。','Before registering, complete enterprise verification for your Official Account, or have 100+ followers on your personal Channel or Official Account.','注册'],
-    ['2','定制封面','Customize the cover','上传红包封面定制信息，包括素材图、封面简称、品牌logo、封面故事素材以及相关证明材料。','Upload the cover details: artwork, short name, brand logo, cover story materials and supporting documents.','定制封面'],
-    ['3','提交审核','Submit for review','完成红包封面的定制后，提交给简信团队审核。','After customizing the cover, submit it to the JianXin team for review.','提交审核'],
-    ['4','付款下单','Pay and order','审核通过后，选择红包封面的使用人数，并支付款项生成订单。','After approval, choose how many people can use the cover, pay, and the order is created.','付款下单'],
-    ['5','发放封面','Distribute the cover','下单成功后即可生成红包封面二维码、领取序列号兑换码、领取链接，用户领取后可在发红包时使用。','After ordering, get the cover QR code, serial-number redemption codes and claim links; users can use the cover when sending red packets.','发放封面']
-  ];
+  var PG=p.page||{};
+  var steps=pgArr(PG,'steps');
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
     +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
-    +'<p class="sec-note"><span class="mini-tag">'+L('注册门槛','Registration gate')+'</span>'+L('注册前需已完成简信公众号企业认证，或个人视频号/公众号粉丝达 100 个。','Before registering, complete enterprise verification for your Official Account, or have 100+ followers on your personal Channel or Official Account.')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+L('5 步定制红包封面','Customize a cover in 5 steps')+'</h2><div class="flow-steps">'
+    +'<p class="sec-note"><span class="mini-tag">'+pgL(PG,'gateLabel')+'</span>'+pgL(PG,'gateText')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'stepsTitle')+'</h2><div class="flow-steps">'
     + steps.map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p>'
-          +'<button class="link-btn" type="button" data-action="demo" data-demo="guide" data-guide="'+L(s[5], s[2])+'">'+L('了解“'+s[5]+'”指引','About the “'+s[2]+'” guide')+'</button></div></div>';
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p>'
+          +'<button class="link-btn" type="button" data-action="demo" data-demo="guide" data-guide="'+pgT(s.guide)+'">'+L('了解“'+pgT(s.guide)+'”指引','About the “'+pgT(s.guide)+'” guide')+'</button></div></div>';
       }).join('')
-    +'</div><div style="margin-top:18px;text-align:center"><button class="btn btn-primary" type="button" data-action="demo" data-demo="cover-apply" style="min-width:200px">'+L('去申请','Apply now')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+L('能力','Capabilities')+'</h2><div class="feat-grid">'+prodFeatCells(8)+'</div></section>';
+    +'</div><div style="margin-top:18px;text-align:center"><button class="btn btn-primary" type="button" data-action="demo" data-demo="cover-apply" style="min-width:200px">'+pgL(PG,'applyBtn')+'</button></div></section>';
   return html;
 }
 
 /* ---- 9 对话开放平台：AI 客服控制台流程（创建 → 问答 → 知识库 → 绑定 → 发布 → 转人工） ---- */
 function buildChatbotPage(p){
+  var PG=p.page||{};
+  var bindRoutes=['product:2','product:1',null,'product:18','product:12'];
   var html='<div class="nav-row"><span style="font-weight:700;padding:9px 12px;font-size:15px">'+escT(L(p.n, p.en))+'</span><span class="nav-spacer"></span>'
-    +'<button type="button" data-route="product:18">'+L('文档','Docs')+'</button>'
-    +'<button type="button" data-route="product:10">'+L('社区','Community')+'</button></div>'
-    +'<section class="sp-sec"><div class="login-row"><div class="login-copy"><h2 style="margin:0 0 8px;font-size:24px">'+L('对话即服务','Conversation as a service')+'</h2>'
-    +'<p class="sec-lead">'+L('一分钟搭建专属对话机器人。','Build your own conversation bot in a minute.')+'</p>'
-    +'<p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p></div>'
-    + demoLoginCardHTML(L('扫码登录注册','Scan to sign in / register'), L('使用手机简信扫一扫，登录注册对话开放平台','Open JianXin on your phone and scan to sign in or register for the Conversation Platform'))
+    +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+    +'<button type="button" data-route="product:10">'+pgL(PG,'navCommunity')+'</button></div>'
+    +'<section class="sp-sec"><div class="login-row"><div class="login-copy"><h2 style="margin:0 0 8px;font-size:24px">'+pgL(PG,'heroTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'heroLead')+'</p>'
+    +'<p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
+    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+pgL(PG,'startBtn')+'</button></div>'
+    + demoLoginCardHTML(pgL(PG,'loginTitle'), pgL(PG,'loginNote'))
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('我们能做什么？','What can it do?')+'</h2><div class="feat-grid">'
-    +'<div class="feat-cell"><b>'+L('智能对话','Smart conversation')+'</b><p>'+L('基于知识库的自动问答与多轮对话。','Knowledge-base Q&A and multi-turn conversation.')+'</p></div>'
-    +'<div class="feat-cell"><b>'+L('智能洞察','Smart insights')+'</b><p>'+L('对话数据分析与服务洞察。','Conversation analytics and service insights.')+'</p></div>'
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('搭建流程','Setup flow')+'</h2><div class="flow-steps">'
-    +[['1','创建机器人','Create a bot','自定义机器人名称与欢迎语。','Set a custom bot name and welcome message.'],
-       ['2','配置常见问答','Configure FAQs','标准问题 + AI 生成相似问法，回复支持文字、表情、图片。','Standard questions plus AI-generated similar phrasings; replies support text, stickers and images.'],
-       ['3','搭建文档知识库','Build the knowledge base','上传 PDF / doc / Markdown，导入公众号文章、导入网页。','Upload PDF / doc / Markdown, or import Official Account articles and web pages.'],
-       ['4','应用绑定','Bind your apps','绑定小程序（需先关闭原生客服）、公众号、网页 H5 嵌入代码。','Bind a Mini Program (disable its native customer service first), an Official Account, or embed the H5 code on a web page.'],
-       ['5','服务发布','Publish the service','必做：未发布仅本地预览，发布后才可对外提供服务。','Required: unpublished bots only preview locally; publish to serve users.'],
-       ['6','一键转人工','Hand over to a human','复杂问题一键转人工：网页客服管理面板，或绑定简信服务号接收。','Hand complex questions to a human in one tap: via the web service panel or a linked JianXin service account.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'capsTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'caps').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('应用绑定','App bindings')+'</h2><div class="rel-chips">'
-    +'<button type="button" data-route="product:2">'+L('小程序','Mini Programs')+'</button>'
-    +'<button type="button" data-route="product:1">'+L('公众号','Official Accounts')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('网页 H5 接入','Web H5 integration')+'">'+L('网页 H5','Web H5')+'</button>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'skillsTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'skills').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
+      }).join('')
     +'</div></section>'
-    + relProductsHTML(9);
+    +'<section class="sp-sec"><h2>'+pgL(PG,'flowTitle')+'</h2><div class="flow-steps">'
+    + pgArr(PG,'flowSteps').map(function(s){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'bindTitle')+'</h2><div class="rel-chips">'
+    + pgArr(PG,'bindChips').map(function(ch,i){
+        if(ch.entry) return '<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgT(ch.entry)+'">'+pgT(ch.label)+'</button>';
+        return '<button type="button" data-route="'+(bindRoutes[i]||'product:2')+'">'+pgT(ch.label)+'</button>';
+      }).join('')
+    +'</div></section>';
   return html;
 }
 
 /* ---- 10 开放社区：论坛帖流结构 + 登录参与（无帖子数据，只渲染结构与空态） ---- */
 function buildCommunityPage(p){
+  var PG=p.page||{};
   var html='<div class="comm-top">'
-    +'<button type="button" class="on">'+L('交流专区','Discussion')+'</button>'
-    +'<button type="button" data-route="product:11">'+L('服务市场','Service marketplace')+'</button>'
-    +'<button type="button" data-route="product:15">'+L('开发者平台','Developer platform')+'</button>'
-    +'<button type="button" data-route="product:13">'+L('学堂','Academy')+'</button>'
-    +'<button type="button" data-route="product:18">'+L('文档','Docs')+'</button></div>'
-    +'<div class="comm-login"><div class="comm-login-t"><h2>'+L('登录后参与讨论','Sign in to join the discussion')+'</h2>'
-    +'<p>'+L('开放社区需登录后查看全部讨论并发帖；未登录时仅可浏览版块结构。','Sign in to view all discussions and post. Without signing in you can only browse the board structure.')+'</p>'
-    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+L('我已阅读并同意社区交流专区服务协议','I have read and agree to the community discussion service agreement')+'</span></label></div>'
-    +'<button class="btn btn-primary" type="button" data-action="demo-comm-login">'+L('扫码登录','Scan to sign in')+'</button></div>'
-    +'<section class="sp-sec"><h2>'+L('问答帖流','Discussion stream')+'</h2>'
-    +'<div class="cat-chips">'
-    +'<button type="button" class="on" data-action="comm-cat" data-cat="">'+L('全部','All')+'</button>'
-    +'<button type="button" data-action="comm-cat" data-cat="miniprogram">'+L('小程序','Mini Programs')+'</button>'
-    +'<button type="button" data-action="comm-cat" data-cat="official">'+L('公众号','Official Accounts')+'</button>'
+    + pgArr(PG,'navTabs').map(function(t,i){
+        if(i===0) return '<button type="button" class="on">'+pgT(t.label)+'</button>';
+        return '<button type="button" data-route="'+t.route+'">'+pgT(t.label)+'</button>';
+      }).join('')
     +'</div>'
-    +'<div style="display:flex;gap:10px;padding:0 2px 8px;border-bottom:1px solid #eee;font-size:12.5px;color:#aaa"><span style="width:64px">'+L('分类','Category')+'</span><span>'+L('标题','Title')+'</span><span style="margin-left:auto">'+L('时间 · 互动','Time · Activity')+'</span></div>'
-    +'<div id="commEmpty">'+ emptyStateHTML(L('登录后查看全部讨论','Sign in to view all discussions')) +'</div>'
+    +'<div class="comm-login"><div class="comm-login-t"><h2>'+pgL(PG,'loginTitle')+'</h2>'
+    +'<p>'+pgL(PG,'loginNote')+'</p>'
+    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+pgL(PG,'agreeText')+'</span></label></div>'
+    +'<button class="btn btn-primary" type="button" data-action="demo-comm-login">'+pgL(PG,'loginBtn')+'</button></div>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'streamTitle')+'</h2>'
+    +'<div class="cat-chips">'
+    + pgArr(PG,'catChips').map(function(c,i){
+        return '<button type="button"'+(i===0?' class="on"':'')+' data-action="comm-cat" data-cat="'+c.cat+'">'+pgT(c.label)+'</button>';
+      }).join('')
+    +'</div>'
+    +'<div style="display:flex;gap:10px;padding:0 2px 8px;border-bottom:1px solid #eee;font-size:12.5px;color:#aaa"><span style="width:64px">'+pgL(PG,'headCat')+'</span><span>'+pgL(PG,'headTitle')+'</span><span style="margin-left:auto">'+pgL(PG,'headMeta')+'</span></div>'
+    +'<div id="commEmpty">'+ emptyStateHTML(pgL(PG,'emptyMsg')) +'</div>'
     +'</section>'
-    +'<section class="sp-sec"><h2>'+L('社区内容','What’s in the community')+'</h2><div class="feat-grid">'+prodFeatCells(10)+'</div></section>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'contentTitle')+'</h2><div class="feat-grid">'+prodFeatCells(10)+'</div></section>';
   return html;
 }
 
-/* ---- 11 服务市场：商品市集结构（无商品数据：结构 + 分类 + 搜索 + 入驻 + 空态） ---- */
+/* ---- 11 服务市场：顶部导航 + 搜索 + 4 分类 + 3 商品分组（空态） + 其他服务 4 项 + 全部服务 + FAQ ----
+   结构按 2026-12-02 实抓（fuwu.weixin.qq.com 全文）：顶部导航 首页/全部服务/优惠活动/服务商入驻、
+   4 分类、3 组商品卡片（小程序服务/公众号服务/接口和插件，各 4 卡）、其他服务 4 项、常见问题 3 条。
+   简信无上架服务：卡片分组只保留结构 + 空态，不复制原站商品/公司/价格。 */
 function filterFuwu(q){
   q=(q||'').trim().toLowerCase();
   var any=false;
-  document.querySelectorAll('#fuwuCats .fuwu-cat').forEach(function(c){
+  document.querySelectorAll('#spMain .fuwu-cat').forEach(function(c){
     var hit=!q || c.textContent.toLowerCase().indexOf(q)>-1;
     c.style.display=hit?'':'none';
     if(hit) any=true;
   });
   var em=$('fuwuCatEmpty'); if(em) em.style.display=any?'none':'';
 }
+function fuwuGroupHTML(cat, zhName, enName){
+  return '<section class="sp-sec"><div style="display:flex;align-items:baseline;gap:10px"><h2 style="margin:0">'+escT(L(zhName, enName))+'</h2>'
+    +'<button class="link-btn" type="button" data-action="fuwu-cat" data-cat="'+cat+'" data-catname="'+escT(L(zhName, enName))+'">'+L('更多 >','More >')+'</button></div>'
+    +'<div style="margin-top:12px">'+ emptyStateHTML(L('「'+zhName+'」分类下暂无上架服务','No services listed under "'+enName+'" yet')) +'</div></section>';
+}
 function buildFuwuPage(p){
-  var html='<section class="fuwu-hero"><h1>'+L('找企业服务，交易有保障','Find business services, trade with confidence')+'</h1>'
-    +'<p>'+L('汇聚优质服务商，帮你找到合适的企业服务','Quality service providers to help you find the right business service')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+L('服务分类','Service categories')+'</h2><div class="fuwu-cats" id="fuwuCats">'
-    +[['miniprogram','小程序服务','Mini Program services','小程序开发、运营','Mini Program development & operations'],
-       ['official','公众号服务','Official Account services','文章美化、图片设计','Article design & images'],
-       ['api','接口和插件','APIs & plugins','OCR接口、智能对话','OCR APIs, smart conversation'],
-       ['other','其他服务','Other services','广告推广','Ad promotion']].map(function(c){
-        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+c[0]+'" data-catname="'+L(c[1], c[2])+'"><b>'+L(c[1], c[2])+'</b><small>'+L(c[3], c[4])+'</small></button>';
+  var PG=p.page||{};
+  var cats=pgArr(PG,'cats');
+  var otherCats=pgArr(PG,'otherCats');
+  /* fuwuGroupHTML 的标题参数与 cats 前 3 行同文：从 page 取，取不到为空串（不崩溃） */
+  function catTitle(i){ var c=cats[i]; return c?pgT(c.title):''; }
+  var html='<div class="nav-row">'
+    +'<button type="button" data-action="home">'+pgL(PG,'navHome')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-all">'+pgL(PG,'navAll')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'navPromo')+'">'+pgL(PG,'navPromo')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'navJoin')+'</button>'
+    +'</div>'
+    +'<div class="svc-search" style="margin-top:12px"><input type="search" id="fuwuQ" placeholder="'+pgL(PG,'searchPh')+'" aria-label="Search"></div>'
+    +'<section class="fuwu-hero"><h1>'+pgL(PG,'heroTitle')+'</h1>'
+    +'<p>'+pgL(PG,'heroSub')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'catsTitle')+'</h2><div class="fuwu-cats" id="fuwuCats">'
+    + cats.map(function(c){
+        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+(c.key||'')+'" data-catname="'+pgT(c.title)+'"><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
       }).join('')
-    +'</div><div id="fuwuCatEmpty" style="display:none">'+ emptyStateHTML(L('没有匹配的服务分类','No matching service category')) +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('全部服务','All services')+'</h2>'
-    +'<div class="svc-search"><input type="search" id="fuwuQ" placeholder="'+L('搜索服务，如：小程序开发、代运营','Search services, e.g. Mini Program development')+'" aria-label="Search"></div>'
-    +'<p class="sec-note">'+L('服务卡片包含：服务名 · 评分 · 购买人数 · 公司名 · 价格 · 7天无理由退款 · 扫码预览。','Service cards show: name · rating · buyers · company · price · 7-day no-reason refund · scan to preview.')+'</p>'
-    +'<div id="fuwuEmpty">'+ emptyStateHTML(L('暂无上架服务','No services listed yet')) +'</div>'
-    +'<div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="fuwu-join">'+L('服务商入驻','Become a service provider')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+L('常见问题','FAQ')+'</h2><div class="doc-body">'
-    +'<details><summary>'+L('服务市场介绍','About the service marketplace')+'</summary><p>'+escT(L(p.intro, p.enIntro))+'</p></details>'
-    +'<details><summary>'+L('服务商入驻指引','How providers join')+'</summary><p>'+L('服务商入驻请发邮件至 ','To join as a provider, email ')+'<a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a>'+L('，注明公司名称与服务类型，审核通过后上架。',', with your company name and service type. Your listing goes live after review.')+'</p></details>'
-    +'<details><summary>'+L('其他常见问题','Other questions')+'</summary><p><button class="link-btn" type="button" data-route="page:support">'+L('前往客服中心 →','Go to Support →')+'</button></p></details>'
+    +'</div><div id="fuwuCatEmpty" style="display:none">'+ emptyStateHTML(pgL(PG,'catEmpty')) +'</div></section>'
+    + fuwuGroupHTML('miniprogram', catTitle(0), catTitle(0))
+    + fuwuGroupHTML('official', catTitle(1), catTitle(1))
+    + fuwuGroupHTML('api', catTitle(2), catTitle(2))
+    +'<section class="sp-sec"><h2>'+pgL(PG,'otherTitle')+'</h2><div class="fuwu-cats">'
+    + otherCats.map(function(c){
+        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+(c.key||'')+'" data-catname="'+pgT(c.title)+'"><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
+      }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec" id="sec-all"><h2>'+pgL(PG,'allTitle')+'</h2>'
+    +'<p class="sec-note">'+pgL(PG,'allNote')+'</p>'
+    +'<div id="fuwuEmpty">'+ emptyStateHTML(pgL(PG,'allEmpty')) +'</div>'
+    +'<div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'joinCta')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'faqTitle')+'</h2><div class="doc-body">'
+    +'<details><summary>'+pgL(PG,'faqIntro')+'</summary><p>'+escT(L(p.intro, p.enIntro))+'</p></details>'
+    +'<details><summary>'+pgL(PG,'faqJoin')+'</summary><p>'+pgL(PG,'joinMailPre')+'<a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a>'+pgL(PG,'joinMailPost')+'</p></details>'
+    +'<details><summary>'+pgL(PG,'faqOther')+'</summary><p><button class="link-btn" type="button" data-route="page:support">'+pgL(PG,'faqSupport')+'</button></p></details>'
     +'</div></section>';
   return html;
 }
 
 /* ---- 12 企业简信：独立品牌大站（AI 办公 + 国际化 + 私有部署 + 版本动态） ---- */
 function buildWorkPage(p){
+  var PG=p.page||{};
   var f0=prodFeatAt(12,0), f1=prodFeatAt(12,1), f2=prodFeatAt(12,2);
+  /* 发布会年份固定在代码里（结构），年份前的标签模板来自 PG */
+  var launchYears=['2025','2022','2020','2019'];
   var html='<div class="nav-row">'
-    +'<button type="button" data-action="scroll-sec" data-target="work-cap">'+L('产品功能','Features')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="work-office">'+L('智能办公','Smart office')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="work-global">'+L('国际化','Global')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="work-deploy">'+L('私有部署','Private deployment')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="work-news">'+L('最新动态','What’s new')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-cap">'+pgL(PG,'navCap')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-industry">'+pgL(PG,'navIndustry')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-open">'+pgL(PG,'navOpen')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-deploy">'+pgL(PG,'navDeploy')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-cases">'+pgL(PG,'navCases')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="work-learn">'+pgL(PG,'navLearn')+'</button>'
     +'<span class="nav-spacer"></span>'
-    +'<button type="button" data-action="demo" data-demo="work-download">'+L('下载','Download')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="login">'+L('企业登录','Business sign-in')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="work-register">'+L('注册','Register')+'</button></div>'
-    +'<div class="work-hero"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+L('AI助力智能办公','AI-powered smart office')+'</p>'
-    +'<div class="portal-ctas"><button class="w" type="button" data-action="demo" data-demo="work-download">'+L('下载','Download')+'</button>'
-    +'<button class="o" type="button" data-action="demo" data-demo="login">'+L('企业登录','Business sign-in')+'</button>'
-    +'<button class="o" type="button" data-action="demo" data-demo="work-register">'+L('注册','Register')+'</button></div></div>'
-    +'<section class="sp-sec" id="work-cap"><h2>'+L('产品功能','Features')+'</h2><div class="work-cols">'
-    +'<div class="work-block"><h3>'+L('AI 功能','AI features')+'</h3><ul>'
-    +[L('智能助理','Smart assistant'),L('智能机器人','Smart bots'),L('记录面聊','Meeting notes'),L('智能搜索','Smart search'),L('智能总结','Smart summaries'),L('智能服务总结','Smart service summaries')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
+    +'<button type="button" data-action="scroll-sec" data-target="work-download">'+pgL(PG,'navDownload')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="login">'+pgL(PG,'navLogin')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="work-register">'+pgL(PG,'navRegister')+'</button></div>'
+    +'<div class="work-hero"><h1>'+pgL(PG,'heroTitle')+'</h1><p>'+escT(L(p.n, p.en))+' · '+pgL(PG,'heroSub')+'</p>'
+    +'<div class="portal-ctas"><button class="w" type="button" data-action="scroll-sec" data-target="work-download">'+pgL(PG,'heroDownload')+'</button>'
+    +'<button class="o" type="button" data-action="demo" data-demo="login">'+pgL(PG,'heroLogin')+'</button>'
+    +'<button class="o" type="button" data-action="demo" data-demo="work-register">'+pgL(PG,'heroRegister')+'</button></div></div>'
+    +'<section class="sp-sec" id="work-cap"><h2>'+pgL(PG,'capTitle')+'</h2><div class="work-cols">'
+    +'<div class="work-block"><h3>'+pgL(PG,'aiTitle')+'</h3><ul>'
+    + pgArr(PG,'aiItems').map(function(x){ return '<li>'+escT(pgT(x))+'</li>'; }).join('')
     +'</ul></div>'
-    +'<div class="work-block"><h3>'+L('连接简信','Connected to JianXin')+'</h3><p>'+L('加客户简信号，单聊、群聊、朋友圈、视频号持续服务，结合小程序、简信支付；「简信客服」提供临时咨询。','Add customers on JianXin and keep serving them in chats, groups, Moments and Channels, together with Mini Programs and JianXin Pay. “JianXin Support” handles ad-hoc enquiries.')+'</p></div>'
-    +'<div class="work-block"><h3>'+L('协作工具与OA应用','Collaboration & OA apps')+'</h3><ul>'
-    +[L('智能文档 / 表格','Smart docs / sheets'),L('文档','Docs'),L('邮件','Mail'),L('日程','Calendar'),L('会议','Meetings'),L('打卡','Check-in'),L('审批','Approvals'),L('第三方应用','Third-party apps'),L('自建 / 代开发应用','Self-built / custom apps')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
+    +'<div class="work-block"><h3>'+pgL(PG,'connectTitle')+'</h3><p>'+pgL(PG,'connectDesc')+'</p></div>'
+    +'<div class="work-block"><h3>'+pgL(PG,'oaTitle')+'</h3><ul>'
+    + pgArr(PG,'oaItems').map(function(x){ return '<li>'+escT(pgT(x))+'</li>'; }).join('')
     +(f0?'<li>'+escT(f0[0])+'：'+escT(f0[1])+'</li>':'')
     +'</ul></div>'
-    +'<div class="work-block"><h3>'+L('全面安全保障','Comprehensive security')+'</h3><p>'+L('多重安全防护，守护企业数据。','Multiple layers of security to protect enterprise data.')+'</p>'
+    +'<div class="work-block"><h3>'+pgL(PG,'securityTitle')+'</h3><p>'+pgL(PG,'securityDesc')+'</p>'
     +(f2?'<p style="margin-top:8px">'+escT(f2[0])+'：'+escT(f2[1])+'</p>':'')
-    +'<p class="sec-note">'+L('具体认证信息由管理平台维护。','Certification details are maintained in the admin platform.')+'</p></div>'
+    +'<p class="sec-note">'+pgL(PG,'certNoteCap')+'</p></div>'
     +'</div></section>'
-    +'<section class="sp-sec" id="work-office"><h2>'+L('智能办公','Smart office')+'</h2><div class="work-cols">'
-    +[['高效的沟通方式','Efficient messaging','消息已读未读，一目了然。','Read receipts at a glance.'],
-       ['打卡','Check-in','手机 / 考勤机打卡，固定、排班、自由、外出都支持。','Phone or terminal check-in: fixed, shift, flexible and field modes.'],
-       ['审批','Approvals','手机自定义审批模板，关联控件。','Custom approval templates on your phone, with linked fields.'],
-       ['人事助手','HR assistant','花名册、入离职、考勤确认。','Rosters, onboarding & offboarding, attendance confirmation.']].map(function(it){
-        return '<div class="work-block"><h3>'+L(it[0], it[1])+'</h3><p>'+L(it[2], it[3])+'</p></div>';
+    +'<section class="sp-sec" id="work-office"><h2>'+pgL(PG,'officeTitle')+'</h2><div class="work-cols">'
+    + pgArr(PG,'officeBlocks').map(function(it){
+        return '<div class="work-block"><h3>'+pgT(it.title)+'</h3><p>'+pgT(it.desc)+'</p></div>';
       }).join('')
     +'</div>'
     +(f1?'<p class="sec-note">'+escT(f1[0])+'：'+escT(f1[1])+'</p>':'')
-    +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+L('更多办公应用','More office apps')+'">'+L('工资条等其他 10 项，了解更多 →','Pay slips and 10 more — learn more →')+'</button></section>'
-    +'<section class="sp-sec" id="work-global"><h2>'+L('国际化支持','Global support')+'</h2><p class="sec-note">'+L('全球可下载，邮箱 / 手机号登录；上下游连接全球分公司；预定会议时可直接看到参与人当地时间。','Available worldwide, sign in with email or phone; connect global branches and subsidiaries; see each attendee’s local time when booking.')+'</p></section>'
-    +'<section class="sp-sec" id="work-deploy"><h2>'+L('私有部署','Private deployment')+'</h2><ul class="notes">'
-    +[L('自主可控','Self-controlled'),L('部署成本低：单台即可','Low deployment cost: a single server is enough'),L('适配复杂网络','Adapts to complex networks'),L('升级维护简单：可视化自助升级','Simple upgrades: visual self-service upgrades')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
+    +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'moreAppsEntry')+'">'+pgL(PG,'moreAppsLabel')+'</button></section>'
+    +'<section class="sp-sec" id="work-global"><h2>'+pgL(PG,'globalTitle')+'</h2><p class="sec-note">'+pgL(PG,'globalDesc')+'</p></section>'
+    +'<section class="sp-sec" id="work-industry"><h2>'+pgL(PG,'industryTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'industryEmpty'))
+    +'</section>'
+    +'<section class="sp-sec" id="work-open"><h2>'+pgL(PG,'openTitle')+'</h2><div class="work-cols">'
+    +'<div class="work-block"><h3>'+pgL(PG,'idTitle')+'</h3><p>'+pgL(PG,'idDesc')+'</p></div>'
+    +'<div class="work-block"><h3>'+pgL(PG,'openPlatTitle')+'</h3><p>'+pgL(PG,'openPlatDesc')+'</p><button class="link-btn" type="button" data-route="product:18">'+pgL(PG,'openPlatCta')+'</button></div>'
+    +'</div></section>'
+    +'<section class="sp-sec" id="work-security"><h2>'+pgL(PG,'secTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'secLead')+'</p>'
+    +'<p class="sec-note">'+pgL(PG,'certNoteSec')+'</p></section>'
+    +'<section class="sp-sec" id="work-deploy"><h2>'+pgL(PG,'deployTitle')+'</h2><ul class="notes">'
+    + pgArr(PG,'deployItems').map(function(x){ return '<li>'+escT(pgT(x))+'</li>'; }).join('')
     +'</ul></section>'
-    +'<section class="sp-sec" id="work-news"><h2>'+L('最新动态','What’s new')+'</h2>'
-    + emptyStateHTML(L('企业简信版本动态由管理平台维护，暂无版本记录。','JianXin for Work release notes are maintained in the admin platform; no releases recorded yet.'))
-    +'<button class="link-btn" type="button" data-route="page:changelog">'+L('查看全部更新日志 →','See all release notes →')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+L('发布会回顾','Past launches')+'</h2><div class="video-grid">'
-    +['2025','2022','2020','2019'].map(function(y){
-        return '<button type="button" class="video-cell" data-action="demo" data-demo="video" data-video="'+L('企业简信发布会 '+y,'JianXin for Work launch '+y)+'"><span class="video-thumb">▶</span><span>'+L('企业简信发布会 '+y,'JianXin for Work launch '+y)+'</span></button>';
+    +'<section class="sp-sec" id="work-cases"><h2>'+pgL(PG,'casesTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'casesEmpty'))
+    +'</section>'
+    +'<section class="sp-sec" id="work-download"><h2>'+pgL(PG,'downloadTitle')+'</h2>'
+    +'<div class="portal-ctas" style="justify-content:flex-start">'
+    +'<button class="btn btn-primary" type="button" data-route="download:windows">'+pgL(PG,'dlWin')+'</button>'
+    +'<button class="btn btn-primary" type="button" data-route="download:macos">'+pgL(PG,'dlMac')+'</button>'
+    +'<button class="btn btn-primary" type="button" data-route="download:android">'+pgL(PG,'dlAndroid')+'</button>'
+    +'<button class="btn btn-primary" type="button" data-action="home">'+pgL(PG,'dlIos')+'</button>'
+    +'</div><p class="sec-note">'+pgL(PG,'iosNote')+'</p></section>'
+    +'<section class="sp-sec" id="work-learn"><h2>'+pgL(PG,'learnTitle')+'</h2><div class="rel-chips">'
+    + pgArr(PG,'learnLinks').map(function(lk){ return '<button type="button" data-route="'+(lk.route||'')+'">'+pgT(lk.label)+'</button>'; }).join('')
+    +'</div></section>'
+    +'<section class="sp-sec" id="work-news"><h2>'+pgL(PG,'newsTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'newsEmpty'))
+    +'<button class="link-btn" type="button" data-route="page:changelog">'+pgL(PG,'newsAll')+'</button></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'launchesTitle')+'</h2><div class="video-grid">'
+    + launchYears.map(function(y){
+        var t=pgL(PG,'launchLabel')+y;
+        return '<button type="button" class="video-cell" data-action="demo" data-demo="video" data-video="'+t+'"><span class="video-thumb">▶</span><span>'+t+'</span></button>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('品牌视频','Brand videos')+'</h2><div class="video-grid">'
-    +[[L('领军企业客户证言','Leading enterprise testimonials')],[L('产品概念片','Product concept film')],[L('全新畅快工作体验','A smoother way to work')],[L('品牌视频','Brand video')]].map(function(v){
-        return '<button type="button" class="video-cell" data-action="demo" data-demo="video" data-video="'+escT(v[0])+'"><span class="video-thumb">▶</span><span>'+escT(v[0])+'</span></button>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'brandTitle')+'</h2><div class="video-grid">'
+    + pgArr(PG,'brandVideos').map(function(v){
+        var t=pgT(v);
+        return '<button type="button" class="video-cell" data-action="demo" data-demo="video" data-video="'+escT(t)+'"><span class="video-thumb">▶</span><span>'+escT(t)+'</span></button>';
       }).join('')
     +'</div></section>';
   return html;
@@ -2974,59 +3190,54 @@ function buildWorkPage(p){
 
 /* ---- 13 简信学堂：登录后可见的视频课体系（目录 + 登录入口，无课程标题数据） ---- */
 function buildAcademyPage(p){
-  var cats=[
-    ['小程序开发指南','Mini Program dev guide','语言 / 框架 / 能力 / 调试 / 云开发','Language, framework, capabilities, debugging & cloud dev'],
-    ['开发者工具课程','DevTools courses','基础功能与实操案例，重点在调试','Basics and hands-on cases, focused on debugging'],
-    ['渲染与运行时专题','Rendering & runtime','Skyline 渲染引擎','Skyline rendering engine'],
-    ['扩展能力专题','Extended capabilities','XR-FRAME、连接硬件、PC 小程序、企业简信兼容、国际化友好适配','XR-FRAME, hardware, PC Mini Programs, Work compatibility, i18n'],
-    ['健康运营指引','Healthy operations guide','健康运营相关指引','Healthy-operations guidance'],
-    ['参考文档矩阵','Reference docs','框架 / 组件 / 接口 / 服务端接口 / 开发者工具 / 云托管 / 云开发 / AI 能力','Framework, components, APIs, server APIs, DevTools, cloud hosting, cloud dev & AI']
-  ];
+  var PG=p.page||{};
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<div class="comm-login"><div class="comm-login-t"><h2>'+L('登录后查看课程','Sign in to view courses')+'</h2>'
-    +'<p>'+L('简信学堂为登录后可见的视频课体系：介绍开发者工具基础功能和实践案例。请先登录。','JianXin Academy is a video-course system visible after sign-in: DevTools basics and hands-on cases. Please sign in first.')+'</p></div>'
-    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+L('登录','Sign in')+'</button></div>'
-    +'<section class="sp-sec"><h2>'+L('课程目录','Course catalog')+'</h2>'
-    + cats.map(function(c){
-        return '<div class="watch-fn"><h3>'+L(c[0], c[1])+'</h3><p>'+L(c[2], c[3])+'</p>'
-          +'<button class="link-btn" type="button" data-action="demo" data-demo="course">'+L('查看课程（course/…）','View course (course/…)')+'</button></div>';
+    +'<div class="comm-login"><div class="comm-login-t"><h2>'+pgL(PG,'loginTitle')+'</h2>'
+    +'<p>'+pgL(PG,'loginDesc')+'</p>'
+    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+pgL(PG,'agreeNote')+'</span></label></div>'
+    +'<button class="btn btn-primary" type="button" data-action="demo-comm-login">'+pgL(PG,'loginCta')+'</button></div>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'catsTitle')+'</h2>'
+    + pgArr(PG,'cats').map(function(c){
+        return '<div class="watch-fn"><h3>'+pgT(c.title)+'</h3><p>'+pgT(c.desc)+'</p>'
+          +'<button class="link-btn" type="button" data-action="demo" data-demo="course">'+pgL(PG,'courseCta')+'</button></div>';
       }).join('')
-    + emptyStateHTML(L('课程标题与内容由管理平台维护，登录后查看。','Course titles and content are maintained in the admin platform; sign in to view them.'))
+    + emptyStateHTML(pgL(PG,'catsEmpty'))
     +'</section>'
-    +'<section class="sp-sec"><h2>'+L('学习方式','How to learn')+'</h2><div class="feat-grid">'+prodFeatCells(13)+'</div></section>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'learnTitle')+'</h2><div class="feat-grid">'+prodFeatCells(13)+'</div></section>';
   return html;
 }
 
 /* ---- 14 官方设计资源：黑顶栏 + 左栏 + 品牌资源墙 + 规范 PDF + 设计系统色值 ---- */
 function buildDesignPage(p){
-  var html='<div class="design-top"><span class="dt-logo">JXDESIGN</span><span class="dt-sub">'+L('简信官方设计团队','JianXin official design team')+'</span></div>'
+  var PG=p.page||{};
+  /* 色值固定在代码里（配色/结构），标签文案来自 PG，按索引配对：[显示色值, 背景] */
+  var swHex=[['#07c160','#07c160'],['#06ae56','#06ae56'],['#576b95','#576b95'],['#191919','rgba(0,0,0,.9)'],['#555555','rgba(0,0,0,.55)'],['#999999','rgba(0,0,0,.3)'],['#ededed','#ededed'],['#ffffff','#ffffff']];
+  var html='<div class="design-top"><span class="dt-logo">JXDESIGN</span><span class="dt-sub">'+pgL(PG,'teamSub')+'</span></div>'
     +'<div class="design-cols"><div class="design-side">'
-    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-brand">'+L('品牌','Brand')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-resource">'+L('资源','Resources')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-weui">'+L('WeUI','WeUI')+'</button></div>'
+    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-brand">'+pgL(PG,'sideBrand')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-resource">'+pgL(PG,'sideResource')+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-weui">'+pgL(PG,'sideWeui')+'</button></div>'
     +'<div class="design-main">'
-    +'<section id="sec-brand"><h2 style="margin:0 0 14px;font-size:19px">'+L('品牌资源','Brand resources')+'</h2>'
+    +'<section id="sec-brand"><h2 style="margin:0 0 14px;font-size:19px">'+pgL(PG,'brandTitle')+'</h2>'
     +'<p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
     +'<div class="wall-grid">'
-    +[[L('启动页','Splash screens')],[L('客户端图标','App icons')],[L('简信标识牌','JianXin signboards')],[L('简信邮筒','JianXin mailbox')],[L('暗夜模式','Dark mode')],[L('品牌宣传图','Brand posters')]].map(function(t){
-        return '<button type="button" class="wall-tile" data-action="demo" data-demo="pdf" data-pdf="'+escT(t[0])+'"><span class="wall-thumb">J</span><p>'+escT(t[0])+'</p><small>'+L('点击下载（zip）','Tap to download (zip)')+'</small></button>';
+    + pgArr(PG,'wallTiles').map(function(t){
+        var label=pgT(t);
+        return '<button type="button" class="wall-tile" data-action="demo" data-demo="pdf" data-pdf="'+escT(label)+'"><span class="wall-thumb">J</span><p>'+escT(label)+'</p><small>'+pgL(PG,'wallDl')+'</small></button>';
       }).join('')
     +'</div></section>'
-    +'<section id="sec-resource" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+L('设计规范 PDF','Design-spec PDFs')+'</h2>'
-    +'<p class="sec-note">'+L('规范文件由管理平台维护，点击下载时如未上传会提示说明。','Spec files are maintained in the admin platform; if a file has not been uploaded, the download button explains so.')+'</p>'
-    +[[L('黄脸 1.0 设计规范','Yellow Face 1.0 design spec'), L('表情形象设计规范','Sticker character design spec')],
-       [L('黄脸 2.0 设计规范','Yellow Face 2.0 design spec'), L('表情形象设计规范','Sticker character design spec')],
-       [L('简信 Go 视觉形象指引','JianXin Go visual identity guide'), L('品牌标志应用规范','Brand mark usage guide')],
-       [L('气泡狗设计规范 V1.0','Bubble Dog design spec V1.0'), L('IP 形象设计规范','IP character design spec')],
-       [L('WeUI-Design 组件库','WeUI-Design component library'), L('Sketch / PS 组件库','Sketch / PS component library')]].map(function(r){
-        return '<div class="spec-row"><div><b>'+escT(r[0])+'</b><small>'+escT(r[1])+'</small></div><button class="btn btn-ghost" type="button" data-action="demo" data-demo="pdf" data-pdf="'+escT(r[0])+'" style="min-height:40px">'+L('下载 PDF','Download PDF')+'</button></div>';
+    +'<section id="sec-resource" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+pgL(PG,'specTitle')+'</h2>'
+    +'<p class="sec-note">'+pgL(PG,'specNote')+'</p>'
+    + pgArr(PG,'specs').map(function(r){
+        return '<div class="spec-row"><div><b>'+escT(pgT(r.title))+'</b><small>'+escT(pgT(r.sub))+'</small></div><button class="btn btn-ghost" type="button" data-action="demo" data-demo="pdf" data-pdf="'+escT(pgT(r.title))+'" style="min-height:40px">'+pgL(PG,'dlPdf')+'</button></div>';
       }).join('')
     +'</section>'
-    +'<section id="sec-weui" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+L('WeUI-Design 与设计系统','WeUI-Design & design system')+'</h2>'
-    +'<p class="sec-lead">'+L('WeUI-Design 组件库：iOS PingFang SC / SF UI、Android NotoSans CJK SC / Roboto。','WeUI-Design component library: iOS PingFang SC / SF UI, Android NotoSans CJK SC / Roboto.')+'</p>'
+    +'<section id="sec-weui" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+pgL(PG,'weuiTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'weuiLead')+'</p>'
     +'<div class="color-swatches">'
-    +[['#07c160',L('主绿','Primary green'),'#07c160'],['#06ae56',L('按压绿','Pressed green'),'#06ae56'],['#576b95',L('链接','Link'),'#576b95'],['#191919',L('文字黑 90%','Text black 90%'),'rgba(0,0,0,.9)'],['#555555',L('文字黑 55%','Text black 55%'),'rgba(0,0,0,.55)'],['#999999',L('文字黑 30%','Text black 30%'),'rgba(0,0,0,.3)'],['#ededed',L('底色','Background'),'#ededed'],['#ffffff',L('圆角 8 / 12 / 6','Radius 8 / 12 / 6'),'#ffffff']].map(function(s){
-        return '<div class="swatch"><i style="background:'+s[2]+';'+(s[0]==='#ffffff'?'border-bottom:1px solid #eee':'')+'"></i><span><b>'+escT(s[1])+'</b><br>'+escT(s[0])+'</span></div>';
+    + pgArr(PG,'swatchLabels').map(function(lb,i){
+        var s=swHex[i]||['',''];
+        return '<div class="swatch"><i style="background:'+s[1]+';'+(s[0]==='#ffffff'?'border-bottom:1px solid #eee':'')+'"></i><span><b>'+escT(pgT(lb))+'</b><br>'+escT(s[0])+'</span></div>';
       }).join('')
     +'</div></section>'
     +'</div></div>';
@@ -3035,158 +3246,169 @@ function buildDesignPage(p){
 
 /* ---- 15 开放平台：7 卡轮播（真实可用的上一张/下一张/圆点/键盘方向键） ---- */
 function buildOpenPage(p){
+  var PG=p.page||{};
   openCaroIdx=0;
-  var slides=[
-    ['小程序接入简信 AI 生态开启内测','Mini Program × JianXin AI — now in beta','自动模式一键接入，开发模式个性化定制。','One-tap access in auto mode, custom setup in dev mode.', L('查看详情','See details'), 'product:18', null],
-    ['简信开发者平台','JianXin Developer Platform','支持简信登录，可统一管理开放平台账号。','Sign in with JianXin and manage all your open-platform accounts in one place.', L('立即前往','Go now'), null, 'login'],
-    ['一套代码，多端应用','One codebase, many platforms','小程序原生语法和工具，快速开发支持多平台的 App 应用。','Mini Program syntax and tools to build apps for many platforms, fast.', L('查看详情','See details'), 'product:18', null],
-    ['简信开放社区','JianXin Open Community','开放 · 交流 · 共进 · 创造。','Open · Share · Grow · Create.', L('前往社区','Go to community'), 'product:10', null],
-    ['简信云托管','JianXin Cloud Hosting','后端上云开发新模式 · 官方全链路云原生解决方案 · 免鉴权调用简信开放接口。','A new cloud-native backend model: official end-to-end solution, call JianXin open APIs without extra auth.', L('前往官网','Visit site'), null, 'entry:简信云托管'],
-    ['小程序服务商','Mini Program service providers','与百万开发者和简信共同打造小程序繁荣生态。','Build a thriving Mini Program ecosystem with millions of developers and JianXin.', L('成为服务商','Become a provider'), null, 'entry:小程序服务商'],
-    ['官方物料下载','Official brand assets','小程序官方品牌 / IP / 功能 / 基础官方物料，服务线下行业。','Official Mini Program brand, IP, feature and base assets for offline industries.', L('下载','Download'), 'product:14', null]
+  /* 每张轮播的路由 / 演示入口固定在代码里，按索引与 PG.slides 配对（取不到时无 CTA，不崩溃） */
+  var slideActs=[
+    {route:'product:18', action:null},
+    {route:null, action:'login'},
+    {route:'product:18', action:null},
+    {route:'product:10', action:null},
+    {route:null, action:'entry:简信云托管'},
+    {route:null, action:'entry:小程序服务商'},
+    {route:'product:14', action:null}
   ];
+  var slides=pgArr(PG,'slides');
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<div class="caro" tabindex="0" aria-label="'+L('开放平台轮播','Open platform carousel')+'"><div class="caro-track">'
+    +'<div class="caro" tabindex="0" aria-label="'+pgL(PG,'caroLabel')+'"><div class="caro-track">'
     + slides.map(function(s,i){
+        var act=slideActs[i]||{route:null, action:null};
         var cta='';
-        if(s[5]) cta='<button class="btn btn-primary" type="button" data-route="'+s[5]+'">'+escT(s[4])+'</button>';
-        else if(s[6]==='login') cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+escT(s[4])+'</button>';
-        else if(s[6] && s[6].indexOf('entry:')===0) cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(s[6].slice(6))+'">'+escT(s[4])+'</button>';
-        return '<div class="caro-slide'+(i===0?' active':'')+'"><div class="caro-k">'+L('开放平台','OPEN PLATFORM')+' · '+(i+1)+' / '+slides.length+'</div><h2>'+escT(L(s[0], s[1]))+'</h2><p>'+escT(L(s[2], s[3]))+'</p>'+cta+'</div>';
+        if(act.route) cta='<button class="btn btn-primary" type="button" data-route="'+act.route+'">'+escT(pgT(s.cta))+'</button>';
+        else if(act.action==='login') cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+escT(pgT(s.cta))+'</button>';
+        else if(act.action && act.action.indexOf('entry:')===0) cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(act.action.slice(6))+'">'+escT(pgT(s.cta))+'</button>';
+        return '<div class="caro-slide'+(i===0?' active':'')+'"><div class="caro-k">'+pgL(PG,'caroK')+' · '+(i+1)+' / '+slides.length+'</div><h2>'+escT(pgT(s.title))+'</h2><p>'+escT(pgT(s.desc))+'</p>'+cta+'</div>';
       }).join('')
     +'</div>'
-    +'<button class="caro-arrow caro-prev" type="button" data-action="caro-prev" aria-label="'+L('上一张','Previous')+'">‹</button>'
-    +'<button class="caro-arrow caro-next" type="button" data-action="caro-next" aria-label="'+L('下一张','Next')+'">›</button>'
+    +'<button class="caro-arrow caro-prev" type="button" data-action="caro-prev" aria-label="'+pgL(PG,'prevLabel')+'">‹</button>'
+    +'<button class="caro-arrow caro-next" type="button" data-action="caro-next" aria-label="'+pgL(PG,'nextLabel')+'">›</button>'
     +'<div class="caro-dots">'
-    + slides.map(function(s,i){ return '<button type="button" class="caro-dot'+(i===0?' active':'')+'" data-action="caro-dot" data-i="'+i+'" aria-label="'+L('第 '+(i+1)+' 张','Slide '+(i+1))+'"></button>'; }).join('')
+    + slides.map(function(s,i){ return '<button type="button" class="caro-dot'+(i===0?' active':'')+'" data-action="caro-dot" data-i="'+i+'" aria-label="'+pgL(PG,'dotPre')+(i+1)+pgL(PG,'dotPost')+'"></button>'; }).join('')
     +'</div></div>'
-    +'<section class="sp-sec"><h2>'+L('开发入口','Developer entries')+'</h2><div class="dev-entries">'
-    +[[L('移动应用','Mobile apps'),L('移动应用开发入口','Mobile app dev entry')],[L('网站应用','Web apps'),L('网站应用开发入口','Web app dev entry')],[L('公众账号','Official accounts'),L('公众账号开发入口','Official Account dev entry')],[L('第三方平台开发','Third-party platforms'),L('第三方平台开发入口','Third-party platform dev entry')]].map(function(e){
-        return '<button type="button" class="dev-entry" data-route="product:18"><b>'+escT(e[0])+'</b><small>'+escT(e[1])+'</small></button>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'entriesTitle')+'</h2><div class="dev-entries">'
+    + pgArr(PG,'entries').map(function(e){
+        return '<button type="button" class="dev-entry" data-route="product:18"><b>'+escT(pgT(e.title))+'</b><small>'+escT(pgT(e.desc))+'</small></button>';
       }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('能力','Capabilities')+'</h2><div class="feat-grid">'+prodFeatCells(15)+'</div></section>';
+    +'</div></section>';
   return html;
 }
 
 /* ---- 16 硬件平台：设备类型 + 3 步接入 + 合作伙伴（页脚用本站正确版权文案） ---- */
 function buildIotPage(p){
-  var html='<div class="iot-hero"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<section class="sp-sec"><h2>'+L('支持的设备类型','Supported device types')+'</h2><div class="dev-types">'
-    +[[L('可穿戴设备','Wearables'),'穿'],[L('电源开关','Power switches'),'电'],[L('汽车','Cars'),'车'],[L('生活电器','Home appliances'),'家'],[L('摄影设备','Cameras'),'摄'],[L('更多接入中','More coming'),'＋']].map(function(d){
-        return '<div class="dev-type"><span class="dt-ic">'+escT(d[1])+'</span><b>'+escT(d[0])+'</b></div>';
-      }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('接入流程','Onboarding')+'</h2>'
-    +'<p class="sec-lead">'+escT((prodFeatAt(16,0)||['',''])[1]||L('手表、车载、家居统一接入协议。','One protocol for watches, cars and home devices.'))+'</p>'
+  var PG=p.page||{};
+  /* 结构固定（编号）：文案全部来自 PG（管理后台 page 字段） */
+  var html='<div class="iot-hero"><h1>'+escT(L(p.n, p.en))+'</h1></div>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'devTitle')+'</h2><p class="sec-lead">'+pgL(PG,'devLead')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'stepsTitle')+'</h2>'
     +'<div class="flow-steps">'
-    +[['1','注册设备','Register devices','厂商通过简信硬件平台官网注册开发者信息。','Manufacturers register developer info on the JianXin Hardware Platform site.'],
-       ['2','接入平台','Connect to the platform','厂商将设备接入简信硬件平台。','Manufacturers connect their devices to the JianXin Hardware Platform.'],
-       ['3','连接使用','Connect & use','设备通过简信客户端或小程序，连接并投入使用。','Devices connect and start working through the JianXin app or Mini Programs.']].map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+s[0]+'</span><div><h3>'+L(s[1], s[2])+'</h3><p>'+L(s[3], s[4])+'</p></div></div>';
+    + pgArr(PG,'steps').map(function(s,i){
+        return '<div class="flow-step"><span class="flow-num">'+escT(s.num||String(i+1))+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+L('合作伙伴','Partners')+'</h2><div class="partner-row">'
-    +['大疆','读书郎','insta360','美的','涂鸦智能','蛙鸣','小寻'].map(function(x){ return '<span>'+escT(x)+'</span>'; }).join('')
-    +'</div></section>'
-    +'<footer class="pay-foot" style="text-align:center">Copyright © 2024 - 2026 JianXin. All Rights Reserved.</footer>';
+    +'<section class="sp-sec"><h2>'+pgL(PG,'partnersTitle')+'</h2>'
+    + emptyStateHTML(pgL(PG,'partnersEmpty'))
+    +'</section>'
+    +'<footer class="pay-foot" style="text-align:center">'+escT(PG.footCopy)+'</footer>';
   return html;
 }
 
 /* ---- 17 简信广告：4 行 slogan + 广告位 + 广告主/创作者两半 + 商务开通 ---- */
 function buildAdsPage(p){
-  var html='<div class="ad-slogan"><h1><b>'+L('我们一起，做些改变','Together, let’s make a change')+'</b><br>'
-    +L('社交互动，增添更多趣味与惊喜','Social interaction, more fun and surprises')+'<br>'
-    +L('衣食住行，带来实用优惠与资讯','Food, clothing, housing and travel — useful deals and info')+'<br>'
-    +L('内容传播，打开更广阔的世界','Content that opens a wider world')+'</h1>'
-    +'<div class="portal-ctas" style="justify-content:center"><button class="w" type="button" data-action="scroll-sec" data-target="ad-adv">'+L('我是客户','I’m an advertiser')+'</button>'
-    +'<button class="o" type="button" data-action="scroll-sec" data-target="ad-creator">'+L('我是创作者 / 开发者','I’m a creator / developer')+'</button></div></div>'
-    +'<section class="sp-sec"><h2>'+L('广告位','Ad placements')+'</h2><div class="ad-place-grid">'
-    +[[L('朋友圈','Moments'),L('好友动态流中的广告位。','Ads in the friends feed.')],
-       [L('视频号','Channels'),L('短视频与直播场景的广告位。','Ads in short video and live streams.')],
-       [L('公众号','Official Accounts'),L('图文与服务号场景的广告位。','Ads in articles and service accounts.')],
-       [L('小程序','Mini Programs'),L('小程序内的广告位。','Ads inside Mini Programs.')],
-       [L('小游戏','Mini Games'),L('小游戏场景的广告位。','Ads in Mini Games.')],
-       [L('搜一搜','Search'),L('搜索结果页的广告位。','Ads on search results pages.')]].map(function(a){
-        return '<div class="ad-place"><b>'+escT(a[0])+'</b><p>'+escT(a[1])+'</p></div>';
+  var PG=p.page||{};
+  /* 结构固定（演示入口 ad-create、投放能力段落走 API 的 prodFeatAt）：文案全部来自 PG（管理后台 page 字段） */
+  var html='<div class="ad-slogan"><h1><b>'+pgL(PG,'sloganBold')+'</b><br>'
+    + pgArr(PG,'sloganLines').map(function(l){ return pgT(l); }).join('<br>')
+    +'</h1>'
+    +'<div class="portal-ctas" style="justify-content:center"><button class="w" type="button" data-action="scroll-sec" data-target="ad-adv">'+pgL(PG,'ctaAdvertiser')+'</button>'
+    +'<button class="o" type="button" data-action="scroll-sec" data-target="ad-creator">'+pgL(PG,'ctaCreator')+'</button></div></div>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'placesTitle')+'</h2><div class="ad-place-grid">'
+    + pgArr(PG,'places').map(function(a){
+        return '<div class="ad-place"><b>'+escT(pgT(a.title))+'</b><p>'+escT(pgT(a.desc))+'</p></div>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec" id="ad-adv"><h2>'+L('广告主','For advertisers')+'</h2><ul class="notes">'
-    +[L('社交生态触达','Reach across the social ecosystem'),L('社交互动形式','Interactive social formats'),L('公域到私域','From public reach to private traffic'),L('按行业的效果方案','Industry-specific performance plans')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
+    +'<section class="sp-sec" id="ad-adv"><h2>'+pgL(PG,'advTitle')+'</h2><ul class="notes">'
+    + pgArr(PG,'advNotes').map(function(x){ return '<li>'+escT(pgT(x))+'</li>'; }).join('')
     +'</ul>'
-    +'<h3 style="margin:18px 0 8px;font-size:16px">'+L('广告位上线时间线','Placement timeline')+'</h3><div class="timeline">'
-    +[[L('公众号','Official Accounts'),L('图文场景广告上线','Article-scene ads launch')],
-       [L('小程序','Mini Programs'),L('小程序场景广告上线','Mini Program ads launch')],
-       [L('小游戏','Mini Games'),L('小游戏场景广告上线','Mini Game ads launch')],
-       [L('视频号','Channels'),L('视频号营销上线','Channels marketing launch')]].map(function(t){
-        return '<div class="tl-item"><span class="tl-dot"></span><div><b>'+escT(t[0])+'</b><br><span>'+escT(t[1])+'</span></div></div>';
+    +'<h3 style="margin:18px 0 8px;font-size:16px">'+pgL(PG,'rolloutTitle')+'</h3><div class="timeline">'
+    + pgArr(PG,'rollout').map(function(t){
+        return '<div class="tl-item"><span class="tl-dot"></span><div><b>'+escT(pgT(t.title))+'</b><br><span>'+escT(pgT(t.desc))+'</span></div></div>';
       }).join('')
     +'</div>'
-    +'<div class="ad-side" style="margin-top:18px"><div class="side-cell"><h3>'+L('投放能力','Targeting & measurement')+'</h3><p>'+escT((prodFeatAt(17,0)||['',''])[1]||'')+' '+escT((prodFeatAt(17,1)||['',''])[1]||'')+' '+escT((prodFeatAt(17,2)||['',''])[1]||'')+'</p>'
-    +'<a class="btn btn-primary" href="mailto:help@jianim.com">'+L('联系简信商务开通','Contact JianXin business to start')+'</a></div></div></section>'
-    +'<section class="sp-sec" id="ad-creator"><h2>'+L('创作者 / 开发者','For creators / developers')+'</h2><div class="ad-side">'
-    +'<div class="side-cell"><h3>'+L('开广告','Run ads')+'</h3><p>'+L('公众号、视频号、小程序、小游戏创作者可开通广告变现。','Official Account, Channels, Mini Program and Mini Game creators can enable ads to monetize.')+'</p><button class="btn btn-primary" type="button" data-action="demo" data-demo="ad-create">'+L('开通广告','Start advertising')+'</button></div>'
-    +'<div class="side-cell"><h3>'+L('接品牌合作变现','Brand partnerships')+'</h3><p>'+L('接品牌合作，在内容中实现商业变现。','Partner with brands and monetize your content.')+'</p><button class="btn btn-primary" type="button" data-action="demo" data-demo="ad-create">'+L('了解合作','Learn more')+'</button></div>'
+    +'<div class="ad-side" style="margin-top:18px"><div class="side-cell"><h3>'+pgL(PG,'capTitle')+'</h3><p>'+escT((prodFeatAt(17,0)||['',''])[1]||'')+' '+escT((prodFeatAt(17,1)||['',''])[1]||'')+' '+escT((prodFeatAt(17,2)||['',''])[1]||'')+'</p>'
+    +'<a class="btn btn-primary" href="mailto:help@jianim.com">'+pgL(PG,'contactCta')+'</a></div></div></section>'
+    +'<section class="sp-sec" id="ad-creator"><h2>'+pgL(PG,'creatorTitle')+'</h2><div class="ad-side">'
+    + pgArr(PG,'creatorCells').map(function(c){
+        return '<div class="side-cell"><h3>'+pgT(c.title)+'</h3><p>'+pgT(c.desc)+'</p><button class="btn btn-primary" type="button" data-action="demo" data-demo="ad-create">'+pgT(c.cta)+'</button></div>';
+      }).join('')
     +'</div></section>';
   return html;
 }
 
 /* ---- 18 官方文档：浅灰底 + 顶部搜索（真实过滤） + 12 分类卡片墙 ---- */
 function buildDocPage(p){
-  var cats=[
-    ['小程序','Mini Programs','#00a4ff','开发指南、框架、组件、接口、云开发','Guides, framework, components, APIs & cloud dev','product:2'],
-    ['小游戏','Mini Games','#7b61ff','小游戏开发文档与工具','Mini Game docs & tools','product:4'],
-    ['公众号','Official Accounts','#576b95','内容与服务账号开发文档','Content & service account docs','product:1'],
-    ['服务号','Service accounts','#07c160','服务号开发文档','Service account docs','product:1'],
-    ['开放平台','Open Platform','#07c160','账号、消息与能力开放','Accounts, messages & open capabilities','product:15'],
-    ['企业简信','JianXin for Work','#267ef0','企业办公开发文档','Workplace development docs','product:12'],
-    ['简信支付','JianXin Pay','#07c160','商户支付开发文档','Merchant payment docs','product:0'],
-    ['简信小店','JianXin Shop','#ff6a3d','开店与电商开发文档','Store & e-commerce docs','product:5'],
-    ['视频号','Channels','#fa9d3b','视频号开发文档','Channels docs','product:3'],
-    ['智能对话','Smart conversation','#10aeff','对话机器人开发文档','Conversation bot docs','product:9'],
-    ['简信小微','JianXin Mini','#8a6de9','小微助手开发文档','Mini assistant docs','product:9'],
-    ['教育平台','Education','#00c8a0','教育场景开发文档','Education scenario docs','product:13']
+  var PG=p.page||{};
+  /* 结构固定（颜色/路由按索引与 PG.cats 配对）：文案全部来自 PG（管理后台 page 字段） */
+  var catMeta=[
+    ['#00a4ff','product:2'],
+    ['#7b61ff','product:4'],
+    ['#576b95','product:1'],
+    ['#07c160','product:1'],
+    ['#07c160','product:15'],
+    ['#267ef0','product:12'],
+    ['#07c160','product:0'],
+    ['#ff6a3d','product:5'],
+    ['#fa9d3b','product:3'],
+    ['#10aeff','product:9'],
+    ['#8a6de9','product:9'],
+    ['#00c8a0','product:13']
   ];
   var html='<div class="doc-page-bg"><div class="page-title" style="text-align:center"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.intro, p.enIntro))+'</p></div>'
-    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+L('搜索文档分类，如：小程序、支付、视频号','Search docs, e.g. Mini Programs, Pay, Channels')+'" aria-label="Search docs"></div>'
+    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"></div>'
     +'<div class="doc-grid" id="docGrid">'
-    + cats.map(function(c){
-        return '<button type="button" class="doc-cat" data-route="'+c[5]+'" style="--dc:'+c[2]+'"><span class="doc-lines"></span><b>'+L(c[0], c[1])+'</b><small>'+L(c[3], c[4])+'</small></button>';
+    + pgArr(PG,'cats').map(function(c,i){
+        var m=catMeta[i]||['#07c160','product:2'];
+        return '<button type="button" class="doc-cat" data-route="'+m[1]+'" style="--dc:'+m[0]+'"><span class="doc-lines"></span><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
       }).join('')
     +'</div>'
-    +'<div id="docEmpty" style="display:none;max-width:960px;margin:16px auto 0">'+ emptyStateHTML(L('没有找到相关文档分类','No matching doc category')) +'</div>'
+    +'<div id="docEmpty" style="display:none;max-width:960px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>'
     +'</div>';
   return html;
 }
 
 /* ---- 19 帮助中心（产品页）：腾讯级客服门户结构，热线一律留空待配置 ---- */
 function buildHelpProductPage(p){
+  var PG=p.page||{};
+  /* 结构固定（跳转目标/演示入口/编号）：文案全部来自 PG（管理后台 page 字段） */
+  var heroTargets=['sec-intro','sec-minor','sec-report'];
+  var methodOpen=[
+    '<button type="button" class="method-cell" data-route="page:support">',
+    '<button type="button" class="method-cell" data-route="page:support">',
+    '<button type="button" class="method-cell" data-action="scroll-sec" data-target="sec-hotline">'
+  ];
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
     +'<section class="sp-sec"><div class="help-hero-cards">'
-    +'<button type="button" class="help-hero-card" data-action="scroll-sec" data-target="sec-intro"><b>'+L('关于简信客服','About JianXin Support')+'</b><p>'+L('智能与人工结合的客服服务。','Smart self-service plus human support.')+'</p></button>'
-    +'<button type="button" class="help-hero-card" data-action="scroll-sec" data-target="sec-minor"><b>'+L('未成年人保护及家长服务','Minors protection & parent services')+'</b><p>'+L('网络沉迷与非理性消费的家长服务。','Parent services for gaming addiction and overspending.')+'</p></button>'
-    +'<button type="button" class="help-hero-card" data-action="scroll-sec" data-target="sec-report"><b>'+L('举报服务','Report service')+'</b><p>'+L('受理违规举报，提供安全资讯。','Report violations and get safety updates.')+'</p></button>'
+    + pgArr(PG,'heroCards').map(function(c,i){
+        return '<button type="button" class="help-hero-card" data-action="scroll-sec" data-target="'+(heroTargets[i]||'')+'"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></button>';
+      }).join('')
     +'</div></section>'
-    +'<section class="sp-sec" id="sec-intro"><h2>'+L('客服介绍','About support')+'</h2>'
-    +'<p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
+    +'<section class="sp-sec" id="sec-intro"><h2>'+pgL(PG,'introTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'introLead')+'</p>'
     +'<div class="method-grid">'
-    +'<button type="button" class="method-cell" data-route="page:support"><b>'+L('在线客服','Online support')+'</b><p>'+L('在线咨询与 FAQ','Live chat & FAQ')+'</p></button>'
-    +'<button type="button" class="method-cell" data-action="scroll-sec" data-target="sec-hotline"><b>'+L('电话客服','Phone support')+'</b><p>'+L('服务专线一览','Hotline list')+'</p></button>'
-    +'<button type="button" class="method-cell" data-action="demo" data-demo="entry" data-entry="'+L('语音视频服务','Voice & video service')+'"><b>'+L('语音视频服务','Voice & video service')+'</b><p>'+L('语音 / 视频客服','Voice / video support')+'</p></button>'
-    +'<button type="button" class="method-cell" data-action="demo" data-demo="entry" data-entry="'+L('客户接待中心','Customer reception center')+'"><b>'+L('客户接待中心','Customer reception center')+'</b><p>'+L('线下接待服务','In-person service')+'</p></button>'
+    + pgArr(PG,'methods').map(function(m,i){
+        var open=methodOpen[i];
+        if(!open) open='<button type="button" class="method-cell" data-action="demo" data-demo="entry" data-entry="'+pgT(m.title)+'">';
+        return open+'<b>'+pgT(m.title)+'</b><p>'+pgT(m.desc)+'</p></button>';
+      }).join('')
     +'</div>'
     +'<div style="margin-top:16px"><div class="feat-grid">'+prodFeatCells(19)+'</div></div></section>'
-    +'<section class="sp-sec" id="sec-hotline"><h2>'+L('客服热线','Support hotlines')+'</h2>'+hotlineTableHTML()+'</section>'
-    +'<section class="sp-sec" id="sec-minor"><h2>'+L('未成年人家长服务平台','Parents-of-minors service platform')+'</h2>'
-    +'<ul class="notes">'
-    +[L('网络沉迷','Gaming & internet addiction'),L('非理性消费','Overspending'),L('教育及管理措施','Education & management measures'),L('志愿者','Volunteers'),L('平台未保措施：摆脱沉迷 / 管控消费','Platform safeguards: beat addiction / control spending'),L('未保守护营地：专家 1 对 1 辅导、媒体探营','Guardian camp: 1-on-1 expert coaching, media visits')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
-    +'</ul><button class="btn btn-primary" type="button" data-action="demo" data-demo="minor" style="margin-top:14px">'+L('了解家长服务','Learn about parent services')+'</button></section>'
-    +'<section class="sp-sec" id="sec-report"><h2>'+L('举报服务','Report service')+'</h2>'
-    +'<ul class="notes">'
-    +[L('受理举报','Reports accepted'),L('大数据打击违法违规账号','Big-data crackdown on violating accounts'),L('警企协同','Joint action with police'),L('安全资讯：风险预警、诈骗手法揭秘','Safety updates: risk alerts, scam tactics exposed')].map(function(x){ return '<li>'+escT(x)+'</li>'; }).join('')
-    +'</ul><div class="rel-chips" style="margin-top:14px">'
-    +'<button type="button" data-route="page:rules">'+L('站内举报：查看使用规范','Report in-app: read the Usage Rules')+'</button>'
-    +'<button type="button" data-route="page:support">'+L('前往客服中心','Go to Support')+'</button>'
+    +'<section class="sp-sec" id="sec-hotline"><h2>'+pgL(PG,'hotlineTitle')+'</h2>'+hotlineTableHTML()+'</section>'
+    +'<section class="sp-sec" id="sec-minor"><h2>'+pgL(PG,'minorTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'minorLead')+'</p>'
+    +'<div class="feat-grid">'
+    + pgArr(PG,'minorCards').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p><p>'+pgT(c.points)+'</p></div>';
+      }).join('')
+    +'</div><button class="btn btn-primary" type="button" data-action="demo" data-demo="minor" style="margin-top:14px">'+pgL(PG,'minorCta')+'</button></section>'
+    +'<section class="sp-sec" id="sec-report"><h2>'+pgL(PG,'reportTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'reportLead')+'</p>'
+    +'<div class="feat-grid">'
+    + pgArr(PG,'reportCards').map(function(c){
+        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p><p>'+pgT(c.points)+'</p></div>';
+      }).join('')
+    +'</div><div class="rel-chips" style="margin-top:14px">'
+    + pgArr(PG,'reportChips').map(function(c){
+        return '<button type="button" data-route="'+(c.route||'')+'">'+pgT(c.label)+'</button>';
+      }).join('')
     +'</div></section>';
   return html;
 }
@@ -3401,18 +3623,18 @@ function buildTermsPage(){
   var secs=splitBodyByH4(Lhtml(p.zh, p.en));
   var chaps=[
     {id:'proto-ch-0', zh:'导言', en:'Introduction', match:[], body:''},
-    {id:'proto-ch-1', zh:'一、协议的范围', en:'1. Scope', match:[], body:''},
-    {id:'proto-ch-2', zh:'二、关于本服务', en:'2. About the service', match:['服务使用'], subs:[{zh:'内容', en:'Content'},{zh:'形式', en:'Form'},{zh:'许可范围', en:'License scope'}], body:''},
-    {id:'proto-ch-3', zh:'三、软件的获取', en:'3. Obtaining the software', match:[], body:''},
-    {id:'proto-ch-4', zh:'四、软件的安装与卸载', en:'4. Installation & uninstallation', match:[], body:''},
-    {id:'proto-ch-5', zh:'五、软件的更新', en:'5. Updates', match:[], body:''},
-    {id:'proto-ch-6', zh:'六、用户个人信息保护', en:'6. Personal information protection', match:[], body:''},
-    {id:'proto-ch-7', zh:'七、主权利义务条款', en:'7. Main rights & obligations', match:['账号'], subs:[{zh:'7.1 账号使用规范', en:'7.1 Account rules'},{zh:'7.2 用户注意事项', en:'7.2 User notes'},{zh:'7.3 人工智能相关服务', en:'7.3 AI services'},{zh:'7.4 第三方产品和服务', en:'7.4 Third-party products & services'}], body:''},
-    {id:'proto-ch-8', zh:'八、用户行为规范', en:'8. User conduct', match:[], subs:[{zh:'8.1 信息内容规范', en:'8.1 Content rules'},{zh:'8.2 软件使用规范', en:'8.2 Software use'},{zh:'8.3 服务运营规范', en:'8.3 Service operations'},{zh:'8.4 对自己行为负责', en:'8.4 Responsibility'},{zh:'8.5 违约处理', en:'8.5 Breach handling'}], body:''},
-    {id:'proto-ch-9', zh:'九、知识产权声明', en:'9. Intellectual property', match:['知识产权'], body:''},
-    {id:'proto-ch-10', zh:'十、终端安全责任', en:'10. Device security', match:[], body:''},
-    {id:'proto-ch-11', zh:'十一、第三方软件或技术', en:'11. Third-party software & tech', match:[], body:''},
-    {id:'proto-ch-12', zh:'十二、其他', en:'12. Other', match:['条款变更'], body:''}
+    {id:'proto-ch-1', zh:'一、协议的范围', en:'1. Scope', match:['协议的范围','Scope'], body:''},
+    {id:'proto-ch-2', zh:'二、关于本服务', en:'2. About the service', match:['服务使用','Using the service'], subs:[{zh:'内容', en:'Content'},{zh:'形式', en:'Form'},{zh:'许可范围', en:'License scope'}], body:''},
+    {id:'proto-ch-3', zh:'三、软件的获取', en:'3. Obtaining the software', match:['软件的获取','Obtaining the software'], body:''},
+    {id:'proto-ch-4', zh:'四、软件的安装与卸载', en:'4. Installation & uninstallation', match:['软件的安装与卸载','Installation'], body:''},
+    {id:'proto-ch-5', zh:'五、软件的更新', en:'5. Updates', match:['软件的更新','Updates'], body:''},
+    {id:'proto-ch-6', zh:'六、用户个人信息保护', en:'6. Personal information protection', match:['个人信息保护','Personal information'], body:''},
+    {id:'proto-ch-7', zh:'七、主权利义务条款', en:'7. Main rights & obligations', match:['账号','Account'], subs:[{zh:'7.1 账号使用规范', en:'7.1 Account rules'},{zh:'7.2 用户注意事项', en:'7.2 User notes'},{zh:'7.3 人工智能相关服务', en:'7.3 AI services'},{zh:'7.4 第三方产品和服务', en:'7.4 Third-party products & services'}], body:''},
+    {id:'proto-ch-8', zh:'八、用户行为规范', en:'8. User conduct', match:['用户行为规范','User conduct'], subs:[{zh:'8.1 信息内容规范', en:'8.1 Content rules'},{zh:'8.2 软件使用规范', en:'8.2 Software use'},{zh:'8.3 服务运营规范', en:'8.3 Service operations'},{zh:'8.4 对自己行为负责', en:'8.4 Responsibility'},{zh:'8.5 违约处理', en:'8.5 Breach handling'}], body:''},
+    {id:'proto-ch-9', zh:'九、知识产权声明', en:'9. Intellectual property', match:['知识产权','Intellectual property'], body:''},
+    {id:'proto-ch-10', zh:'十、终端安全责任', en:'10. Device security', match:['终端安全责任','Device security'], body:''},
+    {id:'proto-ch-11', zh:'十一、第三方软件或技术', en:'11. Third-party software & tech', match:['第三方软件或技术','Third-party software'], body:''},
+    {id:'proto-ch-12', zh:'十二、其他', en:'12. Other', match:['条款变更','Changes'], body:''}
   ];
   secs.forEach(function(s){
     if(!s.head){ chaps[0].body+=s.html; return; }
@@ -3612,13 +3834,13 @@ document.addEventListener('click', function(e){
         }
         if(act==='demo-login'){ demoDialog('login'); return; }
         if(act==='demo-login-retry'){
-          var box=t.closest('[data-login-qr]');
+          var box=t.closest('[data-login-qr]') || document.querySelector('#spMain [data-login-qr]');
           if(box){
             box.innerHTML='<div class="login-qr-spin"><span class="qr-spin"></span></div>';
             setTimeout(function(){
               if(document.body.contains(box)){
-                box.innerHTML=loginQrFailHTML();
-                toastMsg(L('二维码加载失败，请检查网络后重试','QR code failed to load. Check your connection and try again'));
+                box.innerHTML=qrImg('pay-qr-img pay-qr-lg');
+                toastMsg(L('二维码已刷新','QR code refreshed'));
               }
             }, 800);
           }
@@ -3656,7 +3878,7 @@ document.addEventListener('click', function(e){
           return;
         }
         if(act==='fuwu-cat'){
-          document.querySelectorAll('#fuwuCats .fuwu-cat').forEach(function(b){ b.classList.toggle('on', b===t); });
+          document.querySelectorAll('#spMain .fuwu-cat').forEach(function(b){ b.classList.toggle('on', b===t); });
           var em=$('fuwuEmpty');
           if(em){
             var cn=t.getAttribute('data-catname')||'';
@@ -3723,231 +3945,10 @@ document.addEventListener('keydown', function(e){
     updateCaro();
   }
 });
-/* ============ 节点模式（内页节点级检视：每个结构节点编号、描边、可点检） ============ */
-var nodeMode=false;
-var nodeList=[];
-var nodeByNid={};
-var selectedNid=null;
-var npTab='detail';
-/* 本模块新文案用到的繁简字补丁 */
+/* 节点模式已移除（2026-12-02，用户要求里页不是节点模式）：仅保留 onRouteRendered 空实现供路由调用，以及节点相关繁简字补丁。 */
 var S2T_NODE={'树':'樹','径':'徑','顶':'頂','检':'檢','览':'覽','扫':'掃'};
 for(var _nk in S2T_NODE) S2T[_nk]=S2T_NODE[_nk];
-
-var NODE_NAMES={
-  'dl-hero':'下载头图区','dl-tile':'平台图标','dl-sub':'副标题文本','dl-chips':'版本标签组','dl-actions2':'下载操作区',
-  'dl-qr-row':'二维码区','qr':'二维码节点','mock-wrap':'界面预览区','mock-window':'桌面窗口预览','mock-bar':'窗口标题栏',
-  'mock-body':'窗口主体','mock-side':'会话列表','mock-chat':'聊天区','bub':'消息气泡','mock-phone':'手机预览','scr':'手机屏幕',
-  'mock-browser':'浏览器预览','mock-url':'地址栏','mock-file':'文件条目','sp-sec':'内容区块','feat-grid':'功能网格','feat-cell':'功能节点',
-  'req-table':'版本信息表','notes':'更新内容列表','portal-hero':'产品头图区','portal-crumb':'面包屑','portal-top':'产品标题行',
-  'portal-icon':'产品图标','portal-d':'产品副标题','portal-intro':'产品介绍','portal-ctas':'操作按钮组','steps':'步骤组','step':'步骤节点',
-  'rel-chips':'关联入口组','extra-hero':'专题头图区','check-list':'特性清单','page-title':'页面标题区','doc-wrap':'文档容器',
-  'doc-card':'文档卡片','doc-meta':'文档元信息','doc-body':'文档正文','doc-nav':'文档导航','sec-banner':'横幅区',
-  'tool-grid':'工具网格','tool-cell':'工具节点','support-search':'搜索区','log-block':'日志条目','log-top':'日志标题行',
-  'log-date':'日志日期','log-go':'日志入口按钮','btn':'按钮','link-btn':'文字链接','pay-hero':'支付头图区','pay-login':'登录区','pay-links':'登录入口组','pay-fail':'登录问题列表','login-card':'登录卡片','login-qr':'登录二维码区','login-qr-fail':'二维码失败态','cap-grid':'能力网格','cap-cell':'能力节点','ind-grid':'行业方案网格','ind-cell':'行业方案节点','pay-foot':'页脚链接区','mp-hero':'公众号头图区','mp-login-wrap':'登录卡容器','mp-same-site':'同站说明','acct-grid':'账号分类网格','acct-cell':'账号分类节点','acct-links':'分类链接组','dev-list':'文档入口列表','chan-dark':'视频号黑底页','chan-top':'顶部入口行','chan-main':'登录主区','chan-left':'登录左侧','chan-note':'移动端提示','fn-grid':'功能网格','fn-cell':'功能节点','flow-steps':'流程步骤组','flow-step':'流程步骤','flow-num':'步骤编号','spec-table':'规格表','shop-mint':'小店薄荷区','shop-sign':'店招标志','shop-qr-card':'扫码卡片','shop-foot':'小店页脚','comm-top':'社区顶部导航','comm-login':'社区登录区','comm-agree':'协议勾选','cat-chips':'分类筛选组','post-row':'帖子行','fuwu-hero':'服务市场头图区','fuwu-cats':'服务分类网格','fuwu-cat':'服务分类节点','svc-search':'服务搜索区','svc-card':'服务卡片','work-hero':'企业简信头图区','work-block':'能力区块','work-cols':'双列区块组','work-stat':'数据统计组','video-cell':'视频条目','design-top':'设计黑顶栏','design-cols':'设计双栏','design-side':'设计左栏','design-main':'设计主区','wall-tile':'资源墙 tile','spec-row':'规范下载行','swatch':'色值样本','caro':'轮播','caro-slide':'轮播卡片','caro-dot':'轮播圆点','caro-arrow':'轮播箭头','dev-entries':'开发入口组','dev-entry':'开发入口','iot-hero':'硬件头图区','dev-types':'设备类型网格','dev-type':'设备类型节点','partner-row':'合作伙伴行','ad-slogan':'广告 slogan 区','ad-place':'广告位节点','timeline':'时间线','ad-side':'双侧区块','doc-page-bg':'文档浅灰底','doc-search':'文档搜索区','doc-grid':'文档分类墙','doc-cat':'文档分类卡片','help-hero-card':'客服 hero 卡片','method-cell':'服务方式节点','hotline-table':'热线表','watch-hero':'手表头图区','watch-dog':'卡通狗插画','watch-fn':'功能节','model-grid':'型号列表','car-hero':'车载头图区','car-screen':'车机屏幕插画','car-key':'方向盘按键区','voice-list':'语音指令列表','kb-page':'输入法白底页','kb-logo':'输入法标志','kb-hub':'输入法下载 hub','kb-plat':'输入法平台入口','kb-strip':'功能轮播条','kb-feat':'输入法功能节点','kb-ai':'问 AI 区','kb-links':'输入法页脚链接','proto-top':'协议绿顶栏','proto-body':'协议双栏区','proto-main':'协议正文','proto-ch':'协议章节','proto-index':'章节索引','proto-sign':'协议落款','proto-subs':'子条款列表','proto-feats':'功能细则列表','log-cols':'日志分列','log-col':'日志平台列','log-ver':'日志版本条目','sec-ops':'安全操作组','sec-op':'安全操作节点','sup-head':'客服头栏','sup-body':'客服双栏区','sup-cats':'客服分类栏','sup-list':'客服问题列表','sup-float':'客服悬浮操作','empty-state':'空态提示','maint-note':'维护提示','nav-row':'顶部导航行','login-row':'登录左右区','sec-note':'小节备注','sec-lead':'小节导语','mini-tag':'小标签','sp-main':'内页主体'
-};
-var TAG_NAMES={section:'区块',h1:'主标题',h2:'区块标题',h4:'小标题',p:'段落',a:'链接',button:'按钮',table:'表格',tr:'表格行',th:'表头单元格',td:'数据单元格',ul:'列表',li:'列表项',input:'输入框',span:'文本',div:'容器',strong:'强调文本',small:'小字',details:'折叠项',summary:'折叠标题',b:'加粗文本',i:'图标',svg:'矢量图标'};
-
-function escHtml(s){
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function padNid(n){ return n<1000 ? ('00'+n).slice(-3) : String(n); }
-function nodeTechLabel(el){
-  var tag=el.tagName.toLowerCase();
-  var cls=(el.getAttribute('class')||'').replace(/\b(node-rel|node-sel|node-nolabel)\b/g,'').trim().split(/\s+/).filter(Boolean);
-  return tag+(cls.length?'.'+cls.join('.'):'');
-}
-function nodeName(el){
-  if(isEn()) return nodeTechLabel(el);
-  var cls=(el.getAttribute('class')||'').trim().split(/\s+/);
-  for(var i=0;i<cls.length;i++){ if(NODE_NAMES[cls[i]]) return NODE_NAMES[cls[i]]; }
-  return TAG_NAMES[el.tagName.toLowerCase()]||el.tagName.toLowerCase();
-}
-function registerNodes(){
-  nodeList=[]; nodeByNid={}; selectedNid=null;
-  var main=$('spMain'); if(!main) return;
-  var counter=0;
-  function walk(el, parentNid, depth){
-    var tag=el.tagName.toLowerCase();
-    if(tag==='script'||tag==='style') return;
-    counter++;
-    var nid='N-'+padNid(counter);
-    el.setAttribute('data-nid', nid);
-    el.setAttribute('data-nlabel', nid+' '+nodeTechLabel(el));
-    try{ if(getComputedStyle(el).position==='static') el.classList.add('node-rel'); }catch(e){}
-    el.style.setProperty('--nx', Math.min(depth*12,48)+'px');
-    if(el.offsetWidth>0 && (el.offsetWidth<30||el.offsetHeight<16)) el.classList.add('node-nolabel');
-    var rec={nid:nid, el:el, parent:parentNid, depth:depth, name:nodeName(el), tech:nodeTechLabel(el)};
-    nodeList.push(rec); nodeByNid[nid]=rec;
-    var kids=el.children;
-    for(var i=0;i<kids.length;i++){
-      var k=kids[i], ktag=k.tagName.toLowerCase();
-      if(ktag!=='svg' && k.closest && k.closest('svg')) continue;      /* SVG 内部路径不单独注册 */
-      if(!k.classList.contains('qr') && k.closest && k.closest('.qr')) continue; /* 二维码单元格不单独注册 */
-      walk(k, nid, depth+1);
-    }
-  }
-  walk(main, null, 0);
-}
-function syncNodeChrome(){
-  var btn=$('spNodeToggle'); if(!btn) return;
-  btn.textContent=L('节点模式','Nodes');
-  btn.classList.toggle('on', nodeMode);
-  btn.setAttribute('aria-pressed', nodeMode?'true':'false');
-  var t=$('npTitle'); if(t) t.textContent=L('节点检查器','Node Inspector');
-  document.querySelectorAll('[data-np-tab]').forEach(function(b){
-    b.textContent = b.getAttribute('data-np-tab')==='tree' ? L('节点树','Tree') : L('详情','Detail');
-    b.classList.toggle('active', b.getAttribute('data-np-tab')===npTab);
-  });
-}
-function onRouteRendered(){
-  if(!nodeMode) return;
-  registerNodes();
-  renderNodePanel();
-}
-function setNodeMode(on){
-  nodeMode=on;
-  $('subpage').classList.toggle('node-on', on);
-  syncNodeChrome();
-  if(on){
-    registerNodes();
-    npTab='detail';
-    renderNodePanel();
-    toastMsg(L('节点模式已开启：点任意节点查看详情','Node mode on: tap any node to inspect it'));
-  } else {
-    nodeList.forEach(function(n){ n.el.classList.remove('node-sel'); });
-    selectedNid=null;
-    closeNodePanel();
-  }
-}
-function closeNodePanel(){
-  var p=$('nodePanel'); if(p) p.hidden=true;
-  $('subpage').classList.remove('np-open');
-}
-function selectNode(nid, scroll){
-  if(selectedNid && nodeByNid[selectedNid]) nodeByNid[selectedNid].el.classList.remove('node-sel');
-  selectedNid=nid;
-  var rec=nodeByNid[nid]; if(!rec) return;
-  rec.el.classList.add('node-sel');
-  if($('nodePanel').hidden) npTab='detail';
-  renderNodePanel();
-  if(scroll) rec.el.scrollIntoView({block:'center', behavior:'smooth'});
-}
-function npRow(k, v, mono){
-  return '<dt>'+escHtml(k)+'</dt><dd'+(mono?' class="np-mono"':'')+'>'+v+'</dd>';
-}
-function renderNodePanel(){
-  var panel=$('nodePanel'); if(!panel) return;
-  panel.hidden=false;
-  $('subpage').classList.add('np-open');
-  syncNodeChrome();
-  $('npCount').textContent=L('共 '+nodeList.length+' 个节点', nodeList.length+' nodes');
-  renderNodeDetail();
-  renderNodeTree();
-  $('npDetail').hidden = npTab!=='detail';
-  $('npTree').hidden = npTab!=='tree';
-}
-function renderNodeDetail(){
-  var box=$('npDetail'); if(!box) return;
-  var rec=selectedNid?nodeByNid[selectedNid]:null;
-  if(!rec){
-    var typeNames={download:'下载页',product:'产品门户页',extra:'专题页',page:'文档页'};
-    var typeNamesEn={download:'Download page',product:'Product page',extra:'Feature page',page:'Document page'};
-    var maxD=0, tops=0;
-    nodeList.forEach(function(n){ if(n.depth>maxD) maxD=n.depth; if(n.depth===1) tops++; });
-    var routeLabel=currentRoute ? L(typeNames[currentRoute.type]||'内页', typeNamesEn[currentRoute.type]||'Page')+' · '+currentRoute.key : '—';
-    box.innerHTML='<dl class="np-kv">'
-      + npRow(L('当前内页','Page'), escHtml(routeLabel))
-      + npRow(L('节点总数','Total nodes'), String(nodeList.length))
-      + npRow(L('层级深度','Depth'), (maxD+1)+L(' 层',' levels'))
-      + npRow(L('顶层节点','Top-level nodes'), tops+L(' 个',''))
-      +'</dl><p style="color:#777;line-height:1.7;margin:10px 0 0">'
-      + L('节点模式已开启：本页每个结构节点都已编号并描边。点击任意节点查看它的名称、路径、尺寸与关键样式，或切换到「节点树」浏览全部节点。',
-          'Node mode is on: every structural node on this page is numbered and outlined. Tap any node to see its name, path, size and key styles, or browse all nodes in the tree.')
-      +'</p>';
-    return;
-  }
-  var el=rec.el, sp=$('subpage'), r=el.getBoundingClientRect(), cs=null;
-  try{ cs=getComputedStyle(el); }catch(e){}
-  var path=[], cur=rec;
-  while(cur){ path.unshift(cur.tech); cur=cur.parent?nodeByNid[cur.parent]:null; }
-  var txt=el.textContent.replace(/\s+/g,' ').trim();
-  var styles='—';
-  if(cs){
-    styles='display '+cs.display+' · font '+cs.fontSize+' · color '+cs.color
-      +(cs.backgroundColor && cs.backgroundColor!=='rgba(0, 0, 0, 0)' ? ' · bg '+cs.backgroundColor : '')
-      +' · padding '+cs.padding+' · radius '+cs.borderRadius;
-  }
-  box.innerHTML='<dl class="np-kv">'
-    + npRow(L('节点 ID','Node ID'), rec.nid, true)
-    + npRow(L('节点名称','Name'), escHtml(rec.name))
-    + npRow(L('标签 / 类名','Tag / class'), escHtml(rec.tech), true)
-    + npRow(L('节点路径','Path'), escHtml(path.join(' > ')), true)
-    + npRow(L('尺寸','Size'), Math.round(r.width)+' × '+Math.round(r.height)+' px')
-    + npRow(L('位置','Position'), 'left '+Math.round(r.left+sp.scrollLeft)+' · top '+Math.round(r.top+sp.scrollTop)+' px')
-    + npRow(L('子节点','Children'), el.children.length+L(' 个直接子节点 · ',' direct · ')+el.querySelectorAll('*').length+L(' 个后代',' descendants'))
-    + (txt ? npRow(L('文本内容','Text'), escHtml(txt.slice(0,80))+(txt.length>80?'…':'')) : '')
-    + npRow(L('关键样式','Styles'), escHtml(styles), true)
-    +'</dl><div class="np-actions">'
-    +'<button type="button" data-np-action="locate">'+L('定位到该节点','Scroll to node')+'</button>'
-    +'<button type="button" data-np-action="tree">'+L('在节点树中查看','View in tree')+'</button>'
-    +'<button type="button" data-np-action="parent"'+(rec.parent?'':' disabled')+'>'+L('选中父节点','Select parent')+'</button>'
-    +'</div>';
-}
-function renderNodeTree(){
-  var box=$('npTree'); if(!box) return;
-  var byParent={};
-  nodeList.forEach(function(n){
-    var key=n.parent||'__root';
-    (byParent[key]=byParent[key]||[]).push(n);
-  });
-  var html='';
-  function rows(pid){
-    (byParent[pid]||[]).forEach(function(n){
-      html+='<button type="button" class="np-row'+(n.nid===selectedNid?' sel':'')+'" data-nid-row="'+n.nid+'" style="padding-left:'+(8+n.depth*14)+'px">'
-        +'<span class="np-nid">'+n.nid+'</span><span>'+escHtml(n.name)+'</span>'
-        +'<small>'+escHtml(n.tech)+' · '+n.el.offsetWidth+'×'+n.el.offsetHeight+'</small></button>';
-      rows(n.nid);
-    });
-  }
-  rows('__root');
-  box.innerHTML=html||'<p style="color:#999;padding:8px">'+L('暂无节点','No nodes')+'</p>';
-}
-/* 节点模式开关 */
-$('spNodeToggle').addEventListener('click', function(){ setNodeMode(!nodeMode); });
-$('npClose').addEventListener('click', closeNodePanel);
-/* 节点面板内部交互（页签 / 节点树行 / 详情动作） */
-$('nodePanel').addEventListener('click', function(e){
-  if(!e.target.closest) return;
-  var tab=e.target.closest('[data-np-tab]');
-  if(tab){ npTab=tab.getAttribute('data-np-tab'); renderNodePanel(); return; }
-  var row=e.target.closest('[data-nid-row]');
-  if(row){ selectNode(row.getAttribute('data-nid-row'), true); return; }
-  var act=e.target.closest('[data-np-action]');
-  if(act && selectedNid && nodeByNid[selectedNid]){
-    var a=act.getAttribute('data-np-action');
-    if(a==='locate') nodeByNid[selectedNid].el.scrollIntoView({block:'center', behavior:'smooth'});
-    else if(a==='tree'){
-      npTab='tree'; renderNodePanel();
-      var rw=$('npTree').querySelector('[data-nid-row="'+selectedNid+'"]');
-      if(rw) rw.scrollIntoView({block:'center'});
-    }
-    else if(a==='parent'){ var p=nodeByNid[selectedNid].parent; if(p) selectNode(p, true); }
-  }
-});
-/* 节点模式下拦截内页点击：点节点 = 选中检视，不触发跳转（捕获阶段，先于事件委托） */
-document.addEventListener('click', function(e){
-  if(!nodeMode) return;
-  var main=$('spMain');
-  if(!main || !main.contains(e.target)) return;
-  var t=e.target;
-  while(t && !(t.hasAttribute && t.hasAttribute('data-nid'))) t=t.parentNode;
-  if(t && t.hasAttribute('data-nid')){
-    e.preventDefault();
-    e.stopPropagation();
-    selectNode(t.getAttribute('data-nid'), false);
-  }
-}, true);
-
+function onRouteRendered(){}
 /* ============ 初始化 ============ */
 applyI18nTexts();
 syncShellText();
