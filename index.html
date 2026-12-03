@@ -2962,55 +2962,76 @@ function buildStickerPage(p){
 }
 
 /* ---- 7 搜一搜开放平台：无对应内容页，以功能说明 + 接入指引为准 ---- */
+/* ---- 7 搜一搜开放平台：独立内容首页（2026-12-03 实拍）：顶栏 + hero + 服务搜索/品牌展示/内容形态 3 区块 + 页脚 ---- */
 function buildSearchPage(p){
   var PG=p.page||{};
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
-    +'<p class="sec-note">'+pgL(PG,'introNote')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'idxTitle')+'</h2><div class="model-grid">'
-    + pgArr(PG,'idxItems').map(function(it){
-        return '<span>'+escT(pgT(it.label))+'</span>';
+  /* 案例品牌为腾讯合作案例，不作简信案例上架，留待配置；客服电话/邮箱待配置，不发布腾讯号码。
+     页签为静态展示（无对应内容可切换）；开通按钮开诚实未开放弹窗。无死按钮。 */
+  var tabs=pgArr(PG,'svcATabs');
+  var t0=tabs[0]?pgT(tabs[0].label):'', t1=tabs[1]?pgT(tabs[1].label):'';
+  var html='<div class="nav-row"><span style="font-weight:700;padding:9px 12px;font-size:15px">'+escT(pgL(PG,'navLogo'))+'</span><span class="nav-spacer"></span>'
+    +'<button type="button" data-action="home">'+pgL(PG,'navHome')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'navNews'))+'">'+pgL(PG,'navNews')+'</button>'
+    +'<button type="button" data-route="page:support">'+pgL(PG,'navHelp')+'</button></div>'
+    +'<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+    +'<section class="sp-sec"><h2 style="margin:0 0 8px;font-size:24px">'+pgL(PG,'heroTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'heroSub')+'</p></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'svcATitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'svcABenefits').map(function(b){
+        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
       }).join('')
-    +'</div><p class="sec-note">'+pgL(PG,'idxNote')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'capsTitle')+'</h2><div class="feat-grid">'
-    + pgArr(PG,'caps').map(function(c){
-        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
+    +'</div>'
+    +'<div style="display:flex;gap:8px;margin:12px 0"><span style="padding:6px 14px;border-radius:16px;background:#07c160;color:#fff;font-size:14px">'+escT(t0)+'</span><span style="padding:6px 14px;border-radius:16px;background:#f0f2f5;color:#333;font-size:14px">'+escT(t1)+'</span></div>'
+    +'<p class="sec-note">'+pgL(PG,'svcACasesNote')+'</p>'
+    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcATitle'))+'">'+pgL(PG,'svcAOpen')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'svcBTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'svcBBenefits').map(function(b){
+        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
       }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'brandTitle')+'</h2><div class="model-grid">'
-    + pgArr(PG,'brandItems').map(function(it){
-        return '<span>'+escT(pgT(it.label))+'</span>';
+    +'</div><p class="sec-note">'+pgL(PG,'svcBCasesNote')+'</p>'
+    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcBTitle'))+'">'+pgL(PG,'svcBOpen')+'</button></div></section>'
+    +'<section class="sp-sec"><h2>'+pgL(PG,'svcCTitle')+'</h2><div class="feat-grid">'
+    + pgArr(PG,'svcCBenefits').map(function(b){
+        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
       }).join('')
-    +'</div><p class="sec-note">'+pgL(PG,'brandNote')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'rankTitle')+'</h2><p class="sec-lead">'+pgL(PG,'rankLead')+'</p><div class="model-grid">'
-    + pgArr(PG,'rankItems').map(function(it){
-        return '<span>'+escT(pgT(it.label))+'</span>';
-      }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'directTitle')+'</h2>'
-    +'<p class="sec-lead">'+pgL(PG,'directLead')+'</p>'
-    +'<button class="btn btn-primary" type="button" data-route="product:1">'+pgL(PG,'directBtn')+'</button></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'guideTitle')+'</h2><div class="flow-steps">'
-    + pgArr(PG,'guideSteps').map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
-      }).join('')
-    +'</div></section>';
+    +'</div><p class="sec-note">'+pgL(PG,'svcCCasesNote')+'</p>'
+    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcCTitle'))+'">'+pgL(PG,'svcCOpen')+'</button></div></section>'
+    +'<footer class="pay-foot"><b>'+pgL(PG,'footerTitle')+'</b><br>'+pgL(PG,'footerNote')+'</footer>';
   return html;
 }
 
 /* ---- 8 红包封面开放平台：5 步流程（官方结构最清晰的一页，直接采用） ---- */
+/* ---- 8 红包封面开放平台：顶栏 + hero + 5 步流程 + 页脚（2026-12-03 实拍） ---- */
 function buildCoverPage(p){
   var PG=p.page||{};
   var steps=pgArr(PG,'steps');
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+  var html='<div class="nav-row"><span style="font-weight:700;padding:9px 12px;font-size:15px">'+escT(L(p.n, p.en))+'</span><span class="nav-spacer"></span>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'navCases'))+'">'+pgL(PG,'navCases')+'</button>'
+    +'<button type="button" data-route="page:support">'+pgL(PG,'navHelp')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'navNotice'))+'">'+pgL(PG,'navNotice')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="login">'+pgL(PG,'navLogin')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="cover-apply">'+pgL(PG,'navRegister')+'</button></div>'
+    +'<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+    +'<section class="sp-sec"><h2 style="margin:0 0 8px;font-size:24px">'+pgL(PG,'heroTitle')+'</h2>'
+    +'<p class="sec-lead">'+pgL(PG,'heroSub')+'</p>'
+    +'<button class="btn btn-primary" type="button" data-action="scroll-sec" data-target="cover-steps">'+pgL(PG,'heroCta')+'</button> '
+    +'<button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'heroBrowse'))+'">'+pgL(PG,'heroBrowse')+'</button></section>'
     +'<section class="sp-sec"><p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
     +'<p class="sec-note"><span class="mini-tag">'+pgL(PG,'gateLabel')+'</span>'+pgL(PG,'gateText')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'stepsTitle')+'</h2><div class="flow-steps">'
+    +'<section class="sp-sec" id="cover-steps"><h2>'+pgL(PG,'stepsTitle')+'</h2><div class="flow-steps">'
     + steps.map(function(s){
         return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p>'
           +'<button class="link-btn" type="button" data-action="demo" data-demo="guide" data-guide="'+pgT(s.guide)+'">'+L('了解“'+pgT(s.guide)+'”指引','About the “'+pgT(s.guide)+'” guide')+'</button></div></div>';
       }).join('')
-    +'</div><div style="margin-top:18px;text-align:center"><button class="btn btn-primary" type="button" data-action="demo" data-demo="cover-apply" style="min-width:200px">'+pgL(PG,'applyBtn')+'</button></div></section>';
+    +'</div><div style="margin-top:18px;text-align:center"><button class="btn btn-primary" type="button" data-action="demo" data-demo="cover-apply" style="min-width:200px">'+pgL(PG,'applyBtn')+'</button></div></section>'
+    +'<section class="sp-sec" style="text-align:center"><button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'sideAssistant'))+'">'+pgL(PG,'sideAssistant')+'</button> <button class="link-btn" type="button" data-action="demo" data-demo="consult">'+pgL(PG,'sideService')+'</button></section>'
+    +'<footer class="pay-foot">'
+    + pgArr(PG,'footerLinks').map(function(lk,i,arr){
+        var sep=i<arr.length-1?'<span class="sep">|</span>':'';
+        if(lk.route) return '<button type="button" data-route="'+lk.route+'">'+pgT(lk.label)+'</button>'+sep;
+        return '<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgT(lk.label))+'">'+pgT(lk.label)+'</button>'+sep;
+      }).join('')
+    +'<br>'+pgL(PG,'footerCopy')+'</footer>';
   return html;
 }
 
