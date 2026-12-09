@@ -1562,16 +1562,39 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .ad-foot-copy{width:1500px;max-width:calc(100% - 40px);margin:36px auto 0;text-align:center;font-size:13px;color:#999}
 
 /* ===== 产品 18 官方文档：12 分类卡片墙 + 搜索 ===== */
-.doc-page-bg{background:#f2f2f2;margin:0 -20px;padding:26px 20px 30px;min-height:calc(100vh - 150px)}
-.doc-search{display:flex;gap:8px;max-width:640px;margin:0 auto 22px}
-.doc-search input{flex:1;min-height:48px;border:1px solid #e3e3e3;border-radius:999px;padding:0 20px;font-size:15px;font-family:inherit;min-width:0;background:#fff}
+/* ---- 18 官方文档（像素复刻）：1200px 列 + 头部行 + 3x4 大卡，无页脚 ---- */
+.subpage.doc-page{background:#f5f5f5}
+.subpage.doc-page .sp-main{padding:0;background:#f5f5f5}
+.subpage.doc-page .sp-foot{display:none}
+.doc-page-bg{background:#f5f5f5;margin:0;padding:100px 20px 65px}
+.subpage.doc-page .doc-page-bg{margin:0}
+.doc-head{max-width:1200px;margin:0 auto 100px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.doc-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.doc-logo{width:34px;height:34px;flex:none;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.doc-brand b{font-size:26px;color:#181818;font-weight:600;white-space:nowrap}
+.doc-head-right{display:flex;align-items:center;gap:16px;flex:none}
+.doc-lang{border:1px solid #e5e6eb;background:#fff;border-radius:6px;padding:6px 10px;font-size:13px;color:#333;cursor:pointer;font-family:inherit}
+.doc-lang:hover{border-color:#bfe9d2;color:#07884a}
+.doc-search{position:relative;width:239px;flex:none}
+.doc-search input{width:100%;height:39px;border:1px solid #e5e6eb;border-radius:8px;padding:0 34px 0 12px;font-size:14px;font-family:inherit;background:#fff}
 .doc-search input:focus{outline:2px solid #07c160;outline-offset:1px}
-.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:960px;margin:0 auto}
-.doc-cat{background:#fff;border-radius:12px;padding:0 0 18px;overflow:hidden;text-align:left;font-family:inherit;width:100%;border:1px solid rgba(0,0,0,.04);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.doc-search-ico{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#999;pointer-events:none;display:flex}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:101px;row-gap:51px;max-width:1200px;margin:0 auto}
+.doc-cat{background:#fff;border-radius:11px;padding:0;overflow:hidden;text-align:left;font-family:inherit;width:100%;height:208px;border:1px solid #e5e6eb;display:flex;flex-direction:column;cursor:pointer}
 .doc-cat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.doc-cat .doc-lines{height:8px;background:repeating-linear-gradient(90deg,var(--dc,#07c160) 0 14px,transparent 14px 22px);margin-bottom:16px}
-.doc-cat b{display:block;padding:0 16px;font-size:16.5px;color:#191919}
-.doc-cat small{display:block;padding:6px 16px 0;color:#888;font-size:12.5px;line-height:1.6}
+.doc-deco{flex:1;position:relative;overflow:hidden;background:linear-gradient(var(--dc,#07c160),var(--dc,#07c160)) 33px 32px/120px 2px no-repeat,linear-gradient(var(--dc,#07c160),var(--dc,#07c160)) 33px 62px/80px 2px no-repeat,linear-gradient(var(--dc,#07c160),var(--dc,#07c160)) 33px 92px/160px 2px no-repeat,linear-gradient(var(--dc,#07c160),var(--dc,#07c160)) 33px 122px/56px 2px no-repeat;opacity:.55}
+.doc-row{display:flex;align-items:center;gap:15px;padding:0 33px 33px}
+.doc-ico{width:30px;height:30px;flex:none;border-radius:50%;background:var(--dc,#07c160);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.doc-cat b{display:block;font-size:16px;color:#191919;font-weight:600}
+#docEmpty{max-width:1200px;margin:16px auto 0}
+@media(max-width:760px){
+  .doc-page-bg{padding:40px 16px 40px}
+  .doc-head{margin-bottom:32px;flex-wrap:wrap}
+  .doc-grid{column-gap:16px;row-gap:16px}
+  .doc-cat{height:180px}
+  .doc-row{padding:0 16px 20px}
+  .doc-deco{background-position-x:16px}
+}
 
 /* ===== 产品 19 帮助中心（产品页） ===== */
 .help-hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -2580,7 +2603,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2617,7 +2640,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2721,6 +2744,7 @@ function syncShellText(){
   var _isOpen = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===15);
   var _isIot = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===16);
   var _isAds = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===17);
+  var _isDoc = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===18);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2739,6 +2763,7 @@ function syncShellText(){
   $('subpage').classList.toggle('open-page', _isOpen);
   $('subpage').classList.toggle('iot-page', _isIot);
   $('subpage').classList.toggle('ad-page', _isAds);
+  $('subpage').classList.toggle('doc-page', _isDoc);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -4496,15 +4521,18 @@ function buildDocPage(p){
     ['#8a6de9','product:9'],
     ['#00c8a0','product:13']
   ];
-  var html='<div class="doc-page-bg"><div class="page-title" style="text-align:center"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.intro, p.enIntro))+'</p></div>'
-    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"></div>'
+  var html='<div class="doc-page-bg">'
+    +'<div class="doc-head"><div class="doc-brand"><span class="doc-logo">简</span><b>'+escT(pgL(PG,'docTitle')||L('简信开放文档','JianXin Open Docs'))+'</b></div>'
+    +'<div class="doc-head-right"><button type="button" class="doc-lang" data-action="toggle-lang">'+escT(locale==='en'?'简':'EN')+'</button>'
+    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"><span class="doc-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div></div></div>'
     +'<div class="doc-grid" id="docGrid">'
     + pgArr(PG,'cats').map(function(c,i){
         var m=catMeta[i]||['#07c160','product:2'];
-        return '<button type="button" class="doc-cat" data-route="'+m[1]+'" style="--dc:'+m[0]+'"><span class="doc-lines"></span><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
+        var t=pgT(c.title);
+        return '<button type="button" class="doc-cat" data-route="'+m[1]+'" style="--dc:'+m[0]+'"><span class="doc-deco"></span><span class="doc-row"><span class="doc-ico">'+escT(t.charAt(0))+'</span><b>'+escT(t)+'</b></span></button>';
       }).join('')
     +'</div>'
-    +'<div id="docEmpty" style="display:none;max-width:960px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>'
+    +'<div id="docEmpty" style="display:none;max-width:1200px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>'
     +'</div>';
   return html;
 }
