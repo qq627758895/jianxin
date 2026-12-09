@@ -880,13 +880,71 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .community-page .cat-chips{margin-bottom:14px}
 .community-page .cat-chips button{height:40px;padding:0 16px;font-size:14px;border-radius:20px}
 .comm-head{display:flex;gap:10px;padding:0 2px 8px;border-bottom:1px solid #eee;font-size:14px;color:#999}
-.comm-foot{padding:24px 0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.comm-foot{padding:24px 0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #eee}
 .comm-foot-links button{border:0;background:none;padding:0;font-size:13px;color:#666;cursor:pointer;font-family:inherit}
 .comm-foot-links button:hover{color:#07c160}
 .comm-foot-links .sep{color:#ccc;margin:0 10px}
 .comm-foot p{margin:0;font-size:13px;color:#999}
 .comm-qr-box{width:244px;height:244px;margin:0 auto 12px;border:1px solid #ececec;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fafafa}
 .comm-qr-img{width:220px;height:220px}
+/* ---- 11 服务市场（2026-12-10 像素复刻，官方 fuwu.weixin.qq.com） ---- */
+.subpage.market-page{background:#fff}
+.subpage.market-page .sp-main{padding:0;background:#fff}
+.subpage.market-page .sp-foot{display:none}
+.fuwu-col{width:1235px;max-width:calc(100% - 40px);margin:0 auto}
+.fuwu-topbar{position:sticky;top:0;z-index:20;background:#fff;transition:background .2s}
+.fuwu-topbar.scrolled{background:rgba(234,247,238,.92)}
+.fuwu-topbar .fuwu-col{display:flex;align-items:center;gap:8px;height:80px}
+.fuwu-logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#222;white-space:nowrap}
+.fuwu-logo-ic{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#07c160,#00b8a9);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.fuwu-search{flex:1;display:flex;justify-content:center;min-width:0}
+.fuwu-search-box{position:relative;width:354px;max-width:100%}
+.fuwu-search-box input{width:100%;height:46px;border:1px solid #e0e0e0;border-radius:23px;padding:0 44px 0 18px;font-size:16px;font-family:inherit;background:#fff}
+.fuwu-search-box input:focus{outline:2px solid #07c160;outline-offset:1px}
+.fuwu-search-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;padding:6px;cursor:pointer;display:flex;align-items:center}
+.fuwu-nav-spacer{flex:0 0 8px}
+.fuwu-topbar button{border:0;background:none;padding:0 8px;font-size:16px;color:#333;cursor:pointer;font-family:inherit;white-space:nowrap}
+.fuwu-topbar button:hover{color:#07c160}
+.fuwu-nav-div{width:1px;height:16px;background:#e0e0e0;margin:0 8px;flex:0 0 auto}
+.fuwu-login-btn{background:#f2f2f2!important;border-radius:17px!important;height:34px;padding:0 16px!important;font-size:16px;color:#333}
+.fuwu-hero-wrap{background:radial-gradient(ellipse 90% 70% at 50% 0%,#eaf7ee 0%,#fff 75%);padding:120px 0 60px;text-align:center}
+.fuwu-hero-wrap h1{margin:0;font-size:36px;color:#1a2e25;font-weight:700}
+.fuwu-hero-sub{margin:20px 0 0;font-size:16px;color:#707070}
+.fuwu-hero-wrap .fuwu-cats{margin-top:90px;text-align:left}
+.market-page .fuwu-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:45px}
+.market-page .fuwu-cats.fuwu-other-grid{gap:25px}
+.market-page .fuwu-cat{border:0;border-radius:16px;padding:20px 16px;text-align:left;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);height:138px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.market-page .fuwu-cat:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);border-color:transparent;background:#fff}
+.market-page .fuwu-cat.on{box-shadow:0 0 0 2px #07c160;border-color:transparent;background:#fff}
+.fuwu-cat-ic{width:24px;height:24px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto}
+.fuwu-ic-miniprogram,.fuwu-ic-crm{background:#2f7cf6}
+.fuwu-ic-official,.fuwu-ic-promo{background:#07c160}
+.fuwu-ic-api,.fuwu-ic-erp{background:#ff7a45}
+.fuwu-ic-other,.fuwu-ic-esign{background:#7c5cff}
+.market-page .fuwu-cat b{display:block;font-size:18px;color:#222}
+.market-page .fuwu-cat small{color:#999;font-size:14px;line-height:1.5;display:block}
+.fuwu-body{background:#fff}
+.fuwu-group{margin-top:60px}
+.fuwu-group-head{display:flex;align-items:baseline;justify-content:space-between}
+.fuwu-group-head h2{margin:0;font-size:24px;color:#222;font-weight:700}
+.fuwu-group-head .link-btn{font-size:14px;color:#666}
+.fuwu-group-empty{margin-top:20px}
+.fuwu-group-empty .empty-state{padding:40px 16px;min-height:100px;display:flex;align-items:center;justify-content:center}
+.fuwu-other{margin-top:60px}
+.fuwu-other h2{margin:0 0 20px;font-size:24px;color:#222;font-weight:700}
+.market-page .fuwu-cat.fuwu-other{height:176px}
+.fuwu-faq{background:#eaf7ef;border-radius:16px;padding:48px 24px;margin-top:60px;text-align:center}
+.fuwu-faq h2{margin:0;font-size:24px;color:#222;font-weight:700}
+.fuwu-faq-links{display:flex;justify-content:space-evenly;margin-top:28px;flex-wrap:wrap;gap:12px}
+.fuwu-faq-links button{border:0;background:none;font-size:16px;color:#333;cursor:pointer;font-family:inherit;padding:8px 12px}
+.fuwu-faq-links button:hover{color:#07c160}
+.fuwu-foot{border-top:1px solid #e5e5e5;padding:24px 0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px}
+.fuwu-foot-links button{border:0;background:none;padding:0;font-size:14px;color:#666;cursor:pointer;font-family:inherit}
+.fuwu-foot-links button:hover{color:#07c160}
+.fuwu-foot-links .sep{color:#ccc;margin:0 10px}
+.fuwu-foot p{margin:0;font-size:14px;color:#999}
+.fuwu-backtop{position:fixed;right:24px;bottom:24px;width:38px;height:40px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:18px;color:#666;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.08);font-family:inherit}
+.fuwu-backtop:hover{border-color:#07c160;color:#07c160}
 .dlg-col{width:1230px;max-width:calc(100% - 40px);margin:0 auto}
 .dlg-hero{position:relative;background:#07c160;padding:0 0 110px;overflow:hidden}
 .dlg-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:#f5f6f7;border-radius:50% 50% 0 0/100% 100% 0 0}
@@ -2261,7 +2319,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2298,7 +2356,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2395,6 +2453,7 @@ function syncShellText(){
   var _isRedpacket = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===8);
   var _isDialog = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===9);
   var _isCommunity = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===10);
+  var _isMarket = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===11);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2406,6 +2465,7 @@ function syncShellText(){
   $('subpage').classList.toggle('redpacket-page', _isRedpacket);
   $('subpage').classList.toggle('dialog-page', _isDialog);
   $('subpage').classList.toggle('community-page', _isCommunity);
+  $('subpage').classList.toggle('market-page', _isMarket);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -2796,6 +2856,7 @@ function demoDialog(kind, param){
   else if(kind==='sec-appeal'){ t=L('找回账号密码 · 申诉','Recover account / appeal'); b=L('账号申诉为演示入口：请按页面所示准备资料，通过客服中心提交申诉，核实结果将以短信通知。','Account appeal is a demo entry here: prepare the information shown on this page and submit your appeal via Support; the result will be sent by SMS.'); }
   else if(kind==='consult'){ t=L('在线咨询','Live chat'); b=L('在线咨询尚未接入；可发邮件至 <a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a> 联系客服。','Live chat is not connected yet. Email <a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a> to reach support.'); }
   else if(kind==='course'){ t=L('课程','Course'); b=L('请先登录后查看课程。课程内容由管理平台维护。','Sign in first to view courses. Course content is maintained in the admin platform.'); }
+  else if(kind==='fuwu-empty'){ t=L('「'+param+'」分类','“'+param+'” category'); b=L('「'+param+'」分类下暂无上架服务。','No services listed under “'+param+'” yet.'); }
   else if(kind==='fuwu-join'){ t=L('服务商入驻','Become a service provider'); b=L('服务商入驻请发邮件至 <a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a>，注明公司名称与服务类型，审核通过后上架。','To join as a service provider, email <a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a> with your company name and service type. Your listing goes live after review.'); }
   else if(kind==='kb-dl'){ t=L('简信输入法','JianXin Keyboard'); b=L('管理平台尚未提供简信输入法 '+param+' 版的安装包下载地址。','The admin platform has not provided an installer download link for JianXin Keyboard for '+param+' yet.'); }
   else if(kind==='work-download'){ t=L('企业简信下载','Download JianXin for Work'); b=L('企业简信客户端下载地址由管理平台维护，暂未提供。','The JianXin for Work download link is maintained in the admin platform and has not been provided yet.'); }
@@ -3611,50 +3672,64 @@ function filterFuwu(q){
   var em=$('fuwuCatEmpty'); if(em) em.style.display=any?'none':'';
 }
 function fuwuGroupHTML(cat, zhName, enName){
-  return '<section class="sp-sec"><div style="display:flex;align-items:baseline;gap:10px"><h2 style="margin:0">'+escT(L(zhName, enName))+'</h2>'
-    +'<button class="link-btn" type="button" data-action="fuwu-cat" data-cat="'+cat+'" data-catname="'+escT(L(zhName, enName))+'">'+L('更多 >','More >')+'</button></div>'
-    +'<div style="margin-top:12px">'+ emptyStateHTML(L('「'+zhName+'」分类下暂无上架服务','No services listed under "'+enName+'" yet')) +'</div></section>';
-}
-function buildFuwuPage(p){
+  return '<section class="fuwu-group" id="fuwu-group-'+cat+'"><div class="fuwu-group-head"><h2>'+escT(L(zhName, enName))+'</h2>'
+    +'<button class="link-btn" type="button" data-action="demo" data-demo="fuwu-empty" data-guide="'+escT(L(zhName, enName))+'">'+L('更多 >','More >')+'</button></div>'
+    +'<div class="fuwu-group-empty">'+ emptyStateHTML(L('「'+zhName+'」分类下暂无上架服务','No services listed under "'+enName+'" yet')) +'</div></section>';
+}function buildFuwuPage(p){
   var PG=p.page||{};
   var cats=pgArr(PG,'cats');
   var otherCats=pgArr(PG,'otherCats');
-  /* fuwuGroupHTML 的标题参数与 cats 前 3 行同文：从 page 取，取不到为空串（不崩溃） */
+  var footLinks=pgArr(PG,'footerLinks');
   function catTitle(i){ var c=cats[i]; return c?pgT(c.title):''; }
-  var html='<div class="nav-row">'
-    +'<button type="button" data-action="home">'+pgL(PG,'navHome')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-all">'+pgL(PG,'navAll')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'navPromo')+'">'+pgL(PG,'navPromo')+'</button>'
-    +'<button type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'navJoin')+'</button>'
-    +'</div>'
-    +'<div class="svc-search" style="margin-top:12px"><input type="search" id="fuwuQ" placeholder="'+pgL(PG,'searchPh')+'" aria-label="Search"></div>'
-    +'<section class="fuwu-hero"><h1>'+pgL(PG,'heroTitle')+'</h1>'
-    +'<p>'+pgL(PG,'heroSub')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'catsTitle')+'</h2><div class="fuwu-cats" id="fuwuCats">'
-    + cats.map(function(c){
-        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+(c.key||'')+'" data-catname="'+pgT(c.title)+'"><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
+  var searchSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
+  var html='<div class="fuwu-topbar"><div class="fuwu-col">'
+    +'<span class="fuwu-logo"><span class="fuwu-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信服务市场','JianXin Service Market'))+'</span>'
+    +'<span class="fuwu-search"><span class="fuwu-search-box"><input type="search" id="fuwuQ" placeholder="'+pgL(PG,'searchPh')+'" aria-label="Search"><button type="button" class="fuwu-search-btn" data-action="fuwu-search" aria-label="'+escT(L('搜索','Search'))+'">'+searchSvg+'</button></span></span>'
+    +'<span class="fuwu-nav-spacer"></span>'
+    +'<button type="button" data-route="product:10">'+pgL(PG,'navCommunity')+'</button>'
+    +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+    +'<button type="button" data-route="page:support">'+pgL(PG,'navSupport')+'</button>'
+    +'<button type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'navProvider')+'</button>'
+    +'<span class="fuwu-nav-div"></span>'
+    +'<button type="button" class="fuwu-login-btn" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
+    +'</div></div>'
+    +'<div class="fuwu-hero-wrap"><div class="fuwu-col">'
+    +'<h1>'+pgL(PG,'heroTitle')+'</h1>'
+    +'<p class="fuwu-hero-sub">'+pgL(PG,'heroSub')+'</p>'
+    +'<div class="fuwu-cats" id="fuwuCats">'
+    + cats.map(function(c,i){
+        var tgt=(i===0)?'fuwu-group-miniprogram':(i===1)?'fuwu-group-official':(i===2)?'fuwu-group-api':'fuwu-other';
+        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+(c.key||'')+'" data-catname="'+pgT(c.title)+'" data-target="'+tgt+'"><span class="fuwu-cat-ic fuwu-ic-'+(c.key||'other')+'">'+escT(pgT(c.title).slice(0,1))+'</span><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
       }).join('')
-    +'</div><div id="fuwuCatEmpty" style="display:none">'+ emptyStateHTML(pgL(PG,'catEmpty')) +'</div></section>'
+    +'</div><div id="fuwuCatEmpty" style="display:none">'+ emptyStateHTML(pgL(PG,'catEmpty')) +'</div>'
+    +'</div></div>'
+    +'<div class="fuwu-body"><div class="fuwu-col">'
     + fuwuGroupHTML('miniprogram', catTitle(0), catTitle(0))
     + fuwuGroupHTML('official', catTitle(1), catTitle(1))
     + fuwuGroupHTML('api', catTitle(2), catTitle(2))
-    +'<section class="sp-sec"><h2>'+pgL(PG,'otherTitle')+'</h2><div class="fuwu-cats">'
+    +'<section class="fuwu-other" id="fuwu-other"><h2>'+pgL(PG,'otherTitle')+'</h2><div class="fuwu-cats fuwu-other-grid">'
     + otherCats.map(function(c){
-        return '<button type="button" class="fuwu-cat" data-action="fuwu-cat" data-cat="'+(c.key||'')+'" data-catname="'+pgT(c.title)+'"><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
+        return '<button type="button" class="fuwu-cat fuwu-other" data-action="demo" data-demo="fuwu-empty" data-guide="'+pgT(c.title)+'"><span class="fuwu-cat-ic fuwu-ic-'+(c.key||'other')+'">'+escT(pgT(c.title).slice(0,1))+'</span><b>'+pgT(c.title)+'</b><small>'+pgT(c.desc)+'</small></button>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec" id="sec-all"><h2>'+pgL(PG,'allTitle')+'</h2>'
-    +'<p class="sec-note">'+pgL(PG,'allNote')+'</p>'
-    +'<div id="fuwuEmpty">'+ emptyStateHTML(pgL(PG,'allEmpty')) +'</div>'
-    +'<div style="margin-top:16px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'joinCta')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'faqTitle')+'</h2><div class="doc-body">'
-    +'<details><summary>'+pgL(PG,'faqIntro')+'</summary><p>'+escT(L(p.intro, p.enIntro))+'</p></details>'
-    +'<details><summary>'+pgL(PG,'faqJoin')+'</summary><p>'+pgL(PG,'joinMailPre')+'<a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a>'+pgL(PG,'joinMailPost')+'</p></details>'
-    +'<details><summary>'+pgL(PG,'faqOther')+'</summary><p><button class="link-btn" type="button" data-route="page:support">'+pgL(PG,'faqSupport')+'</button></p></details>'
-    +'</div></section>';
+    +'<section class="fuwu-faq"><h2>'+pgL(PG,'faqTitle')+'</h2><div class="fuwu-faq-links">'
+    +'<button type="button" data-action="fuwu-faq" data-faq="intro">'+pgL(PG,'faqIntro')+'</button>'
+    +'<button type="button" data-action="fuwu-faq" data-faq="join">'+pgL(PG,'faqJoin')+'</button>'
+    +'<button type="button" data-action="fuwu-faq" data-faq="other">'+pgL(PG,'faqOther')+'</button>'
+    +'</div>'
+    +'<div style="display:none" id="fuwuFaqIntro"><p>'+escT(L(p.intro, p.enIntro))+'</p></div>'
+    +'<div style="display:none" id="fuwuFaqJoin"><p>'+pgL(PG,'joinMailPre')+'<a href="mailto:help@jianim.com" style="color:#07a854">help@jianim.com</a>'+pgL(PG,'joinMailPost')+'</p></div>'
+    +'<div style="display:none" id="fuwuFaqOther"><p><button class="link-btn" type="button" data-route="page:support">'+pgL(PG,'faqSupport')+'</button></p></div>'
+    +'</section>'
+    +'<footer class="fuwu-foot"><div class="fuwu-foot-links">'
+    + footLinks.map(function(lk,i){
+        return (i>0?'<span class="sep">|</span>':'')+'<button type="button" data-route="'+(lk.route||'page:about')+'">'+pgT(lk.label)+'</button>';
+      }).join('')
+    +'</div><p>'+pgL(PG,'footerCopy')+'</p></footer>'
+    +'</div></div>'
+    +'<button type="button" class="fuwu-backtop" id="fuwuBackTop" data-action="back-top" aria-label="'+escT(L('返回顶部','Back to top'))+'" style="display:none">↑</button>';
   return html;
 }
-
 /* ---- 12 企业简信：独立品牌大站（AI 办公 + 国际化 + 私有部署 + 版本动态） ---- */
 function buildWorkPage(p){
   var PG=p.page||{};
@@ -4456,11 +4531,27 @@ document.addEventListener('click', function(e){
         }
         if(act==='fuwu-cat'){
           document.querySelectorAll('#spMain .fuwu-cat').forEach(function(b){ b.classList.toggle('on', b===t); });
-          var em=$('fuwuEmpty');
-          if(em){
-            var cn=t.getAttribute('data-catname')||'';
-            em.innerHTML='<div class="empty-state"><p>'+escT(L('「'+cn+'」分类下暂无上架服务','No services listed under “'+cn+'” yet'))+'</p></div>';
+          var tgt=t.getAttribute('data-target');
+          if(tgt){
+            var el=document.getElementById(tgt);
+            if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
           }
+          return;
+        }
+        if(act==='fuwu-search'){
+          var q=$('fuwuQ');
+          if(q) filterFuwu(q.value);
+          return;
+        }
+        if(act==='fuwu-faq'){
+          var key=t.getAttribute('data-faq')||'';
+          var box=document.getElementById('fuwuFaq'+key.charAt(0).toUpperCase()+key.slice(1));
+          if(box) openDialog(t.textContent.trim(), box.innerHTML, [{label:L('关闭','Close'), action:'dlg-close'}]);
+          return;
+        }
+        if(act==='back-top'){
+          var st=$('subpage');
+          if(st) st.scrollTo({top:0, behavior:'smooth'});
           return;
         }
       }
@@ -4528,8 +4619,11 @@ for(var _nk in S2T_NODE) S2T[_nk]=S2T_NODE[_nk];
 var coverScrollBound=false;
 function coverScroll(){
   var st=$('subpage'), hero=document.getElementById('cover-stage');
-  if(!hero) return;
-  hero.classList.toggle('cover-scrolled', !!(st && st.scrollTop>220));
+  if(hero) hero.classList.toggle('cover-scrolled', !!(st && st.scrollTop>220));
+  var tb=document.querySelector('.fuwu-topbar');
+  if(tb) tb.classList.toggle('scrolled', !!(st && st.scrollTop>10));
+  var bt=document.getElementById('fuwuBackTop');
+  if(bt) bt.style.display=(st && st.scrollTop>200)?'flex':'none';
 }
 function onRouteRendered(){
   if(!coverScrollBound){
