@@ -3485,6 +3485,14 @@ function filterSupport(q){
   });
   var em=$('supportEmpty'); if(em) em.style.display=any?'none':'';
 }
+function syncSupportTitle(q){
+  var h=$('supportFaqTitle'); if(!h) return;
+  var label=null;
+  document.querySelectorAll('.sup-cats button').forEach(function(b){
+    if((b.getAttribute('data-q')||'')===(q||'')) label=b.querySelector('span').textContent;
+  });
+  h.textContent=label||L('热门问题','Hot questions');
+}
 function filterDocs(q){
   q=(q||'').trim().toLowerCase();
   var any=false;
@@ -4939,7 +4947,7 @@ function buildStaticPage(key){
         }).join('')
       +'</div><div class="sup-list"><div class="sup-intro doc-body" id="supportIntro">'+body+'</div>'
       +'<div class="doc-body" id="supportBody">'
-      +(API_FAQS?'<h4>'+L('热门问题','Hot questions')+'</h4>'+API_FAQS.map(function(f){
+      +(API_FAQS?'<h4 id="supportFaqTitle">'+L('热门问题','Hot questions')+'</h4>'+API_FAQS.map(function(f){
           var q=isEn()?(f.questionEn||f.question):(locale==='tw'?s2t(f.question):f.question);
           var a=isEn()?(f.answerEn||f.answer):(locale==='tw'?s2t(f.answer):f.answer);
           return '<details><summary>'+escHtml(q)+'</summary><p>'+escHtml(a)+'</p></details>';
@@ -5266,7 +5274,7 @@ document.addEventListener('click', function(e){
         if(act==='sup-cat'){
           document.querySelectorAll('.sup-cats button').forEach(function(b){ b.classList.toggle('on', b===t); });
           var inp=$('supportQ');
-          if(inp){ inp.value=t.getAttribute('data-q')||''; filterSupport(inp.value); }
+          if(inp){ inp.value=t.getAttribute('data-q')||''; filterSupport(inp.value); syncSupportTitle(inp.value); }
           return;
         }
         if(act==='comm-cat'){
@@ -5374,7 +5382,7 @@ $('dlgOverlay').addEventListener('click', function(e){ if(e.target===$('dlgOverl
 /* 里页搜索过滤：客服 FAQ / 官方文档分类 / 服务市场分类（只按已渲染内容过滤） */
 document.addEventListener('input', function(e){
   if(!e.target) return;
-  if(e.target.id==='supportQ'){ filterSupport(e.target.value); return; }
+  if(e.target.id==='supportQ'){ filterSupport(e.target.value); syncSupportTitle(e.target.value); return; }
   if(e.target.id==='docSearch'){ filterDocs(e.target.value); return; }
   if(e.target.id==='helpSearch'){ filterHelpQs(); return; }
   if(e.target.id==='fuwuQ'){ filterFuwu(e.target.value); return; }
