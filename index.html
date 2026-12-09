@@ -1438,7 +1438,39 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .open-foot-links .sep{color:#ccc;margin:0 10px}
 
 /* ===== 产品 16 硬件平台 ===== */
-.iot-hero{margin:0 -20px;padding:44px 20px 36px;background:linear-gradient(160deg,#0d2b52,#123a6d 60%,#0d2b52);color:#fff;text-align:center}
+/* ===== 产品 16 硬件平台（2026-12-10 像素复刻，官方 iot.weixin.qq.com） ===== */
+.subpage.iot-page{background:#fafafa}
+.subpage.iot-page .sp-main{padding:0;background:#fafafa}
+.subpage.iot-page .sp-foot{display:none}
+.iot-hero{position:relative;height:672px;background:#161a23;color:#fff;overflow:hidden}
+.iot-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 85% 18%,rgba(255,255,255,.07) 0 130px,transparent 131px),radial-gradient(circle at 8% 82%,rgba(255,255,255,.05) 0 190px,transparent 191px),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);pointer-events:none}
+.iot-nav{position:relative;z-index:2}
+.iot-col{width:1230px;max-width:calc(100% - 40px);margin:0 auto}
+.iot-nav .iot-col{display:flex;align-items:center;height:120px}
+.iot-logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#fff;white-space:nowrap}
+.iot-logo-ic{width:36px;height:36px;border-radius:8px;background:#07c160;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.iot-nav-spacer{flex:1}
+.iot-nav button{border:0;background:none;padding:0 6px;font-size:16px;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.iot-nav button:hover{color:#07c160}
+.iot-nav-sep{color:rgba(255,255,255,.5);margin:0 4px}
+.iot-hero-body{position:relative;z-index:2;padding-top:100px}
+.iot-hero-body h1{margin:0;font-size:55px;line-height:76px;font-weight:700;color:#fff}
+.iot-hero-body p{margin:40px 0 0;font-size:15px;color:#8a8c91}
+.iot-sec{padding-top:70px}
+.iot-sec h2{margin:0;text-align:center;font-size:24px;color:#191919;font-weight:700}
+.iot-dev-grid{display:grid;grid-template-columns:repeat(6,185px);gap:24px;justify-content:center;margin-top:24px}
+.iot-dev{background:#fff;border-radius:8px;height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.iot-dev-ic{font-size:40px;color:#333;font-weight:300;line-height:1}
+.iot-dev-label{font-size:16px;color:#666}
+.iot-steps{display:flex;align-items:center;justify-content:center;margin-top:24px}
+.iot-step{width:388px;height:160px;background:#fff;border-radius:8px;padding:28px;box-sizing:border-box}
+.iot-step h3{margin:0;font-size:16px;color:#191919;font-weight:700}
+.iot-step p{margin:10px 0 0;font-size:14px;color:#888;line-height:1.7}
+.iot-step-arrow{width:34px;flex:0 0 34px;text-align:center;font-size:22px;color:#999}
+.iot-partners-card{background:#fff;border-radius:8px;min-height:218px;display:flex;align-items:center;justify-content:center;margin-top:24px;padding:24px;box-sizing:border-box}
+.iot-partners-card .empty-state{width:100%}
+.iot-foot{padding:70px 0 60px;text-align:center}
+.iot-foot p{margin:0;font-size:13px;color:#999}
 .iot-hero h1{margin:0;font-size:30px}
 .iot-hero p{margin:10px 0 0;opacity:.85;font-size:15px}
 .dev-types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
@@ -2486,7 +2518,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2523,7 +2555,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2625,6 +2657,7 @@ function syncShellText(){
   var _isAcademy = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===13);
   var _isDesign = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===14);
   var _isOpen = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===15);
+  var _isIot = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===16);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2641,6 +2674,7 @@ function syncShellText(){
   $('subpage').classList.toggle('academy-page', _isAcademy);
   $('subpage').classList.toggle('design-page', _isDesign);
   $('subpage').classList.toggle('open-page', _isOpen);
+  $('subpage').classList.toggle('iot-page', _isIot);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -4273,21 +4307,32 @@ function buildOpenPage(p){
 /* ---- 16 硬件平台：设备类型 + 3 步接入 + 合作伙伴（页脚用本站正确版权文案） ---- */
 function buildIotPage(p){
   var PG=p.page||{};
-  /* 结构固定（编号）：文案全部来自 PG（管理后台 page 字段） */
-  var html='<div class="iot-hero"><h1>'+escT(L(p.n, p.en))+'</h1></div>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'devTitle')+'</h2><p class="sec-lead">'+pgL(PG,'devLead')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'stepsTitle')+'</h2>'
-    +'<div class="flow-steps">'
-    + pgArr(PG,'steps').map(function(s,i){
-        return '<div class="flow-step"><span class="flow-num">'+escT(s.num||String(i+1))+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+pgT(s.desc)+'</p></div></div>';
+  var devs=pgL(PG,'devLead').split(/[,，]/).map(function(x){ return x.trim(); }).filter(Boolean);
+  var heroTitle=pgL(PG,'heroTitle').split('\n');
+  var html='<div class="iot-hero"><div class="iot-nav"><div class="iot-col">'
+    +'<span class="iot-logo"><span class="iot-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信硬件平台','JianXin Hardware Platform'))+'</span>'
+    +'<span class="iot-nav-spacer"></span>'
+    +'<button type="button" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button><span class="iot-nav-sep">|</span>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('注册','Sign up'))+'">'+escT(L('注册','Sign up'))+'</button><span class="iot-nav-sep">|</span>'
+    +'<button type="button" data-route="product:18">'+escT(L('开发者中心','Developer centre'))+'</button>'
+    +'</div></div>'
+    +'<div class="iot-hero-body"><div class="iot-col"><h1>'+heroTitle.map(function(l){ return escT(l); }).join('<br>')+'</h1><p>'+pgL(PG,'heroSub')+'</p></div></div></div>'
+    +'<div class="iot-col"><section class="iot-sec"><h2>'+pgL(PG,'devTitle')+'</h2><div class="iot-dev-grid">'
+    + devs.map(function(d){
+        return '<div class="iot-dev"><span class="iot-dev-ic">'+escT(d.charAt(0).toUpperCase())+'</span><span class="iot-dev-label">'+escT(d)+'</span></div>';
       }).join('')
     +'</div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'partnersTitle')+'</h2>'
+    +'<section class="iot-sec"><h2>'+pgL(PG,'stepsTitle')+'</h2><div class="iot-steps">'
+    + pgArr(PG,'steps').map(function(st,i,arr){
+        return '<div class="iot-step"><h3>'+pgT(st.title)+'</h3><p>'+pgT(st.desc)+'</p></div>' + (i<arr.length-1 ? '<span class="iot-step-arrow">›</span>' : '');
+      }).join('')
+    +'</div></section>'
+    +'<section class="iot-sec"><h2>'+pgL(PG,'partnersTitle')+'</h2><div class="iot-partners-card">'
     + emptyStateHTML(pgL(PG,'partnersEmpty'))
-    +'</section>';
+    +'</div></section>'
+    +'<footer class="iot-foot"><p>'+escT(PG.footCopy||'')+'</p></footer></div>';
   return html;
 }
-
 /* ---- 17 简信广告：4 行 slogan + 广告位 + 广告主/创作者两半 + 商务开通 ---- */
 function buildAdsPage(p){
   var PG=p.page||{};
