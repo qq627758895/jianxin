@@ -4014,9 +4014,11 @@ if(_initRoute){
   if(location.pathname!==_cp){
     try{ history.replaceState(null,'',_cp+location.search); }catch(e){}
   }
-  /* 直接打开里页（新标签页、无历史记录）时：先把当前记录改成首页，再推入里页，
-     这样按后退能回到首页，而不是 about:blank */
-  if(history.length<=1){
+  /* 直接打开里页（新标签页/书签/地址栏输入，无来源页）时：先把当前记录改成首页，再推入里页，
+     这样按后退能回到首页，而不是 about:blank。
+     注意：新标签页的历史是 [about:blank, 里页]（length 为 2），不能用 history.length 判断，
+     改用 document.referrer 为空来识别直接打开 */
+  if(!document.referrer){
     try{
       history.replaceState(null,'','/');
       history.pushState(null,'',_cp+location.search);
