@@ -1833,7 +1833,8 @@ function parseRoute(){
     var first=seg[0]||'';
     if(first==='download' && seg[1]){
       var dk=canonicalPlatKey(decodeURIComponent(seg[1]));
-      if(PLAT[dk] || (API_PLAT_KEYS && !API_PLAT_KEYS[dk])) return {type:'download', key:dk};
+      /* PLAT 为空对象直到 API 同步完成，直接打开时不能靠它判断；用静态 PLAT_LABEL 认平台 */
+      if(PLAT_LABEL[dk] || PLAT[dk] || (API_PLAT_KEYS && !API_PLAT_KEYS[dk])) return {type:'download', key:dk};
     } else if(first==='extra' && seg[1]){
       return {type:'extra', key:decodeURIComponent(seg[1])};
     } else if(first==='page' && seg[1]){
@@ -4012,6 +4013,14 @@ if(_initRoute){
   var _cp=routePath(_initRoute);
   if(location.pathname!==_cp){
     try{ history.replaceState(null,'',_cp+location.search); }catch(e){}
+  }
+  /* 直接打开里页（新标签页、无历史记录）时：先把当前记录改成首页，再推入里页，
+     这样按后退能回到首页，而不是 about:blank */
+  if(history.length<=1){
+    try{
+      history.replaceState(null,'','/');
+      history.pushState(null,'',_cp+location.search);
+    }catch(e){}
   }
   openRoute(_initRoute.type, _initRoute.key);
 }
