@@ -2128,6 +2128,7 @@ function openRoute(type, key){
 }
 function closeSub(){
   currentRoute=null;
+  updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
   $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page');
@@ -2146,8 +2147,39 @@ function routeDataReady(r){
 /* 里页加载 / 失败占位（dark 用于白底里页；action 为重试动作名） */
 function apiLoadingHTML(dark){ return '<div class="api-status'+(dark?' api-status-dark':'')+'"><span class="spin"></span>'+L('正在加载…','Loading…')+'</div>'; }
 function apiErrorHTML(dark, action){ return '<div class="api-status'+(dark?' api-status-dark':'')+'"><p>'+L('内容加载失败，请检查网络后重试。','Content failed to load. Check your connection and try again.')+'</p><button class="btn-retry" type="button" data-action="'+action+'">'+L('重新加载','Retry')+'</button></div>'; }
+var HOME_TITLE='简信 - 让沟通更简单 | jianim.com';
+/* 里页标题：<页面名> - 简信；名字已以简信/JianXin 开头的，不重复加后缀。
+   数据未就绪时不改标题（保持当前标题），等同步后 renderRoute 再次调用时再设置。 */
+function brandTitle(name){
+  var brand=L('简信','JianXin');
+  if(!name) return '';
+  return name.indexOf(brand)===0 ? name : name+' - '+brand;
+}
+function updateDocTitle(){
+  var r=currentRoute, name='';
+  if(!r){ document.title=HOME_TITLE; return; }
+  if(r.type==='product'){
+    var p=PRODUCTS[parseInt(r.key,10)];
+    if(p) name=L(p.n, p.en);
+  } else if(r.type==='download'){
+    var lb=PLAT_LABEL[r.key];
+    if(lb){
+      if(r.key==='web') name=L(lb.zh, lb.en);
+      else name=L('简信 '+lb.zh+' 版', 'JianXin for '+lb.en);
+    }
+  } else if(r.type==='extra'){
+    var e=EXTRAS[r.key];
+    if(e) name=L(e.title, e.enTitle);
+  } else if(r.type==='page'){
+    if(r.key==='changelog') name=L('更新日志','Changelog');
+    else { var pg=PAGES[r.key]; if(pg) name=L(pg.title, pg.enTitle); }
+  }
+  var t=brandTitle(name);
+  if(t) document.title=t;
+}
 function renderRoute(){
   if(!currentRoute) return;
+  updateDocTitle();
   var r=currentRoute, html='';
   if(apiState!=='ok'){
     html = apiState==='fail' ? apiErrorHTML(true,'retry-api') : apiLoadingHTML(true);
