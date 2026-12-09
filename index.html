@@ -732,6 +732,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .mp-work h3{margin:0 0 6px;font-size:16px}
 .mp-work p{margin:0;font-size:14px;color:#999;line-height:1.7}
 .subpage.mp-page .pay-foot{max-width:955px;margin:28px auto 0;border-top:1px solid #e7e7eb;font-size:12px;color:#999}
+/* /miniprogram/：仅 1 张账号卡，占满整列；流程步骤加竖向连接线 */
+.subpage.mp-page .mini-acct .acct-grid{grid-template-columns:1fr}
+.subpage.mp-page .flow-step{position:relative}
+.subpage.mp-page .flow-step:not(:last-child)::before{content:"";position:absolute;left:17px;top:50px;bottom:-16px;width:2px;background:#e5e7eb}
 .subpage.mp-page .pay-foot button{font-size:12px;color:#999}
 .acct-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .acct-links button,.acct-links a{background:none;border:0;padding:0;color:#07a854;font-size:13.5px;font-weight:600;font-family:inherit}
@@ -2780,11 +2784,11 @@ function buildMiniPage(p){
   var PG=p.page||{};
   /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对 */
   var acctDots=['#7b61ff'];
-  var html=mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
-    +'<section class="sp-sec"><div class="mp-same-site" style="margin-top:0;background:#f4fbf7;border-color:#d8f5e5;color:#333">'
-    +pgL(PG,'sameSiteNote')
-    +' <button type="button" data-route="product:1">'+pgL(PG,'goMp')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'secMiniTitle')+'</h2><div class="acct-grid">'
+  var html='<div class="mp-top"><div class="mp-top-in">'
+    +'<div class="mp-top-logo"><span class="mp-logo-mark">'+escT(L('简','J'))+'</span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
+    +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
+    + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
+    +'<section class="sp-sec mini-acct"><h2>'+pgL(PG,'secMiniTitle')+'</h2><div class="acct-grid">'
     + pgArr(PG,'acctCells').map(function(c,i){
         return acctCellHTML(acctDots[i]||'#7b61ff', pgT(c.title), pgT(c.desc),
           (c.links||[]).map(function(lk){ return {label:pgT(lk.label), route:lk.route||null}; }));
