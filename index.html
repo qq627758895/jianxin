@@ -184,17 +184,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 /* ===== SUBPAGE（里页：整页式，仿微信各子站结构） ===== */
 .subpage{position:fixed;inset:0;background:var(--bg);z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .subpage[hidden]{display:none}
-.sp-head{
-  position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e8e8e8;
-  display:flex;align-items:center;gap:10px;padding:10px 16px;
-}
-.sp-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-right:auto;min-width:0;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:inherit;text-align:left}
-.sp-brand img{width:28px;height:28px;flex-shrink:0}
-.sp-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-lang{display:flex;align-items:center;gap:2px;flex-shrink:0}
-.sp-lang button{background:none;border:0;font-size:13px;color:#666;padding:8px 4px;font-family:inherit}
-.sp-lang button.active{color:#07c160;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.sp-lang i{color:#ccc;font-style:normal}
 .sp-main{padding:0 20px 30px}
 .sp-foot{padding:6px 20px 26px;text-align:center}
 .sp-foot .foot-links button{font-size:13px}
@@ -333,7 +322,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .feat-grid,.steps,.tool-grid{grid-template-columns:1fr}
   .dl-hero h1,.portal-hero h1,.extra-hero h1{font-size:22px}
   .doc-card{padding:22px 18px 18px}
-  .sp-brand span{display:none}
   .dl-actions2 .btn{width:100%}
   .dl-qr-row p{text-align:center}
   .mock-side{display:none}
@@ -382,10 +370,8 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-foot button:hover{color:#07c160;text-decoration:underline;text-underline-offset:2px}
 .dl-foot .sep{color:#ddd;margin:0 8px}
 .dl-foot p{margin:0}
-/* 下载页是官方式整页：不显示通用页脚；语言切换只留 简 | EN */
+/* 下载页是官方式整页：不显示通用页脚 */
 .subpage.dl-page .sp-foot{display:none}
-.subpage.dl-page [data-sp-locale="tw"]{display:none}
-.subpage.dl-page [data-sp-locale="tw"]+i{display:none}
 
 /* --- Windows：单列居中 --- */
 .win-page{max-width:640px;margin:0 auto;padding:44px 12px 0;text-align:center}
@@ -464,9 +450,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .lx-tux{position:absolute;left:50%;top:230px;transform:translateX(-50%);width:300px;height:auto;opacity:.55;pointer-events:none;z-index:0}
 /* --- 文件传输助手：整页深炭灰 --- */
 .subpage.fh-page{background:#2e3236}
-.subpage.fh-page .sp-head{background:#2e3236;border-bottom-color:#3a3f44}
-.subpage.fh-page .sp-brand{color:#c8ccd0}
-.subpage.fh-page .sp-lang{display:none}
 .fh-dark{margin:0 -20px;padding:64px 20px 36px;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;background:#2e3236;color:#fff;text-align:center}
 .fh-title{margin:0;font-size:26px;line-height:1.45;max-width:560px}
 .fh-card2{background:#fff;border-radius:18px;padding:26px 22px 22px;margin-top:30px;width:340px;max-width:92vw;box-shadow:0 18px 40px rgba(0,0,0,.25);color:#191919}
@@ -1207,17 +1190,6 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 <!-- SUBPAGE（里页） -->
 <div class="subpage" id="subpage" hidden>
-  <div class="sp-head">
-    <button type="button" class="sp-brand" data-action="home" aria-label="简信首页">
-      <img src="/app-icon.png" alt="" aria-hidden="true">
-      <span id="spBrandName">简信</span>
-    </button>
-    <div class="sp-lang">
-      <button type="button" data-sp-locale="zh">简体</button><i>|</i>
-      <button type="button" data-sp-locale="tw">繁體</button><i>|</i>
-      <button type="button" data-sp-locale="en">EN</button>
-    </div>
-  </div>
   <main class="sp-main" id="spMain"></main>
   <div class="sp-foot">
     <div class="foot-links">
@@ -1917,7 +1889,6 @@ function openRoute(type, key){
   document.body.style.overflow='hidden';
   renderRoute();
   $('subpage').scrollTop=0;
-  var b=document.querySelector('.sp-brand'); if(b) b.focus();
   /* 里页按需取数：每个里页首次打开时向 API 拉一次最新数据 */
   var rk=currentRoute.type+':'+currentRoute.key;
   /* 未同步成功时不拉取里页数据，待同步成功后由 syncFromApi 补拉一次 */
@@ -1981,17 +1952,11 @@ function renderRoute(){
   $('subpage').scrollTop=0;
 }
 function syncShellText(){
-  /* 下载页是官方式整页：隐藏通用页脚，语言切换只留 简 | EN；文件传输助手页无语言切换，导航名改为“简信传输助手” */
+  /* 里页无顶栏：下载页隐藏通用页脚；文件传输助手页为深色整页 */
   var _isDl = !!(currentRoute && currentRoute.type==='download');
   var _isFh = _isDl && currentRoute.key==='web';
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
-  var _zhBtn=document.querySelector('#subpage [data-sp-locale="zh"]');
-  if(_zhBtn) _zhBtn.textContent=_isDl?'简':'简体';
-  $('spBrandName').textContent=_isFh?L('简信传输助手','JianXin File Transfer'):L('简信','JianXin');
-  document.querySelectorAll('[data-sp-locale]').forEach(function(b){
-    b.classList.toggle('active', b.getAttribute('data-sp-locale')===locale);
-  });
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3852,9 +3817,6 @@ document.querySelectorAll('.extra').forEach(function(b){
 });
 document.querySelectorAll('[data-page]').forEach(function(b){
   b.addEventListener('click', function(){ openRoute('page', b.getAttribute('data-page')); });
-});
-document.querySelectorAll('[data-sp-locale]').forEach(function(b){
-  b.addEventListener('click', function(){ setLocale(b.getAttribute('data-sp-locale')); });
 });
 /* 里页内动态按钮统一走事件委托：data-route 跳转 / data-action 动作 */
 document.addEventListener('click', function(e){
