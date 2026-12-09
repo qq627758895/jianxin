@@ -3071,7 +3071,7 @@ function buildStickerPage(p){
     + steps.map(function(s,i){
         var step='<div class="emoji-step"><img src="/emoji-step-'+(i+1)+'.png" alt="">'
           +'<div class="emoji-step-name">'+escT(pgT(s.title))+'</div>'
-          +'<button class="emoji-step-link" type="button" data-action="demo" data-demo="guide" data-guide="'+pgT(s.guide)+'">'+pgT(s.guide)+'</button></div>';
+          +'<span class="emoji-step-link" role="button" tabindex="0" data-action="demo" data-demo="guide" data-guide="'+pgT(s.guide)+'">'+pgT(s.guide)+'</span></div>';
         if(i<steps.length-1) step+='<span class="emoji-arrow">\u203a</span>';
         return step;
       }).join('')
