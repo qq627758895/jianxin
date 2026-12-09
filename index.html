@@ -1398,27 +1398,44 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .swatch span{display:block;padding:9px 10px;font-size:12.5px;line-height:1.6;color:#555}
 .swatch b{color:#191919}
 
-/* ===== 产品 15 开放平台：7 卡轮播 ===== */
-.caro{position:relative;background:#111;border-radius:18px;overflow:hidden;color:#fff}
-.caro-track{position:relative;min-height:300px}
-.caro-slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:36px 64px 56px;text-align:center;background:radial-gradient(ellipse 80% 100% at 50% 0%,#1d3a2a 0%,#111 70%)}
-.caro-slide.active{display:flex}
-.caro-slide .caro-k{font-size:12.5px;letter-spacing:.2em;color:#7ee2ae;font-weight:700;margin-bottom:12px}
-.caro-slide h2{margin:0;font-size:25px;line-height:1.4}
-.caro-slide p{margin:12px auto 0;max-width:520px;color:rgba(255,255,255,.8);font-size:14.5px;line-height:1.75}
-.caro-slide .btn{margin:20px auto 0;min-width:160px}
-.caro-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;font-family:inherit}
-.caro-arrow:hover{background:rgba(0,0,0,.6)}
-.caro-prev{left:12px}
-.caro-next{right:12px}
-.caro-dots{position:absolute;left:0;right:0;bottom:16px;z-index:2;display:flex;justify-content:center;gap:8px}
-.caro-dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.35);padding:0;font-family:inherit}
-.caro-dot.active{background:#07c160;width:26px;border-radius:999px}
-.dev-entries{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.dev-entry{border:1px solid #f0f0f0;border-radius:12px;padding:18px 14px;text-align:center;background:#fff;font-family:inherit;width:100%}
-.dev-entry b{display:block;font-size:15px;color:#191919}
-.dev-entry small{display:block;margin-top:5px;color:#888;font-size:12.5px;line-height:1.5}
-.dev-entry:hover{border-color:#bfe9d2;background:#f4fbf7}
+/* ===== 产品 15 开放平台（2026-12-10 像素复刻，官方 open.weixin.qq.com） ===== */
+.subpage.open-page{background:#fff}
+.subpage.open-page .sp-main{padding:0;background:#fff}
+.subpage.open-page .sp-foot{display:none}
+.open-topbar{background:#333}
+.open-col{width:1224px;max-width:calc(100% - 40px);margin:0 auto}
+.open-topbar .open-col{display:flex;align-items:center;gap:8px;height:62px}
+.open-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;white-space:nowrap}
+.open-logo-ic{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#07c160,#00b8a9);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.open-nav-spacer{flex:1}
+.open-topbar button{border:0;background:none;padding:0 10px;font-size:15px;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.open-topbar button:hover{color:#07c160}
+.open-topbar .open-lang{border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:2px 8px;font-size:13px}
+.caro{position:relative;background:#111;border-radius:0;overflow:hidden;color:#fff}
+.caro-track{position:relative;min-height:572px}
+.caro-slide{position:absolute;inset:0;display:none}
+.caro-slide.active{display:flex;align-items:center}
+.open-caro-col{width:1000px;max-width:calc(100% - 40px);margin:0 auto;text-align:left}
+.caro-slide h2{margin:0;font-size:44px;line-height:1.2;color:#fff;font-weight:700}
+.caro-slide p{margin:24px 0 0;max-width:640px;color:rgba(255,255,255,.85);font-size:16px;line-height:1.8}
+.open-caro-cta{display:inline-block;margin-top:28px;width:112px;height:37px;line-height:35px;border:1px solid #fff;border-radius:4px;background:transparent;color:#fff;font-size:14px;text-align:center;cursor:pointer;font-family:inherit}
+.open-caro-cta:hover{background:rgba(255,255,255,.12)}
+.caro-dots{position:absolute;left:50%;transform:translateX(-50%);width:1000px;max-width:calc(100% - 40px);bottom:24px;z-index:2;display:flex;justify-content:flex-end;gap:20px}
+.caro-dot{width:5px;height:5px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0;font-family:inherit;cursor:pointer}
+.caro-dot.active{width:7px;height:7px;background:#fff}
+.open-entries{padding:80px 0 60px}
+.dev-entries{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dev-entry{border:0;background:none;padding:0;text-align:center;font-family:inherit;width:100%;cursor:pointer}
+.dev-entry-ic{width:80px;height:80px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px;color:#999;font-weight:400}
+.dev-entry b{display:block;font-size:18px;color:#191919;font-weight:700}
+.dev-entry small{display:block;margin-top:12px;color:#888;font-size:14px;line-height:1.7}
+.dev-entry-link{display:block;margin-top:14px;font-size:14px;color:#576b95}
+.open-help-tab{position:fixed;right:0;top:447px;z-index:30;width:28px;padding:16px 0;background:#fff;border:1px solid #e6e6e6;border-right:0;border-radius:8px 0 0 8px;writing-mode:vertical-rl;font-size:14px;color:#666;cursor:pointer;font-family:inherit;letter-spacing:2px}
+.open-foot{border-top:1px solid #e6e6e6;padding:20px 0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.open-foot p{margin:0;font-size:14px;color:#999}
+.open-foot-links button{border:0;background:none;padding:0;font-size:14px;color:#666;cursor:pointer;font-family:inherit}
+.open-foot-links button:hover{color:#07c160}
+.open-foot-links .sep{color:#ccc;margin:0 10px}
 
 /* ===== 产品 16 硬件平台 ===== */
 .iot-hero{margin:0 -20px;padding:44px 20px 36px;background:linear-gradient(160deg,#0d2b52,#123a6d 60%,#0d2b52);color:#fff;text-align:center}
@@ -1606,7 +1623,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .sup-cats button{width:auto}
   .log-cols{grid-template-columns:1fr}
   .chan-dark,.mp-hero,.shop-mint,.work-hero,.iot-hero,.doc-page-bg,.kb-page{margin-left:-12px;margin-right:-12px}
-  .caro-slide{padding:30px 52px 54px}
+  .open-caro-col{padding:0 4px}
   .caro-slide h2{font-size:20px}
   .design-cols{flex-direction:column}
   .design-side{width:100%;display:flex;flex-wrap:wrap;gap:6px}
@@ -2469,7 +2486,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2506,7 +2523,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2607,6 +2624,7 @@ function syncShellText(){
   var _isWork = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===12);
   var _isAcademy = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===13);
   var _isDesign = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===14);
+  var _isOpen = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===15);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2622,6 +2640,7 @@ function syncShellText(){
   $('subpage').classList.toggle('work-page', _isWork);
   $('subpage').classList.toggle('academy-page', _isAcademy);
   $('subpage').classList.toggle('design-page', _isDesign);
+  $('subpage').classList.toggle('open-page', _isOpen);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3136,6 +3155,17 @@ function updateCaro(){
     d.setAttribute('aria-current', i===openCaroIdx?'true':'false');
   });
 }
+var openCaroTimer=null;
+function startOpenCaro(){
+  stopOpenCaro();
+  openCaroTimer=setInterval(function(){
+    var n=document.querySelectorAll('#spMain .caro-slide').length;
+    if(!n){ stopOpenCaro(); return; }
+    openCaroIdx=(openCaroIdx+1)%n;
+    updateCaro();
+  }, 5000);
+}
+function stopOpenCaro(){ if(openCaroTimer){ clearInterval(openCaroTimer); openCaroTimer=null; } }
 /* 客服搜索过滤（supportQ）与文档搜索过滤（docSearch）：只按已渲染内容过滤，不编造条目 */
 function filterSupport(q){
   q=(q||'').trim().toLowerCase();
@@ -4183,7 +4213,6 @@ function buildDesignPage(p){
 function buildOpenPage(p){
   var PG=p.page||{};
   openCaroIdx=0;
-  /* 每张轮播的路由 / 演示入口固定在代码里，按索引与 PG.slides 配对（取不到时无 CTA，不崩溃） */
   var slideActs=[
     {route:'product:18', action:null},
     {route:null, action:'login'},
@@ -4193,31 +4222,54 @@ function buildOpenPage(p){
     {route:null, action:'entry:小程序服务商'},
     {route:'product:14', action:null}
   ];
+  var slideBgs=[
+    'linear-gradient(115deg,#0d3b2e 0%,#123f31 40%,#0a1f1a 100%)',
+    'linear-gradient(115deg,#0d2b4d 0%,#123a5c 40%,#0a1a2e 100%)',
+    'linear-gradient(115deg,#2b1d4d 0%,#3a2a5c 40%,#1a1030 100%)',
+    'linear-gradient(115deg,#0d3a3a 0%,#144444 40%,#0a2020 100%)',
+    'linear-gradient(115deg,#1a2a3a 0%,#24344a 40%,#101820 100%)',
+    'linear-gradient(115deg,#2a2a4d 0%,#35355c 40%,#14142e 100%)',
+    'linear-gradient(115deg,#2e3b2a 0%,#3a4a30 40%,#182012 100%)'
+  ];
   var slides=pgArr(PG,'slides');
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+  var footLinks=pgArr(PG,'footerLinks');
+  var html='<div class="open-topbar"><div class="open-col">'
+    +'<span class="open-logo"><span class="open-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信 · 开放平台','JianXin · Open Platform'))+'</span>'
+    +'<span class="open-nav-spacer"></span>'
+    +'<button type="button" data-action="back-top">'+escT(L('首页','Home'))+'</button>'
+    +'<button type="button" data-route="product:18">'+escT(L('资源中心','Resources'))+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('管理中心','Management console'))+'">'+escT(L('管理中心','Management console'))+'</button>'
+    +'<button type="button" data-action="demo" data-demo="login">'+escT(L('账号中心','Account'))+'</button>'
+    +'<button type="button" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
+    +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('注册','Sign up'))+'">'+escT(L('注册','Sign up'))+'</button>'
+    +'<button type="button" class="open-lang" data-action="toggle-lang">'+escT(locale==='en'?'简':'EN')+'</button>'
+    +'</div></div>'
     +'<div class="caro" tabindex="0" aria-label="'+pgL(PG,'caroLabel')+'"><div class="caro-track">'
     + slides.map(function(s,i){
         var act=slideActs[i]||{route:null, action:null};
         var cta='';
-        if(act.route) cta='<button class="btn btn-primary" type="button" data-route="'+act.route+'">'+escT(pgT(s.cta))+'</button>';
-        else if(act.action==='login') cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+escT(pgT(s.cta))+'</button>';
-        else if(act.action && act.action.indexOf('entry:')===0) cta='<button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(act.action.slice(6))+'">'+escT(pgT(s.cta))+'</button>';
-        return '<div class="caro-slide'+(i===0?' active':'')+'"><div class="caro-k">'+pgL(PG,'caroK')+' · '+(i+1)+' / '+slides.length+'</div><h2>'+escT(pgT(s.title))+'</h2><p>'+escT(pgT(s.desc))+'</p>'+cta+'</div>';
+        if(act.route) cta='<button class="open-caro-cta" type="button" data-route="'+act.route+'">'+escT(pgT(s.cta))+'</button>';
+        else if(act.action==='login') cta='<button class="open-caro-cta" type="button" data-action="demo" data-demo="login">'+escT(pgT(s.cta))+'</button>';
+        else if(act.action && act.action.indexOf('entry:')===0) cta='<button class="open-caro-cta" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(act.action.slice(6))+'">'+escT(pgT(s.cta))+'</button>';
+        return '<div class="caro-slide'+(i===0?' active':'')+'" style="background:'+slideBgs[i%slideBgs.length]+'"><div class="open-caro-col"><h2>'+escT(pgT(s.title))+'</h2><p>'+escT(pgT(s.desc))+'</p>'+cta+'</div></div>';
       }).join('')
     +'</div>'
-    +'<button class="caro-arrow caro-prev" type="button" data-action="caro-prev" aria-label="'+pgL(PG,'prevLabel')+'">‹</button>'
-    +'<button class="caro-arrow caro-next" type="button" data-action="caro-next" aria-label="'+pgL(PG,'nextLabel')+'">›</button>'
     +'<div class="caro-dots">'
     + slides.map(function(s,i){ return '<button type="button" class="caro-dot'+(i===0?' active':'')+'" data-action="caro-dot" data-i="'+i+'" aria-label="'+pgL(PG,'dotPre')+(i+1)+pgL(PG,'dotPost')+'"></button>'; }).join('')
     +'</div></div>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'entriesTitle')+'</h2><div class="dev-entries">'
+    +'<div class="open-entries"><div class="open-col"><div class="dev-entries">'
     + pgArr(PG,'entries').map(function(e){
-        return '<button type="button" class="dev-entry" data-route="product:18"><b>'+escT(pgT(e.title))+'</b><small>'+escT(pgT(e.desc))+'</small></button>';
+        return '<button type="button" class="dev-entry" data-route="product:18"><span class="dev-entry-ic">'+escT((pgT(e.title)||'开').charAt(0))+'</span><b>'+escT(pgT(e.title))+'</b><small>'+escT(pgT(e.desc))+'</small><span class="dev-entry-link">'+escT(L('了解更多','Learn more'))+'</span></button>';
       }).join('')
-    +'</div></section>';
+    +'</div></div></div>'
+    +'<div class="open-col"><footer class="open-foot"><p>'+pgL(PG,'footerCopy')+'</p><div class="open-foot-links">'
+    + footLinks.map(function(lk,i){
+        return (i>0?'<span class="sep">|</span>':'')+'<button type="button" data-route="'+(lk.route||'')+'">'+pgT(lk.label)+'</button>';
+      }).join('')
+    +'</div></footer></div>'
+    +'<button type="button" class="open-help-tab" data-route="page:support">'+escT(L('遇到问题','Need help?'))+'</button>';
   return html;
 }
-
 /* ---- 16 硬件平台：设备类型 + 3 步接入 + 合作伙伴（页脚用本站正确版权文案） ---- */
 function buildIotPage(p){
   var PG=p.page||{};
@@ -4792,12 +4844,12 @@ document.addEventListener('click', function(e){
         if(act==='kb-dl'){ demoDialog('kb-dl', t.getAttribute('data-plat')); return; }
         if(act==='caro-prev' || act==='caro-next'){
           var n=document.querySelectorAll('#spMain .caro-slide').length;
-          if(n){ openCaroIdx = act==='caro-prev' ? (openCaroIdx+n-1)%n : (openCaroIdx+1)%n; updateCaro(); }
+          if(n){ openCaroIdx = act==='caro-prev' ? (openCaroIdx+n-1)%n : (openCaroIdx+1)%n; updateCaro(); startOpenCaro(); }
           return;
         }
         if(act==='caro-dot'){
           var di=parseInt(t.getAttribute('data-i'), 10);
-          if(!isNaN(di)){ openCaroIdx=di; updateCaro(); }
+          if(!isNaN(di)){ openCaroIdx=di; updateCaro(); startOpenCaro(); }
           return;
         }
         if(act==='scroll-sec'){
@@ -4896,6 +4948,10 @@ document.addEventListener('click', function(e){
           if(st) st.scrollTo({top:0, behavior:'smooth'});
           return;
         }
+        if(act==='toggle-lang'){
+          setLocale(locale==='en' ? 'zh' : 'en');
+          return;
+        }
       }
     }
     t=t.parentNode;
@@ -4959,7 +5015,7 @@ document.addEventListener('keydown', function(e){
     if(!n) return;
     e.preventDefault();
     openCaroIdx = e.key==='ArrowLeft' ? (openCaroIdx+n-1)%n : (openCaroIdx+1)%n;
-    updateCaro();
+    updateCaro(); startOpenCaro();
   }
 });
 /* 节点模式已移除（2026-12-02，用户要求里页不是节点模式）：仅保留 onRouteRendered 空实现供路由调用，以及节点相关繁简字补丁。 */
@@ -4977,6 +5033,11 @@ function coverScroll(){
   if(bt) bt.style.display=(st && st.scrollTop>200)?'flex':'none';
 }
 function onRouteRendered(){
+  if(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===15 && document.querySelector('#spMain .caro')){
+    startOpenCaro();
+  } else {
+    stopOpenCaro();
+  }
   if(!coverScrollBound){
     coverScrollBound=true;
     var st=$('subpage');
