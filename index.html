@@ -622,7 +622,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-nav-cta{background:#07c160;color:#fff;border:0;border-radius:4px;padding:10px 34px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
 .pay-nav-cta:hover{background:#06ad56}
 .pay-banner{margin:0 -20px;background:linear-gradient(120deg,#f4f7f5 0%,#eaf3ee 55%,#e2efe8 100%);position:relative}
-.pay-banner-in{max-width:1140px;margin:0 auto;padding:44px 24px 48px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pay-banner-in{max-width:1140px;margin:0 auto;padding:44px 0 48px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .pay-banner-left{flex:1;min-width:280px;padding-top:66px}
 .pay-banner-left h1{margin:0;font-size:40px;line-height:56px;color:#333;font-weight:700}
 .pay-banner-sub{margin:18px 0 0;font-size:20px;color:#666;line-height:30px}
@@ -700,7 +700,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .pay-banner-left{padding-top:16px}
   .pay-banner-left h1{font-size:30px}
   .pay-cap4{grid-template-columns:1fr 1fr}
-  .pay-ind-strip{height:420px}
+  .pay-ind-strip{flex-direction:column;height:auto}
+  .pay-ind-col{flex:none;min-height:120px}
+  .pay-ind-col.on,.pay-ind-col:hover{flex:none}
+  .pay-ind-strip:hover .pay-ind-col.on:not(:hover){flex:none}
   .pay-steps{flex-direction:column}
   .pay-step-arrow{transform:rotate(90deg);padding:6px 0;align-self:center}
   .pay-foot-qr{border-left:0;padding-left:0}
@@ -1901,6 +1904,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 }
 @media(max-width:580px){
   .platforms{grid-template-columns:repeat(2,112px);column-gap:40px;row-gap:24px}
+}
+@media(max-width:480px){
+  .prod-grid{grid-template-columns:1fr}
+  .prod-card{height:auto;min-height:120px;padding:18px 16px 16px}
 }
 @media(max-width:414px){
   .platforms{margin-top:28px}
