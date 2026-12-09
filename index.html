@@ -1800,28 +1800,47 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .sec-op ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;color:#555;line-height:1.8}
 .sec-op .btn{min-height:40px;font-size:13.5px}
 
-/* ===== 文档页：客服中心门户 ===== */
-.sup-head{background:#fff;border-radius:0 0 18px 18px;padding:26px 22px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.sup-head-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.sup-head-top h1{margin:0;font-size:25px;flex:1;min-width:120px}
-.sup-login{border:1px solid #07c160;background:#07c160;color:#fff;border-radius:999px;padding:0 22px;min-height:44px;font-size:14.5px;font-weight:700;font-family:inherit}
-.sup-login:hover{background:#06ad56}
-.sup-search2{display:flex;gap:8px;margin-top:16px}
-.sup-search2 input{flex:1;min-height:46px;border:1px solid #e3e3e3;border-radius:999px;padding:0 18px;font-size:14.5px;font-family:inherit;min-width:0}
-.sup-search2 input:focus{outline:2px solid #07c160;outline-offset:1px}
-.sup-body{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
-.sup-cats{width:190px;flex-shrink:0;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);position:sticky;top:70px}
-.sup-cats button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-size:14.5px;font-family:inherit;color:#333;border-radius:8px}
-.sup-cats button:hover{background:#f4fbf7}
-.sup-cats button.on{background:#eafaf1;color:#07884a;font-weight:700}
-.sup-list{flex:1;min-width:0;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+/* ===== 文档页：客服中心门户（像素复刻 kf.qq.com/product/weixin.html） ===== */
+/* ---- 客服中心：80px 白顶栏 + 120px 浅蓝 Hero + 1280px 两栏 + #F5F8FC 页脚 ---- */
+.subpage.sup-page{background:#fff}
+.subpage.sup-page .sp-main{padding:0;background:#fff}
+.subpage.sup-page .sp-foot{display:none}
+.sup-topbar{background:#fff;border-bottom:1px solid #ebebeb;height:80px;display:flex;align-items:center}
+.sup-top-in{width:1280px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px}
+.sup-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.sup-logo{width:34px;height:34px;flex:none;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
+.sup-brand b{font-size:20px;color:#191919;font-weight:600;white-space:nowrap}
+.sup-top-right{display:flex;align-items:center;gap:16px;flex:none}
+.sup-search{position:relative;width:299px;flex:none}
+.sup-search input{width:100%;height:40px;border:0;border-radius:8px;padding:0 36px 0 14px;font-size:14px;font-family:inherit;background:#f5f5f5;color:#333}
+.sup-search input:focus{outline:2px solid #07c160;outline-offset:1px;background:#fff}
+.sup-search-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#999;pointer-events:none;display:flex}
+.sup-vdiv{width:1px;height:24px;background:#e5e5e5;flex:none}
+.sup-login{width:96px;height:40px;flex:none;border:0;border-radius:8px;background:#0052d4;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.sup-login:hover{background:#0040a8}
+.sup-hero{background:#eff5ff;height:120px;display:flex;align-items:center;flex:none}
+.sup-hero-in{width:1280px;max-width:100%;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 16px}
+.sup-hero-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.sup-hero h1{margin:0;font-size:28px;color:#191919;font-weight:600}
+.sup-wrap{width:1280px;max-width:100%;margin:0 auto;padding:10px 0 40px}
+.sup-body{display:flex;align-items:flex-start}
+.sup-cats{width:321px;flex:none;border-right:1px solid #ebebeb}
+.sup-cats button{display:flex;align-items:center;justify-content:space-between;width:100%;height:55px;padding:0 20px;border:0;background:none;font-size:16px;color:#333;cursor:pointer;font-family:inherit;text-align:left}
+.sup-cats button:hover{background:#f7f7f7}
+.sup-cats button.on{color:#0052d4;font-weight:600}
+.sup-cat-arrow{color:#999;font-size:18px}
+.sup-list{flex:1;min-width:0;padding:0 0 0 20px}
 .sup-list .sup-intro{font-size:14.5px;line-height:1.8;color:#555;margin:0 0 14px}
 .sup-list .sup-intro a{color:#07a854;text-decoration:underline;text-underline-offset:2px}
-.sup-float{position:fixed;right:16px;bottom:96px;z-index:60;display:flex;flex-direction:column;gap:8px}
-.sup-float button{border:1px solid #e3e3e3;background:#fff;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:600;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.12);color:#333}
-.sup-float button:hover{border-color:#bfe9d2;color:#07884a}
-.sup-float a{display:block;border:1px solid #e3e3e3;background:#fff;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.12);color:#333;text-align:center}
-.sup-float a:hover{border-color:#bfe9d2;color:#07884a}
+.sup-hotline{margin-top:32px}
+.sup-hotline h2{margin:0 0 8px;font-size:20px;color:#191919;font-weight:600}
+.sup-float{position:fixed;right:0;bottom:120px;z-index:30;display:flex;flex-direction:column}
+.sup-float button{width:65px;height:65px;border:1px solid #e6e6e6;border-right:0;border-bottom:0;background:#fff;color:#666;font-size:13px;cursor:pointer;font-family:inherit}
+.sup-float button:last-child{border-bottom:1px solid #e6e6e6}
+.sup-float button:hover{color:#0052d4}
+.sup-float a{display:flex;align-items:center;justify-content:center;width:65px;height:65px;border:1px solid #e6e6e6;border-right:0;border-bottom:0;background:#fff;color:#666;font-size:13px;text-decoration:none;font-family:inherit}
+.sup-float a:hover{color:#0052d4}
+.sup-foot{background:#f5f8fc;padding:0;height:63px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999;flex:none}
 
 @media(max-width:760px){
   .cap-grid,.ind-grid,.acct-grid,.fn-grid,.work-cols,.ad-side,.fuwu-cats,.dev-entries,.dev-types,.ad-place-grid,.method-grid,.help-hero-cards,.work-stat,.video-grid,.wall-grid,.color-swatches,.kb-hub,.sec-ops,.doc-grid{grid-template-columns:1fr 1fr}
@@ -1837,9 +1856,13 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .proto-title{font-size:24px;margin-bottom:32px}
   .proto-top-links{display:none}
   .proto-top-in{padding:0 16px;gap:16px}
+  .sup-top-in,.sup-hero-in{padding-left:16px;padding-right:16px}
   .sup-body{flex-direction:column}
-  .sup-cats{position:static;width:100%;display:flex;flex-wrap:wrap;gap:6px}
-  .sup-cats button{width:auto}
+  .sup-cats{width:100%;border-right:0;border-bottom:1px solid #ebebeb;display:flex;overflow-x:auto}
+  .sup-cats button{width:auto;flex:none;padding:0 14px}
+  .sup-list{padding:16px 0 0}
+  .sup-search{width:180px}
+  .sup-float{display:none}
   .log-layout{flex-direction:column}
   .log-side{width:100%;max-height:none;position:static;padding:16px 0}
   .log-main{padding:24px 16px 32px}
@@ -2712,7 +2735,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page','sup-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2749,7 +2772,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page','sup-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2858,6 +2881,7 @@ function syncShellText(){
   var _isProto = !!(currentRoute && currentRoute.type==='page' && (currentRoute.key==='terms' || currentRoute.key==='rules' || currentRoute.key==='privacy'));
   var _isSec = !!(currentRoute && currentRoute.type==='page' && currentRoute.key==='security');
   var _isLog = !!(currentRoute && currentRoute.type==='page' && currentRoute.key==='changelog');
+  var _isSup = !!(currentRoute && currentRoute.type==='page' && currentRoute.key==='support');
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2881,6 +2905,7 @@ function syncShellText(){
   $('subpage').classList.toggle('proto-page', _isProto);
   $('subpage').classList.toggle('sec-page', _isSec);
   $('subpage').classList.toggle('log-page', _isLog);
+  $('subpage').classList.toggle('sup-page', _isSup);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -4899,12 +4924,18 @@ function buildStaticPage(key){
       ['电脑', L('电脑版简信','JianXin for desktop'), '电脑'],
       ['表情', L('表情开放平台','Sticker Platform'), '表情']
     ];
-    return '<div class="sup-head"><div class="sup-head-top"><h1>'+L('简信客服','JianXin Support')+'</h1>'
-      +'<button class="sup-login" type="button" data-action="demo" data-demo="login">'+L('登录','Sign in')+'</button></div>'
-      +'<div class="sup-search2"><input type="search" id="supportQ" placeholder="'+L('搜索问题，如：验证码、冻结、注销','Search: code, frozen, delete account')+'" aria-label="FAQ"></div></div>'
-      +'<div class="sup-body"><div class="sup-cats">'
+    var supBubble='<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C10.6 3 3 9.6 3 18c0 4.6 2.3 8.7 5.9 11.4L7.5 36l6.6-3.2c1.9.5 3.9.8 5.9.8 9.4 0 17-6.6 17-15S29.4 3 20 3z" fill="#07c160"/><circle cx="14" cy="18" r="2.2" fill="#fff"/><circle cx="20" cy="18" r="2.2" fill="#fff"/><circle cx="26" cy="18" r="2.2" fill="#fff"/></svg>';
+    var supMag='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
+    return '<div class="sup-topbar"><div class="sup-top-in">'
+      +'<span class="sup-brand"><span class="sup-logo">简</span><b>'+escT(L('简信客服','JianXin Support'))+'</b></span>'
+      +'<div class="sup-top-right"><div class="sup-search"><input type="search" id="supportQ" placeholder="'+escT(L('搜索问题，如：验证码、冻结、注销','Search: code, frozen, delete account'))+'" aria-label="FAQ"><span class="sup-search-ico">'+supMag+'</span></div>'
+      +'<span class="sup-vdiv"></span>'
+      +'<button class="sup-login" type="button" data-action="demo" data-demo="login">'+L('登录','Sign in')+'</button></div></div></div>'
+      +'<div class="sup-hero"><div class="sup-hero-in"><span class="sup-hero-ico">'+supBubble+'</span><h1>'+escT(L('简信','JianXin'))+'</h1></div></div>'
+      +'<div class="sup-wrap"><div class="sup-body"><div class="sup-cats">'
       + cats.map(function(c, i){
-          return '<button type="button" data-action="sup-cat" data-q="'+escT(c[2])+'"'+(i===0?' class="on"':'')+'>'+escT(c[1])+'</button>';
+          var arrow=(i>=2)?'<span class="sup-cat-arrow">›</span>':'';
+          return '<button type="button" data-action="sup-cat" data-q="'+escT(c[2])+'"'+(i===0?' class="on"':'')+'><span>'+escT(c[1])+'</span>'+arrow+'</button>';
         }).join('')
       +'</div><div class="sup-list"><div class="sup-intro doc-body" id="supportIntro">'+body+'</div>'
       +'<div class="doc-body" id="supportBody">'
@@ -4915,8 +4946,8 @@ function buildStaticPage(key){
         }).join(''):'')
       +'</div><div id="supportEmpty" style="display:none">'+emptyStateHTML(L('没有找到相关问题，可发邮件至 help@jianim.com 联系客服。','No matching questions. Email help@jianim.com to reach support.'))+'</div>'
       +'</div></div>'
-      +'<section class="sp-sec"><h2>'+L('客服热线','Support hotlines')+'</h2>'+hotlineTableHTML()+'</section>'
-      + docNavHTML('support')
+      +'<section class="sup-hotline"><h2>'+L('客服热线','Support hotlines')+'</h2>'+hotlineTableHTML()+'</section></div>'
+      +'<div class="sup-foot">'+escT(L('Copyright © 2024 - 2026 JianXin. All Rights Reserved.','Copyright © 2024 - 2026 JianXin. All Rights Reserved.'))+'</div>'
       +'<div class="sup-float"><button type="button" data-action="home">'+L('返回首页','Back to home')+'</button>'
       +'<a href="mailto:help@jianim.com">'+L('意见反馈','Feedback')+'</a>'
       +'<button type="button" data-action="demo" data-demo="consult">'+L('在线咨询','Live chat')+'</button></div>';
