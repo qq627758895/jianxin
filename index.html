@@ -1771,8 +1771,8 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .log-group{border:0;background:none;width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:50px;font-size:15px;font-weight:700;color:#333;font-family:inherit;cursor:pointer}
 .log-group .arr{color:#999;font-size:13px;transition:transform .15s}
 .log-group.closed .arr{transform:rotate(-90deg)}
-.log-rec{display:block;width:100%;text-align:left;background:none;border:0;padding:0 24px 0 70px;height:46px;font-size:14px;font-family:inherit;color:#333;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.log-rec small{color:#999;margin-left:6px;font-size:12.5px}
+.log-rec{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 24px 7px 70px;min-height:46px;font-size:14px;line-height:1.5;font-family:inherit;color:#333;cursor:pointer;white-space:normal}
+.log-rec small{display:block;color:#999;font-size:12.5px}
 .log-rec:hover{color:#07c160}
 .log-rec.on{color:#07c160;font-weight:700}
 .log-rec.on small{color:#07c160}
@@ -1783,7 +1783,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .log-detail h1{margin:0;font-size:30px;font-weight:700;color:#000;line-height:1.35}
 .log-meta{margin:14px 0 0;font-size:14px;color:#999;line-height:1.7}
 .log-dl{margin:14px 0 0;font-size:15px}
-.log-dl a{color:#2aae67;text-decoration:none}
+.log-dl a{color:#1890ff;text-decoration:none}
 .log-dl a:hover{text-decoration:underline}
 .log-detail h3{margin:32px 0 12px;font-size:17px;font-weight:700;color:#000}
 .log-detail ul{margin:0;padding-left:22px;font-size:15px;line-height:35px;color:#000}
@@ -5061,7 +5061,7 @@ function buildChangelogPage(){
         var hasSel=items.some(function(o){ return o.log===sel; });
         var list=items.length
           ? '<div class="log-recs">'+items.map(function(o){
-              return '<button type="button" class="log-rec'+(o.log===sel?' on':'')+'" data-action="log-ver" data-idx="'+o.i+'">'+escT(o.log.v)+'<small>'+escT(o.log.date)+'</small></button>';
+              return '<button type="button" class="log-rec'+(o.log===sel?' on':'')+'" data-action="log-ver" data-idx="'+o.i+'">'+escT(o.log.v)+' <small>'+escT(o.log.date)+'</small></button>';
             }).join('')+'</div>'
           : '<div class="log-recs"><p class="log-recs-empty">'+L('暂无版本记录','No releases recorded yet')+'</p></div>';
         return '<button type="button" class="log-group'+(hasSel?'':' closed')+'" data-action="log-group">'+escT(L(c[1], c[1]))+'<span class="arr">▾</span></button>'+list;
