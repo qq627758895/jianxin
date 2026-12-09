@@ -842,6 +842,62 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .subpage.emoji-page .emoji-foot button{background:none;border:0;padding:0 2px;font-size:14px;color:#999;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:visible}
 .subpage.emoji-page .emoji-foot button:hover{color:#07c160;text-decoration:underline}
 .subpage.emoji-page .emoji-foot .sep{color:#ccc;margin:0 8px}
+/* ===== 产品 7 搜一搜开放平台：绿 Hero + 两栏分区 + 案例卡行（2026-12-09 实拍） ===== */
+.subpage.search-page{background:#fff}
+.subpage.search-page .sp-main{padding:0;background:#fff}
+.subpage.search-page .sp-foot{display:none}
+.search-hero{position:relative;background:#07c160;overflow:hidden;min-height:713px}
+.search-top{height:110px}
+.search-top-in{width:996px;margin:0 auto;height:110px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.search-logo{width:34px;height:34px;flex:none}
+.search-logo-t{font-size:18px;font-weight:700;color:#fff;white-space:nowrap}
+.search-top-links{margin-left:auto;display:flex;align-items:center;gap:90px}
+.search-top-links button{background:none;border:0;padding:0 0 15px;font-size:16px;color:#fff;font-family:inherit;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.search-top-links button.on{border-bottom-color:#fff}
+.search-top-links button:hover{opacity:.85}
+.search-hero-in{width:996px;margin:0 auto;padding:174px 0 0;position:relative;z-index:1}
+.search-hero-title{font-size:48px;line-height:72px;font-weight:700;color:#fff;margin:0}
+.search-hero-sub{font-size:16px;line-height:1.5;color:#fff;margin:4px 0 0}
+.search-hero-star{position:absolute;right:-26px;top:-103px;width:1080px;height:1080px;z-index:0}
+.search-sec{padding:77px 0 69px}
+.search-sec.grey{background:#f2f2f2}
+.search-sec-in{width:996px;margin:0 auto}
+.search-cols{display:flex;justify-content:center;align-items:flex-start;gap:100px}
+.search-phone{flex:none;width:300px}
+.search-phone img{width:300px;height:auto;display:block}
+.search-phone-b{flex:none;width:275px;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.14);padding:19px 0}
+.search-phone-b img{width:275px;height:auto;display:block}
+.search-text{flex:none;max-width:320px}
+.search-cols-a .search-text{padding-top:103px}
+.search-cols-b .search-text{padding-top:197px}
+.search-cols-c .search-text{padding-top:120px}
+.search-text h2{font-size:40px;line-height:1.2;color:#333;margin:0}
+.search-tabs{display:flex;gap:24px;margin-top:18px}
+.search-tabs span{font-size:16px;color:#666;padding-bottom:6px;cursor:default;white-space:nowrap}
+.search-tabs span.on{color:#333;border-bottom:2px solid #07c160}
+.search-desc{margin-top:24px}
+.search-desc p{font-size:16px;line-height:1.5;color:#666;margin:0 0 4px}
+.search-open{display:block;width:185px;height:40px;margin-top:40px;background:#07c160;color:#fff;border:0;border-radius:4px;font-size:16px;font-family:inherit;cursor:pointer}
+.search-open:hover{background:#06ad56}
+.search-cases{text-align:center}
+.search-sec-a .search-cases{margin-top:129px}
+.search-sec-b .search-cases{margin-top:140px}
+.search-sec-c .search-cases{margin-top:125px}
+.search-cases-prompt{font-size:16px;line-height:1;color:#333;margin:0}
+.search-case-row{display:flex;justify-content:center;gap:13px;margin-top:24px}
+.search-case{width:156px;height:190px;border-radius:8px;background:#f7f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;border:0;padding:0;font-family:inherit}
+.search-case.grey{background:#fff}
+.search-case-dot{width:34px;height:34px;border-radius:50%;border:1px dashed #ccc;flex:none}
+.search-case-t{font-size:14px;color:#999}
+.search-foot{background:#f2f2f2;padding:100px 0 80px;position:relative}
+.search-foot-in{width:996px;margin:0 auto;position:relative;display:flex;justify-content:space-between;align-items:flex-start}
+.search-foot-qr{text-align:center;flex:none}
+.search-foot-qr img{width:102px;height:102px;display:block;margin:0 auto}
+.search-foot-qr-t{font-size:14px;color:#333;margin-top:16px}
+.search-foot-cols{display:flex;gap:60px}
+.search-foot-col .lb{font-size:14px;color:#999}
+.search-foot-col .vl{font-size:16px;color:#333;margin-top:8px}
+.search-foot-copy{position:absolute;right:0;bottom:0;font-size:13px;color:#999}
 .acct-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .acct-links button,.acct-links a{background:none;border:0;padding:0;color:#07a854;font-size:13.5px;font-weight:600;font-family:inherit}
 .acct-links button:hover,.acct-links a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -2038,7 +2094,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2074,7 +2130,7 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2136,6 +2192,7 @@ function syncShellText(){
   var _isChan = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===3);
   var _isShop = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===5);
   var _isEmoji = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===6);
+  var _isSearch = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===7);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2143,6 +2200,7 @@ function syncShellText(){
   $('subpage').classList.toggle('chan-page', _isChan);
   $('subpage').classList.toggle('shop-page', _isShop);
   $('subpage').classList.toggle('emoji-page', _isEmoji);
+  $('subpage').classList.toggle('search-page', _isSearch);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3099,38 +3157,63 @@ function buildStickerPage(p){
 /* ---- 7 搜一搜开放平台：独立内容首页（2026-12-03 实拍）：顶栏 + hero + 服务搜索/品牌展示/内容形态 3 区块 + 页脚 ---- */
 function buildSearchPage(p){
   var PG=p.page||{};
-  /* 案例品牌为腾讯合作案例，不作简信案例上架，留待配置；客服电话/邮箱待配置，不发布腾讯号码。
-     页签为静态展示（无对应内容可切换）；开通按钮开诚实未开放弹窗。无死按钮。 */
+  /* 案例品牌为腾讯合作案例，不作简信案例上架，卡片留待配置空状态（点击开诚实弹窗）；客服电话/邮箱待配置，不发布腾讯号码。
+     页签为静态展示（无对应内容可切换）；开通按钮开诚实未开放弹窗。无死按钮。
+     官方按钮位置注：服务搜索区开通按钮实测 x 偏左疑为量测误差，按另两区“按钮在文字栏下”的规律置于右栏。 */
   var tabs=pgArr(PG,'svcATabs');
   var t0=tabs[0]?pgT(tabs[0].label):'', t1=tabs[1]?pgT(tabs[1].label):'';
-  var html='<div class="nav-row"><span style="font-weight:700;padding:9px 12px;font-size:15px">'+escT(pgL(PG,'navLogo'))+'</span><span class="nav-spacer"></span>'
-    +'<button type="button" data-action="home">'+pgL(PG,'navHome')+'</button>'
+  var star='<svg class="search-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 61,35 97,35 68,56 79,90 50,70 21,90 32,56 3,35 39,35" fill="#fff"/></svg>';
+  var heroStar='<svg class="search-hero-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 61,35 97,35 68,56 79,90 50,70 21,90 32,56 3,35 39,35" fill="#06b75b"/></svg>';
+  var ht=escT(pgL(PG,'heroTitle')).replace('的好奇心','<br>的好奇心');
+  function caseRow(n, note, grey){
+    var cards='';
+    for(var i=0;i<n;i++){
+      cards+='<button type="button" class="search-case'+(grey?' grey':'')+'" data-action="demo" data-demo="entry" data-entry="'+escT(note)+'"><span class="search-case-dot"></span><span class="search-case-t">'+L('待配置','Pending')+'</span></button>';
+    }
+    return '<div class="search-cases"><p class="search-cases-prompt">'+pgL(PG,'casesPrompt')+'</p><div class="search-case-row">'+cards+'</div></div>';
+  }
+  function openBtn(title, label){
+    return '<button class="search-open" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(title)+'">'+label+'</button>';
+  }
+  function benefits(key){
+    return pgArr(PG,key).map(function(b){ return '<p>'+pgT(b.label)+'</p>'; }).join('');
+  }
+  var html='<div class="search-hero">'+heroStar
+    +'<div class="search-top"><div class="search-top-in">'+star+'<span class="search-logo-t">'+escT(pgL(PG,'navLogo'))+'</span><span class="search-top-links">'
+    +'<button type="button" class="on" data-action="home">'+pgL(PG,'navHome')+'</button>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'navNews'))+'">'+pgL(PG,'navNews')+'</button>'
-    +'<button type="button" data-route="page:support">'+pgL(PG,'navHelp')+'</button></div>'
-    +'<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<section class="sp-sec"><h2 style="margin:0 0 8px;font-size:24px">'+pgL(PG,'heroTitle')+'</h2>'
-    +'<p class="sec-lead">'+pgL(PG,'heroSub')+'</p></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'svcATitle')+'</h2><div class="feat-grid">'
-    + pgArr(PG,'svcABenefits').map(function(b){
-        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
-      }).join('')
-    +'</div>'
-    +'<div style="display:flex;gap:8px;margin:12px 0"><span style="padding:6px 14px;border-radius:16px;background:#07c160;color:#fff;font-size:14px">'+escT(t0)+'</span><span style="padding:6px 14px;border-radius:16px;background:#f0f2f5;color:#333;font-size:14px">'+escT(t1)+'</span></div>'
-    +'<p class="sec-note">'+pgL(PG,'svcACasesNote')+'</p>'
-    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcATitle'))+'">'+pgL(PG,'svcAOpen')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'svcBTitle')+'</h2><div class="feat-grid">'
-    + pgArr(PG,'svcBBenefits').map(function(b){
-        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
-      }).join('')
-    +'</div><p class="sec-note">'+pgL(PG,'svcBCasesNote')+'</p>'
-    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcBTitle'))+'">'+pgL(PG,'svcBOpen')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'svcCTitle')+'</h2><div class="feat-grid">'
-    + pgArr(PG,'svcCBenefits').map(function(b){
-        return '<div class="feat-cell"><b>'+pgT(b.label)+'</b></div>';
-      }).join('')
-    +'</div><p class="sec-note">'+pgL(PG,'svcCCasesNote')+'</p>'
-    +'<div style="margin-top:12px"><button class="btn btn-primary" type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgL(PG,'svcCTitle'))+'">'+pgL(PG,'svcCOpen')+'</button></div></section>'
-    +'<footer class="pay-foot"><b>'+pgL(PG,'footerTitle')+'</b><br>'+pgL(PG,'footerNote')+'</footer>';
+    +'<button type="button" data-route="page:support">'+pgL(PG,'navHelp')+'</button></span></div></div>'
+    +'<div class="search-hero-in"><h1 class="search-hero-title">'+ht+'</h1><p class="search-hero-sub">'+pgL(PG,'heroSub')+'</p></div></div>'
+    +'<section class="search-sec search-sec-a"><div class="search-sec-in"><div class="search-cols search-cols-a">'
+    +'<div class="search-phone"><img src="/search-phone-a.jpg" alt="'+escT(pgL(PG,'svcATitle'))+'"></div>'
+    +'<div class="search-text"><h2>'+pgL(PG,'svcATitle')+'</h2>'
+    +'<div class="search-tabs"><span class="on">'+escT(t0)+'</span><span>'+escT(t1)+'</span></div>'
+    +'<div class="search-desc">'+benefits('svcABenefits')+'</div>'
+    +openBtn(pgL(PG,'svcATitle'), pgL(PG,'svcAOpen'))+'</div></div>'
+    +caseRow(4, pgL(PG,'svcACasesNote'), false)
+    +'</div></section>'
+    +'<section class="search-sec grey search-sec-b"><div class="search-sec-in"><div class="search-cols search-cols-b">'
+    +'<div class="search-text"><h2>'+pgL(PG,'svcBTitle')+'</h2>'
+    +'<div class="search-desc">'+benefits('svcBBenefits')+'</div>'
+    +openBtn(pgL(PG,'svcBTitle'), pgL(PG,'svcBOpen'))+'</div>'
+    +'<div class="search-phone-b"><img src="/search-phone-b.jpg" alt="'+escT(pgL(PG,'svcBTitle'))+'"></div></div>'
+    +caseRow(5, pgL(PG,'svcBCasesNote'), true)
+    +'</div></section>'
+    +'<section class="search-sec search-sec-c"><div class="search-sec-in"><div class="search-cols search-cols-c">'
+    +'<div class="search-phone"><img src="/search-phone-c.jpg" alt="'+escT(pgL(PG,'svcCTitle'))+'"></div>'
+    +'<div class="search-text"><h2>'+pgL(PG,'svcCTitle')+'</h2>'
+    +'<div class="search-desc">'+benefits('svcCBenefits')+'</div>'
+    +openBtn(pgL(PG,'svcCTitle'), pgL(PG,'svcCOpen'))+'</div></div>'
+    +caseRow(5, pgL(PG,'svcCCasesNote'), false)
+    +'</div></section>'
+    +'<footer class="search-foot"><div class="search-foot-in">'
+    +'<div class="search-foot-qr" data-login-qr>'+qrImg('search-foot-qr-img')+'<div class="search-foot-qr-t">'+pgL(PG,'footerTitle')+'</div></div>'
+    +'<div class="search-foot-cols">'
+    +'<div class="search-foot-col"><div class="lb">'+L('客服电话','Support phone')+'</div><div class="vl">'+pgL(PG,'footerPhone')+'</div></div>'
+    +'<div class="search-foot-col"><div class="lb">'+L('联系邮箱','Support email')+'</div><div class="vl">'+pgL(PG,'footerEmail')+'</div></div>'
+    +'<div class="search-foot-col"><div class="lb">'+L('服务时间','Service hours')+'</div><div class="vl">'+pgL(PG,'footerHours')+'</div></div>'
+    +'</div><div class="search-foot-copy">jianim.com &middot; Copyright &copy; 2024 - 2026 JianXin. All Rights Reserved.</div>'
+    +'</div></footer>';
   return html;
 }
 
