@@ -1756,17 +1756,38 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .proto-feats .hl{color:#07884a;font-weight:700}
 
 /* ===== 文档页：更新日志（按平台分列） ===== */
-.log-top-links{display:flex;flex-wrap:wrap;gap:4px 2px;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-top:16px}
-.log-top-links button{background:none;border:0;padding:9px 12px;font-size:14px;font-family:inherit;color:#333;border-radius:8px}
-.log-top-links button:hover{background:#f4fbf7;color:#07884a}
-.log-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-.log-col{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.log-col h2{margin:0 0 6px;font-size:16.5px}
-.log-col .log-ver{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f2f2f2;padding:10px 2px;font-size:14px;font-family:inherit;color:#222}
-.log-col .log-ver:last-child{border-bottom:0}
-.log-col .log-ver:hover{color:#07884a}
-.log-col .log-ver small{color:#999;margin-left:6px;font-size:12.5px}
-.log-col .log-empty{color:#aaa;font-size:13.5px;padding:10px 2px;margin:0}
+/* ---- 更新日志（像素复刻 weixin.qq.com/updates）：54px 绿顶栏 + 305px 侧栏 + 764px 正文列 ---- */
+.subpage.log-page{background:#fff}
+.subpage.log-page .sp-main{padding:0;background:#fff}
+.subpage.log-page .sp-foot{border-top:1px solid #ececec}
+.log-topbar{position:sticky;top:0;z-index:20;background:#2aae67;height:54px;display:flex;align-items:center}
+.log-top-in{width:100%;display:flex;align-items:center;gap:28px;padding:0 32px}
+.log-top-links{display:flex;align-items:center;gap:28px;flex:1;min-width:0;overflow:hidden}
+.log-top-links button{border:0;background:none;color:#fff;font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
+.log-top-links button:hover{opacity:.85}
+.log-layout{display:flex;align-items:stretch;min-height:calc(100vh - 54px)}
+.log-side{width:305px;flex:none;background:#f7f7f7;overflow-y:auto;max-height:calc(100vh - 54px);position:sticky;top:54px;padding:26px 0 40px}
+.log-side-t{margin:0 0 10px;padding:0 24px;font-size:15px;font-weight:700;color:#333}
+.log-group{border:0;background:none;width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:50px;font-size:15px;font-weight:700;color:#333;font-family:inherit;cursor:pointer}
+.log-group .arr{color:#999;font-size:13px;transition:transform .15s}
+.log-group.closed .arr{transform:rotate(-90deg)}
+.log-rec{display:block;width:100%;text-align:left;background:none;border:0;padding:0 24px 0 70px;height:46px;font-size:14px;font-family:inherit;color:#333;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-rec small{color:#999;margin-left:6px;font-size:12.5px}
+.log-rec:hover{color:#07c160}
+.log-rec.on{color:#07c160;font-weight:700}
+.log-rec.on small{color:#07c160}
+.log-group.closed + .log-recs{display:none}
+.log-recs-empty{margin:0;padding:8px 24px 8px 70px;font-size:13.5px;color:#aaa}
+.log-main{flex:1;min-width:0;padding:60px 40px 40px}
+.log-detail{max-width:764px;margin:0 auto}
+.log-detail h1{margin:0;font-size:30px;font-weight:700;color:#000;line-height:1.35}
+.log-meta{margin:14px 0 0;font-size:14px;color:#999;line-height:1.7}
+.log-dl{margin:14px 0 0;font-size:15px}
+.log-dl a{color:#2aae67;text-decoration:none}
+.log-dl a:hover{text-decoration:underline}
+.log-detail h3{margin:32px 0 12px;font-size:17px;font-weight:700;color:#000}
+.log-detail ul{margin:0;padding-left:22px;font-size:15px;line-height:35px;color:#000}
+.log-empty-main{color:#999;font-size:15px;line-height:1.8}
 
 /* ===== 文档页：安全中心（操作入口） ===== */
 .sec-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -1816,7 +1837,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .sup-body{flex-direction:column}
   .sup-cats{position:static;width:100%;display:flex;flex-wrap:wrap;gap:6px}
   .sup-cats button{width:auto}
-  .log-cols{grid-template-columns:1fr}
+  .log-layout{flex-direction:column}
+  .log-side{width:100%;max-height:none;position:static;padding:16px 0}
+  .log-main{padding:24px 16px 32px}
+  .log-top-links{display:none}
   .chan-dark,.mp-hero,.shop-mint,.work-hero,.iot-hero,.doc-page-bg,.kb-page{margin-left:-12px;margin-right:-12px}
   .open-caro-col{padding:0 4px}
   .caro-slide h2{font-size:20px}
@@ -2681,7 +2705,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2718,7 +2742,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page','sec-page','log-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2826,6 +2850,7 @@ function syncShellText(){
   var _isHelp = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===19);
   var _isProto = !!(currentRoute && currentRoute.type==='page' && (currentRoute.key==='terms' || currentRoute.key==='rules' || currentRoute.key==='privacy'));
   var _isSec = !!(currentRoute && currentRoute.type==='page' && currentRoute.key==='security');
+  var _isLog = !!(currentRoute && currentRoute.type==='page' && currentRoute.key==='changelog');
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2848,6 +2873,7 @@ function syncShellText(){
   $('subpage').classList.toggle('help-page', _isHelp);
   $('subpage').classList.toggle('proto-page', _isProto);
   $('subpage').classList.toggle('sec-page', _isSec);
+  $('subpage').classList.toggle('log-page', _isLog);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -5005,6 +5031,19 @@ function buildPrivacyPage(){
 
 /* ---- 更新日志：顶部链接行 + 标题「日志」+ 按平台分列版本历史（仅版本号（日期），无更新要点） ----
    全部版本/日期只取 API 的 LOGS；当前 API 只有 1 条，其余平台列显示空态。 */
+var logSel=0;
+function logDetailHTML(log){
+  if(!log) return '<p class="log-empty-main">'+L('暂无版本记录','No releases recorded yet')+'</p>';
+  var routeKey=(log.plat==='harmony-pc')?'harmony':(log.plat==='web'?'web':log.plat);
+  var notes=isEn()?log.en:log.zh;
+  return '<h1>'+escT(log.v)+'</h1>'
+    +'<p class="log-meta">'+L('更新日期：','Updated: ')+escT(log.date)+'</p>'
+    +'<p class="log-dl"><a href="javascript:void(0)" data-route="download:'+routeKey+'">'+L('前往下载页','Go to download page')+' →</a></p>'
+    +'<h3>'+L('更新要点','What’s new')+'</h3>'
+    +(notes && notes.length
+      ? '<ul>'+notes.map(function(n){ return '<li>'+escT(n)+'</li>'; }).join('')+'</ul>'
+      : '<p class="log-empty-main">'+L('暂无更新说明','No release notes yet')+'</p>');
+}
 function buildChangelogPage(){
   var cols=[
     ['android','Android'],['ios','iOS'],['harmony','HarmonyOS'],['harmony-pc','HarmonyOS（电脑）'],
@@ -5014,26 +5053,32 @@ function buildChangelogPage(){
     if(log.plat==='web') return 'other';
     return log.plat;
   }
-  var html='<div class="log-top-links">'
-    +'<button type="button" data-route="product:15">'+L('开放平台','Open Platform')+'</button>'
-    +'<button type="button" data-route="product:0">'+L('简信支付','JianXin Pay')+'</button>'
-    +'<button type="button" data-route="product:17">'+L('简信广告','JianXin Ads')+'</button>'
-    +'<button type="button" data-route="product:12">'+L('企业简信','JianXin for Work')+'</button>'
-    +'<button type="button" data-route="product:6">'+L('表情开放平台','Sticker Platform')+'</button></div>'
-    +'<div class="page-title"><h1>'+L('日志','Release notes')+'</h1><p>'+L('简信各平台版本的更新记录，点任意版本可前往对应下载页。','Release history for every platform. Tap a version to open its download page.')+'</p></div>'
-    +'<div class="log-cols">'
+  if(logSel>=LOGS.length) logSel=0;
+  var sel=LOGS[logSel]||null;
+  var sideHTML='<div class="log-side"><p class="log-side-t">'+L('更新日志','Release notes')+'</p>'
     + cols.map(function(c){
-        var items=LOGS.filter(function(log){ return colKey(log)===c[0]; });
-        var routeKey=c[0]==='harmony-pc'?'harmony':(c[0]==='other'?'web':c[0]);
+        var items=LOGS.map(function(log,i){ return {log:log, i:i}; }).filter(function(o){ return colKey(o.log)===c[0]; });
+        var hasSel=items.some(function(o){ return o.log===sel; });
         var list=items.length
-          ? items.map(function(log){
-              return '<button type="button" class="log-ver" data-route="download:'+routeKey+'">'+escT(log.v)+'<small>'+escT(log.date)+'</small></button>';
-            }).join('')
-          : '<p class="log-empty">'+L('暂无版本记录','No releases recorded yet')+'</p>';
-        return '<div class="log-col"><h2>'+escT(L(c[1], c[1]))+'</h2>'+list+'</div>';
+          ? '<div class="log-recs">'+items.map(function(o){
+              return '<button type="button" class="log-rec'+(o.log===sel?' on':'')+'" data-action="log-ver" data-idx="'+o.i+'">'+escT(o.log.v)+'<small>'+escT(o.log.date)+'</small></button>';
+            }).join('')+'</div>'
+          : '<div class="log-recs"><p class="log-recs-empty">'+L('暂无版本记录','No releases recorded yet')+'</p></div>';
+        return '<button type="button" class="log-group'+(hasSel?'':' closed')+'" data-action="log-group">'+escT(L(c[1], c[1]))+'<span class="arr">▾</span></button>'+list;
       }).join('')
     +'</div>';
-  return html;
+  return '<div class="log-topbar"><div class="log-top-in">'
+    +'<span class="proto-logo">'+PROTO_BUBBLE_SVG+'</span>'
+    +'<nav class="log-top-links">'
+    +'<button type="button" data-route="product:1">'+escT(L('公众号','Official Accounts'))+'</button>'
+    +'<button type="button" data-route="product:15">'+escT(L('开放平台','Open Platform'))+'</button>'
+    +'<button type="button" data-route="product:0">'+escT(L('简信支付','JianXin Pay'))+'</button>'
+    +'<button type="button" data-route="product:17">'+escT(L('简信广告','JianXin Ads'))+'</button>'
+    +'<button type="button" data-route="product:12">'+escT(L('企业简信','JianXin for Work'))+'</button>'
+    +'<button type="button" data-route="product:6">'+escT(L('表情开放平台','Sticker Platform'))+'</button>'
+    +'</nav></div></div>'
+    +'<div class="log-layout">'+sideHTML
+    +'<div class="log-main"><div class="log-detail" id="logDetail">'+logDetailHTML(sel)+'</div></div></div>';
 }
 
 
@@ -5166,6 +5211,18 @@ document.addEventListener('click', function(e){
             nav.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
             t.classList.add('on');
           }
+          return;
+        }
+        if(act==='log-ver'){
+          var idx=parseInt(t.getAttribute('data-idx')||'0',10);
+          if(!isNaN(idx) && LOGS[idx]){ logSel=idx; }
+          var d=$('logDetail');
+          if(d) d.innerHTML=logDetailHTML(LOGS[logSel]||null);
+          document.querySelectorAll('.log-rec').forEach(function(b){ b.classList.toggle('on', parseInt(b.getAttribute('data-idx')||'-1',10)===logSel); });
+          return;
+        }
+        if(act==='log-group'){
+          t.classList.toggle('closed');
           return;
         }
         if(act==='sup-cat'){
