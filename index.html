@@ -1056,6 +1056,27 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .work-foot-links button{border:0;background:none;padding:0;font-size:14px;color:#666;cursor:pointer;font-family:inherit}
 .work-foot-links button:hover{color:#2b80ff}
 .work-foot-links .sep{color:#ccc;margin:0 10px}
+/* ---- 13 简信学堂（2026-12-10 像素复刻，官方登录页） ---- */
+.subpage.academy-page{background:#fff}
+.subpage.academy-page .sp-main{padding:0;background:#fff}
+.subpage.academy-page .sp-foot{display:none}
+.acd-page-title{text-align:center;padding:48px 0 8px}
+.acd-page-title h1{margin:0;font-size:32px;color:#222;font-weight:700}
+.acd-page-title p{margin:12px 0 0;font-size:16px;color:#666}
+.acd-login-card{width:600px;max-width:100%;margin:32px auto 0;background:#fff;border:1px solid #eee;border-radius:8px;padding:32px 24px 28px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.acd-login-card h2{margin:0 0 24px;font-size:20px;color:#222;font-weight:600}
+.acd-qr-frame{width:284px;height:284px;margin:0 auto;border:1px solid #e2e2e2;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;background:#fff}
+.acd-qr-img{width:244px;height:244px}
+.acd-qr-frame.locked .acd-qr-img{opacity:.18;filter:grayscale(1)}
+.acd-qr-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#666;background:rgba(255,255,255,.9);padding:6px 12px;border-radius:6px;display:none;white-space:nowrap}
+.acd-qr-frame.locked .acd-qr-lock{display:block}
+.acd-qr-sub{margin:16px 0 20px;font-size:14px;color:#666}
+.acd-agree{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#666;cursor:pointer}
+.acd-agree input{width:16px;height:16px;accent-color:#07c160;flex:0 0 auto}
+.acd-agree .link-btn{color:#07c160;padding:0;font-size:14px}
+.acd-login-desc{text-align:center;margin:24px auto 0;max-width:640px;font-size:14px;color:#999;line-height:1.7}
+.acd-sec{margin-top:40px;background:#fff;border:1px solid #eee;border-radius:12px;padding:28px 24px}
+.acd-sec h2{margin:0 0 20px;font-size:20px;color:#222}
 .work-foot-bottom p{margin:12px 0 0;font-size:13px;color:#999}
 .dlg-col{width:1230px;max-width:calc(100% - 40px);margin:0 auto}
 .dlg-hero{position:relative;background:#07c160;padding:0 0 110px;overflow:hidden}
@@ -2427,7 +2448,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2464,7 +2485,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2563,6 +2584,7 @@ function syncShellText(){
   var _isCommunity = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===10);
   var _isMarket = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===11);
   var _isWork = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===12);
+  var _isAcademy = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===13);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2576,6 +2598,7 @@ function syncShellText(){
   $('subpage').classList.toggle('community-page', _isCommunity);
   $('subpage').classList.toggle('market-page', _isMarket);
   $('subpage').classList.toggle('work-page', _isWork);
+  $('subpage').classList.toggle('academy-page', _isAcademy);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -4019,22 +4042,47 @@ function buildWorkPage(p){
 /* ---- 13 简信学堂：登录后可见的视频课体系（目录 + 登录入口，无课程标题数据） ---- */
 function buildAcademyPage(p){
   var PG=p.page||{};
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<div class="comm-login"><div class="comm-login-t"><h2>'+pgL(PG,'loginTitle')+'</h2>'
-    +'<p>'+pgL(PG,'loginDesc')+'</p>'
-    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+pgL(PG,'agreeNote')+'</span></label></div>'
-    +'<button class="btn btn-primary" type="button" data-action="demo-comm-login">'+pgL(PG,'loginCta')+'</button></div>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'catsTitle')+'</h2>'
+  var proto=L('社区交流专区服务协议','community discussion service agreement');
+  var agreeTxt=pgL(PG,'agreeNote');
+  var agreeHtml=escT(agreeTxt);
+  if(agreeTxt && agreeTxt.indexOf(proto)>=0){
+    var parts=agreeTxt.split(proto);
+    agreeHtml=escT(parts[0])+'<button type="button" class="link-btn comm-proto" data-action="demo" data-demo="guide" data-guide="'+escT(proto)+'">'+escT(proto)+'</button>'+escT(parts.slice(1).join(proto));
+  }
+  var footLinks=pgArr(PG,'footerLinks');
+  var html='<div class="comm-topbar"><div class="comm-col">'
+    +'<span class="comm-logo"><span class="comm-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
+    +'<span class="comm-nav-spacer"></span>'
+    +'<button type="button" data-route="product:10">'+escT(L('交流专区','Discussion'))+'</button>'
+    +'<button type="button" data-route="product:11">'+escT(L('服务市场','Service market'))+'</button>'
+    +'<button type="button" data-route="product:15">'+escT(L('开发者平台','Developer platform'))+'</button>'
+    +'<button type="button" class="on">'+escT(L('学堂','Academy'))+'</button>'
+    +'<button type="button" data-route="product:18">'+escT(L('文档','Docs'))+'</button>'
+    +'<button type="button" class="comm-login-link" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
+    +'</div></div>'
+    +'<div class="comm-body"><div class="comm-col">'
+    +'<div class="acd-page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
+    +'<div class="acd-login-card"><h2>'+pgL(PG,'loginTitle')+'</h2>'
+    +'<div class="acd-qr-frame locked" id="acdQrFrame">'+qrImg('acd-qr-img')+'<span class="acd-qr-lock">'+escT(L('请先阅读并同意服务协议','Please read and agree to the service agreement first'))+'</span></div>'
+    +'<p class="acd-qr-sub">'+escT(L('请使用手机简信扫一扫登录','Open JianXin on your phone and scan to sign in'))+'</p>'
+    +'<label class="acd-agree"><input type="checkbox" id="acdAgree"><span>'+agreeHtml+'</span></label></div>'
+    +'<p class="acd-login-desc">'+pgL(PG,'loginDesc')+'</p>'
+    +'<section class="acd-sec"><h2>'+pgL(PG,'catsTitle')+'</h2>'
     + pgArr(PG,'cats').map(function(c){
         return '<div class="watch-fn"><h3>'+pgT(c.title)+'</h3><p>'+pgT(c.desc)+'</p>'
           +'<button class="link-btn" type="button" data-action="demo" data-demo="course">'+pgL(PG,'courseCta')+'</button></div>';
       }).join('')
     + emptyStateHTML(pgL(PG,'catsEmpty'))
     +'</section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'learnTitle')+'</h2><div class="feat-grid">'+prodFeatCells(13)+'</div></section>';
+    +'<section class="acd-sec"><h2>'+pgL(PG,'learnTitle')+'</h2><div class="feat-grid">'+prodFeatCells(13)+'</div></section>'
+    +'<footer class="comm-foot"><div class="comm-foot-links">'
+    + footLinks.map(function(lk,i){
+        return (i>0?'<span class="sep">|</span>':'')+'<button type="button" data-route="'+(lk.route||'')+'">'+pgT(lk.label)+'</button>';
+      }).join('')
+    +'</div><p>'+pgL(PG,'footerCopy')+'</p></footer>'
+    +'</div></div>';
   return html;
 }
-
 /* ---- 14 官方设计资源：黑顶栏 + 左栏 + 品牌资源墙 + 规范 PDF + 设计系统色值 ---- */
 function buildDesignPage(p){
   var PG=p.page||{};
@@ -4791,6 +4839,13 @@ document.addEventListener('click', function(e){
   }
 });
 /* 弹窗背景点击关闭（点中弹窗本体不关闭） */
+document.addEventListener('change', function(e){
+  var t=e.target;
+  if(t && t.id==='acdAgree'){
+    var fr=$('acdQrFrame');
+    if(fr) fr.classList.toggle('locked', !t.checked);
+  }
+});
 $('dlgOverlay').addEventListener('click', function(e){ if(e.target===$('dlgOverlay')) closeDialog(); });
 /* 里页搜索过滤：客服 FAQ / 官方文档分类 / 服务市场分类（只按已渲染内容过滤） */
 document.addEventListener('input', function(e){
