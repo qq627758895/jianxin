@@ -3163,7 +3163,7 @@ function startOpenCaro(){
     if(!n){ stopOpenCaro(); return; }
     openCaroIdx=(openCaroIdx+1)%n;
     updateCaro();
-  }, 5000);
+  }, 6000);
 }
 function stopOpenCaro(){ if(openCaroTimer){ clearInterval(openCaroTimer); openCaroTimer=null; } }
 /* 客服搜索过滤（supportQ）与文档搜索过滤（docSearch）：只按已渲染内容过滤，不编造条目 */
