@@ -1693,26 +1693,39 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .kb-links button:hover,.kb-links a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ===== 文档页：协议页（绿顶栏 + 右侧章节索引） ===== */
-.proto-top{background:linear-gradient(140deg,#0f9d63,#07c160);color:#fff;border-radius:0 0 18px 18px;padding:30px 22px 26px}
-.proto-top h1{margin:0;font-size:25px}
-.proto-top p{margin:10px 0 0;opacity:.92;font-size:13.5px;line-height:1.7}
-.proto-body{display:flex;gap:24px;align-items:flex-start;margin-top:16px}
-.proto-main{flex:1;min-width:0;background:#fff;border-radius:16px;padding:26px 26px 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.proto-ch{padding:4px 0 18px;border-bottom:1px solid #f2f2f2;margin-bottom:18px}
-.proto-ch:last-child{border-bottom:0;margin-bottom:0}
-.proto-ch h3{margin:0 0 10px;font-size:18px}
-.proto-ch h4{margin:16px 0 6px;font-size:15.5px}
-.proto-ch p{margin:0 0 10px;font-size:15px;line-height:1.85;color:#333}
-.proto-ch ul{margin:0 0 10px;padding-left:22px;font-size:15px;line-height:1.85;color:#333}
-.proto-ch .proto-subs{margin:0 0 10px;padding:0;list-style:none}
-.proto-ch .proto-subs li{padding:6px 0;border-bottom:1px dashed #f0f0f0;font-size:14.5px;color:#555}
+/* ---- 协议页（服务条款 / 使用规范 / 隐私保护指引，像素复刻官方协议页）：54px 绿顶栏 + 793px 正文栏 + 右侧目录 ---- */
+.subpage.proto-page{background:#fff}
+.subpage.proto-page .sp-main{padding:0;background:#fff}
+.subpage.proto-page .sp-foot{border-top:1px solid #ececec}
+.proto-topbar{position:sticky;top:0;z-index:20;background:#2aae67;height:54px;display:flex;align-items:center}
+.proto-top-in{width:100%;display:flex;align-items:center;gap:28px;padding:0 32px}
+.proto-logo{display:flex;align-items:center;flex:none}
+.proto-top-links{display:flex;align-items:center;gap:28px;flex:1;min-width:0;overflow:hidden}
+.proto-top-links button{border:0;background:none;color:#fff;font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
+.proto-top-links button:hover{opacity:.85}
+.proto-lang{display:flex;align-items:center;flex:none;color:#fff;font-size:14px}
+.proto-lang button{border:0;background:none;color:rgba(255,255,255,.75);font-size:14px;font-family:inherit;cursor:pointer;padding:4px 8px;white-space:nowrap}
+.proto-lang button.on{color:#fff;font-weight:700}
+.proto-lang span{color:rgba(255,255,255,.5)}
+.proto-body{display:flex;gap:50px;align-items:flex-start;width:1025px;margin-left:calc(50% - 404px);padding:105px 0 60px}
+.proto-main{width:793px;flex:none;min-width:0}
+.proto-title{margin:0 0 80px;font-size:30px;font-weight:700;color:#000;line-height:1.3}
+.proto-date{margin:0 0 40px;font-size:14px;line-height:26px;color:#999}
+.proto-ch{padding:0 0 8px;margin-bottom:8px}
+.proto-ch h3{margin:0 0 16px;font-size:22px;font-weight:700;color:#000;line-height:1.4}
+.proto-ch h4{margin:20px 0 8px;font-size:17px;font-weight:700;color:#000}
+.proto-ch p{margin:0 0 12px;font-size:16px;line-height:28px;color:#000;text-align:justify}
+.proto-ch ul{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:28px;color:#000;text-align:justify}
+.proto-ch .proto-subs{margin:0 0 12px;padding:0;list-style:none}
+.proto-ch .proto-subs li{padding:8px 0;border-bottom:1px dashed #f0f0f0;font-size:15px;line-height:1.7;color:#333;text-align:left}
 .proto-ch .proto-subs li:last-child{border-bottom:0}
-.proto-ch .proto-subs b{color:#191919}
-.proto-sign{margin:18px 0 0;text-align:right;color:#888;font-size:14px}
-.proto-index{width:210px;flex-shrink:0;position:sticky;top:70px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);max-height:calc(100vh - 140px);overflow-y:auto}
-.proto-index-t{margin:0 0 8px;font-size:13px;color:#999;font-weight:700;letter-spacing:.08em}
-.proto-index button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;font-size:13.5px;font-family:inherit;color:#444;border-radius:8px;line-height:1.5}
-.proto-index button:hover{background:#f4fbf7;color:#07884a}
+.proto-ch .proto-subs b{color:#000}
+.proto-sign{margin:32px 0 0;text-align:right;color:#000;font-size:17px;font-weight:700}
+.proto-index{width:182px;flex:none;position:sticky;top:155px;border-left:1px solid #f2f2f2;padding:4px 0 4px 18px;max-height:calc(100vh - 200px);overflow-y:auto}
+.proto-index-t{display:none}
+.proto-index button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 0 8px 18px;margin-left:-21px;font-size:14px;line-height:20px;font-family:inherit;color:#333;cursor:pointer}
+.proto-index button:hover{color:#07c160}
+.proto-index button.on{color:#07c160;border-left-color:#07c160;font-weight:700}
 .proto-feats{columns:2;column-gap:24px;margin:0;padding-left:20px;font-size:14px;line-height:1.9;color:#555}
 .proto-feats li{break-inside:avoid}
 .proto-feats .hl{color:#07884a;font-weight:700}
@@ -1766,11 +1779,15 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .work-stat{grid-template-columns:repeat(2,1fr)}
   .kb-hub{grid-template-columns:repeat(2,1fr)}
   .doc-grid{grid-template-columns:repeat(2,1fr)}
-  .proto-body{flex-direction:column}
-  .proto-index{position:static;width:100%;max-height:none}
+  .proto-body{flex-direction:column;width:auto;margin-left:0;padding:40px 16px 32px;gap:24px}
+  .proto-index{position:static;width:100%;max-height:none;border-left:0;padding:0}
   .proto-index .proto-index-list{display:flex;flex-wrap:wrap;gap:6px}
-  .proto-index button{width:auto}
-  .proto-main{padding:20px 16px}
+  .proto-index button{width:auto;margin-left:0;padding:8px 12px;border-left:0}
+  .proto-index button.on{border-left-color:transparent}
+  .proto-main{width:auto;padding:0}
+  .proto-title{font-size:24px;margin-bottom:32px}
+  .proto-top-links{display:none}
+  .proto-top-in{padding:0 16px;gap:16px}
   .sup-body{flex-direction:column}
   .sup-cats{position:static;width:100%;display:flex;flex-wrap:wrap;gap:6px}
   .sup-cats button{width:auto}
@@ -2639,7 +2656,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2676,7 +2693,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page','proto-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2782,6 +2799,7 @@ function syncShellText(){
   var _isAds = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===17);
   var _isDoc = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===18);
   var _isHelp = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===19);
+  var _isProto = !!(currentRoute && currentRoute.type==='page' && (currentRoute.key==='terms' || currentRoute.key==='rules' || currentRoute.key==='privacy'));
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2802,6 +2820,7 @@ function syncShellText(){
   $('subpage').classList.toggle('ad-page', _isAds);
   $('subpage').classList.toggle('doc-page', _isDoc);
   $('subpage').classList.toggle('help-page', _isHelp);
+  $('subpage').classList.toggle('proto-page', _isProto);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3282,12 +3301,15 @@ function splitBodyByH4(bodyHTML){
   return secs;
 }
 /* 协议页渲染器：绿顶栏 + 右侧章节索引 + 章节正文（未覆盖的章只留标题 + 维护提示，不编造条款） */
+var PROTO_BUBBLE_SVG='<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M15 1C7.3 1 1 6.2 1 12.6c0 3.5 1.9 6.6 4.9 8.6L5 24l5.2-2.4c1.5.4 3.1.6 4.8.6 7.7 0 14-5.2 14-11.6S22.7 1 15 1z" fill="#fff"/><circle cx="10" cy="12" r="1.8" fill="#2aae67"/><circle cx="15" cy="12" r="1.8" fill="#2aae67"/><circle cx="20" cy="12" r="1.8" fill="#2aae67"/></svg>';
 function protoRenderHTML(opts){
   var chaps=opts.chapters;
   var idxHTML='<aside class="proto-index"><p class="proto-index-t">'+L('目录','Contents')+'</p><div class="proto-index-list">'
-    + chaps.map(function(c){ return '<button type="button" data-action="scroll-sec" data-target="'+c.id+'">'+escT(L(c.zh, c.en))+'</button>'; }).join('')
+    + chaps.map(function(c,i){ return '<button type="button" data-action="scroll-sec" data-target="'+c.id+'"'+(i===0?' class="on"':'')+'>'+escT(L(c.zh, c.en))+'</button>'; }).join('')
     +'</div></aside>';
   var mainHTML='<div class="proto-main">'
+    +'<h1 class="proto-title">'+escT(opts.title)+'</h1>'
+    +(opts.dateLine?'<p class="proto-date">'+opts.dateLine+'</p>':'')
     + chaps.map(function(c){
         var inner='';
         if(c.subs && c.subs.length){
@@ -3302,10 +3324,22 @@ function protoRenderHTML(opts){
       }).join('')
     +(opts.signoff?'<p class="proto-sign">'+opts.signoff+'</p>':'')
     +'</div>';
-  return '<div class="proto-top"><h1>'+escT(opts.title)+'</h1>'
-    +(opts.dateLine?'<p>'+opts.dateLine+'</p>':'')
-    +'</div><div class="proto-body">'+mainHTML+idxHTML+'</div>'
-    +docNavHTML(opts.navExcept);
+  return '<div class="proto-topbar"><div class="proto-top-in">'
+    +'<span class="proto-logo">'+PROTO_BUBBLE_SVG+'</span>'
+    +'<nav class="proto-top-links">'
+    +'<button type="button" data-route="product:1">'+escT(L('公众号','Official Accounts'))+'</button>'
+    +'<button type="button" data-route="product:15">'+escT(L('开放平台','Open Platform'))+'</button>'
+    +'<button type="button" data-route="product:0">'+escT(L('简信支付','JianXin Pay'))+'</button>'
+    +'<button type="button" data-route="product:17">'+escT(L('简信广告','JianXin Ads'))+'</button>'
+    +'<button type="button" data-route="product:12">'+escT(L('企业简信','JianXin for Work'))+'</button>'
+    +'<button type="button" data-route="product:6">'+escT(L('表情开放平台','Sticker Platform'))+'</button>'
+    +'</nav>'
+    +'<div class="proto-lang">'
+    +'<button type="button" data-action="set-locale" data-locale="zh"'+(locale==='zh'?' class="on"':'')+'>简体</button><span>|</span>'
+    +'<button type="button" data-action="set-locale" data-locale="tw"'+(locale==='tw'?' class="on"':'')+'>繁體</button><span>|</span>'
+    +'<button type="button" data-action="set-locale" data-locale="en"'+(locale==='en'?' class="on"':'')+'>EN</button>'
+    +'</div></div></div>'
+    +'<div class="proto-body">'+mainHTML+idxHTML+'</div>';
 }
 /* 开放平台轮播（7 卡）：上一张 / 下一张 / 圆点 + 键盘左右键 */
 var openCaroIdx=0;
@@ -4882,8 +4916,8 @@ function buildRulesPage(){
   ];
   return protoRenderHTML({
     title:L(p.title, p.enTitle),
-    dateLine:L('更新日期：2026 年 10 月 15 日 · 生效日期：2026 年 10 月 15 日','Updated: Oct 15, 2026 · Effective: Oct 15, 2026'),
-    navExcept:'rules', signoff:'', chapters:chaps
+    dateLine:L('更新日期：2026 年 10 月 15 日<br>生效日期：2026 年 10 月 15 日','Updated: Oct 15, 2026<br>Effective: Oct 15, 2026'),
+    navExcept:'rules', signoff:L('简信运营方 · jianim.com','JianXin operator · jianim.com'), chapters:chaps
   });
 }
 
@@ -4922,8 +4956,8 @@ function buildPrivacyPage(){
   });
   return protoRenderHTML({
     title:L(p.title, p.enTitle),
-    dateLine:L('更新日期：2026 年 08 月 17 日 · 生效日期：2026 年 08 月 17 日','Updated: Aug 17, 2026 · Effective: Aug 17, 2026'),
-    navExcept:'privacy', signoff:'', chapters:chaps
+    dateLine:L('更新日期：2026 年 08 月 17 日<br>生效日期：2026 年 08 月 17 日','Updated: Aug 17, 2026<br>Effective: Aug 17, 2026'),
+    navExcept:'privacy', signoff:L('简信运营方 · jianim.com','JianXin operator · jianim.com'), chapters:chaps
   });
 }
 
@@ -5177,6 +5211,11 @@ document.addEventListener('click', function(e){
           filterHelpQs();
           return;
         }
+        if(act==='set-locale'){
+          var lc=t.getAttribute('data-locale')||'zh';
+          setLocale(lc);
+          return;
+        }
         if(act==='toggle-lang'){
           setLocale(locale==='en' ? 'zh' : 'en');
           return;
@@ -5254,6 +5293,14 @@ for(var _nk in S2T_NODE) S2T[_nk]=S2T_NODE[_nk];
 var coverScrollBound=false;
 function coverScroll(){
   var st=$('subpage'), hero=document.getElementById('cover-stage');
+  /* 协议页右侧目录滚动跟随：取最后一个顶部已进入 200px 内的章节 */
+  var pIdx=document.querySelector('.proto-index');
+  if(pIdx){
+    var secs=document.querySelectorAll('.proto-ch');
+    var curId=secs.length?secs[0].id:'';
+    secs.forEach(function(sec){ if(sec.getBoundingClientRect().top<=200) curId=sec.id; });
+    pIdx.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-target')===curId); });
+  }
   if(hero) hero.classList.toggle('cover-scrolled', !!(st && st.scrollTop>220));
   var tb=document.querySelector('.fuwu-topbar');
   if(tb) tb.classList.toggle('scrolled', !!(st && st.scrollTop>10));
