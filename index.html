@@ -581,34 +581,34 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 
 /* ===== 简信支付首页（仿 pay.weixin.qq.com 首页结构） ===== */
-.pay-topbar{background:#000;color:#bbb;display:flex;justify-content:flex-end;align-items:center;height:36px;padding:0 16px;margin:0 -20px;font-size:13px}
-.pay-topbar button{background:none;border:0;color:#bbb;font-size:13px;font-family:inherit;padding:6px 10px;cursor:pointer}
+.pay-topbar{background:#000;color:#fff;display:flex;justify-content:flex-end;align-items:center;height:36px;padding:0 max(16px, calc(50% - 570px + 16px));margin:0 -20px;font-size:14px}
+.pay-topbar button{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:6px 10px;cursor:pointer}
 .pay-topbar button:hover{color:#fff}
 .pay-top-cur{color:#07c160;font-weight:600;padding:6px 10px}
 .pay-top-sep{width:1px;height:14px;background:#333;margin:0 4px;flex:none}
-.pay-nav{background:#fff;display:flex;align-items:center;gap:28px;padding:14px 4px;margin:0 -20px;border-bottom:1px solid #f0f0f0}
-.pay-nav-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#333;white-space:nowrap}
-.pay-nav-logo img{width:32px;height:32px;border-radius:8px}
-.pay-nav-links{display:flex;gap:4px;flex:1;min-width:0}
-.pay-nav-links button{background:none;border:0;font-size:15px;font-family:inherit;color:#333;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pay-nav{background:#fff;display:flex;align-items:center;gap:28px;padding:25px max(4px, calc(50% - 570px + 4px));margin:0 -20px;border-bottom:1px solid #f0f0f0}
+.pay-nav-logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;color:#333;white-space:nowrap}
+.pay-nav-logo img{width:40px;height:40px;border-radius:8px}
+.pay-nav-links{display:flex;gap:20px;flex:1;min-width:0}
+.pay-nav-links button{background:none;border:0;font-size:16px;font-family:inherit;color:#333;padding:8px 20px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
 .pay-nav-links button:hover{color:#07c160}
 .pay-nav-links button.on{color:#07c160;border-bottom-color:#07c160;font-weight:700}
-.pay-nav-cta{background:#07c160;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.pay-nav-cta{background:#07c160;color:#fff;border:0;border-radius:4px;padding:10px 34px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
 .pay-nav-cta:hover{background:#06ad56}
 .pay-banner{margin:0 -20px;background:linear-gradient(120deg,#f4f7f5 0%,#eaf3ee 55%,#e2efe8 100%);position:relative}
-.pay-banner-in{margin:0 auto;padding:44px 24px 86px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.pay-banner-left{flex:1;min-width:280px;padding-top:16px}
-.pay-banner-left h1{margin:0;font-size:40px;line-height:1.25;color:#191919;font-weight:800}
-.pay-banner-sub{margin:18px 0 0;font-size:17px;color:#444;line-height:1.7}
-.pay-banner-qr{margin-top:22px;width:150px;height:150px;background:#fff;border:1px solid #ececec;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.pay-banner-login{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.10);padding:22px 22px 16px;width:320px;max-width:100%;text-align:center;flex:none}
-.pay-login-t{margin:0 0 14px;font-size:17px;font-weight:700;color:#191919}
-.pay-banner-login .login-qr{width:190px;height:190px;margin:0 auto}
+.pay-banner-in{max-width:1140px;margin:0 auto;padding:44px 24px 86px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pay-banner-left{flex:1;min-width:280px;padding-top:66px}
+.pay-banner-left h1{margin:0;font-size:40px;line-height:56px;color:#333;font-weight:700}
+.pay-banner-sub{margin:18px 0 0;font-size:20px;color:#666;line-height:30px}
+.pay-banner-qr{margin-top:22px;width:128px;height:128px;background:#fff;border:1px solid #ececec;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pay-banner-login{background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.10);padding:22px 22px 16px;width:290px;max-width:100%;text-align:center;flex:none}
+.pay-login-t{margin:0 0 14px;font-size:18px;font-weight:700;color:#333}
+.pay-banner-login .login-qr{width:150px;height:150px;margin:0 auto}
 .pay-login-links{display:flex;align-items:center;justify-content:center;margin-top:14px}
 .pay-login-links button{background:none;border:0;color:#07c160;font-size:14px;font-family:inherit;padding:6px 8px;cursor:pointer;white-space:nowrap}
 .pay-login-links button:hover{text-decoration:underline}
 .pay-login-sep{width:1px;height:13px;background:#ddd;flex:none}
-.pay-ann-bar{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;gap:12px;padding:0 24px;height:50px}
+.pay-ann-bar{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;gap:12px;padding:0 max(24px, calc(50% - 570px + 24px));height:48px}
 .pay-ann-ico{display:flex;align-items:center;flex:none}
 .pay-ann-links{flex:1;display:flex;gap:26px;overflow:hidden;white-space:nowrap;min-width:0}
 .pay-ann-link{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:0;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -616,59 +616,62 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-ann-empty{color:#ddd;font-size:14px}
 .pay-ann-more{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:0;cursor:pointer;flex:none;white-space:nowrap}
 .pay-ann-more:hover{text-decoration:underline}
-.pay-sec{padding:44px 0 8px}
-.pay-sec-full{margin:0 -20px;padding:44px 0 0}
-.pay-sec-head{position:relative;margin:0 auto;padding:0 24px;text-align:center}
-.pay-sec-head h2{margin:0;font-size:28px;color:#191919;font-weight:700}
-.pay-sec-head h2::after{content:"";display:block;width:44px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
-.pay-sec-title{margin:0;text-align:center;font-size:28px;color:#191919;font-weight:700}
-.pay-sec-title::after{content:"";display:block;width:44px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
-.pay-sec-more{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:0;color:#999;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
+.pay-sec{padding:80px 0 8px;background:#fff;margin:0 -20px}
+.pay-sec-full{margin:0 -20px;padding:80px 0 0;background:#fff}
+.pay-sec-head{position:relative;max-width:1140px;margin:0 auto;padding:0 24px;text-align:center}
+.pay-sec-head h2{margin:0;font-size:30px;color:#333;font-weight:700}
+.pay-sec-head h2::after{content:"";display:block;width:40px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
+.pay-sec-title{margin:0 auto;max-width:1140px;text-align:center;font-size:30px;color:#333;font-weight:700}
+.pay-sec-title::after{content:"";display:block;width:40px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
+.pay-sec-more{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:0;color:#666;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
 .pay-sec-more:hover{color:#07c160}
-.pay-cap4{margin:30px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.pay-cap-card{background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:26px 18px 24px;text-align:center;font-family:inherit;cursor:pointer}
+.pay-cap4{max-width:1140px;margin:30px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pay-cap-card{background:#fff;border:1px solid #E8E8E8;border-radius:4px;box-shadow:none;padding:32px;text-align:center;font-family:inherit;cursor:pointer}
 .pay-cap-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.10)}
-.pay-cap-ico{width:64px;height:64px;border-radius:50%;background:#f2f2f2;color:#666;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.pay-cap-card h3{margin:0 0 10px;font-size:17px;color:#191919}
-.pay-cap-card p{margin:0;font-size:13.5px;color:#777;line-height:1.7}
+.pay-cap-ico{width:96px;height:96px;border-radius:50%;background:#f2f2f2;color:#666;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.pay-cap-ico svg{width:48px;height:48px}
+.pay-cap-card h3{margin:0 0 10px;font-size:18px;color:#333;font-weight:400}
+.pay-cap-card p{margin:0;font-size:14px;color:#666;line-height:22px}
 .pay-ind-strip{display:flex;height:490px;margin-top:30px}
 .pay-ind-col{flex:1;position:relative;overflow:hidden;cursor:pointer;transition:flex .35s ease;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;min-width:0}
-.pay-ind-col.on,.pay-ind-col:hover{flex:3}
+.pay-ind-col.on,.pay-ind-col:hover{flex:5.82}
 .pay-ind-strip:hover .pay-ind-col.on:not(:hover){flex:1}
 .pay-ind-top{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.38);padding:16px;text-align:center}
-.pay-ind-top b{font-size:19px;font-weight:700}
+.pay-ind-top b{font-size:20px;font-weight:700}
 .pay-ind-line{width:30px;height:2px;background:#fff;border-radius:1px}
 .pay-ind-panel{display:none;background:#07c160;padding:22px 24px;position:relative;z-index:1}
 .pay-ind-col.on .pay-ind-panel,.pay-ind-col:hover .pay-ind-panel{display:block}
 .pay-ind-col.on .pay-ind-top,.pay-ind-col:hover .pay-ind-top{display:none}
 .pay-ind-strip:hover .pay-ind-col.on:not(:hover) .pay-ind-panel{display:none}
 .pay-ind-strip:hover .pay-ind-col.on:not(:hover) .pay-ind-top{display:flex}
-.pay-ind-panel b{display:block;font-size:19px;margin:10px 0 8px}
-.pay-ind-panel p{margin:0;font-size:14px;line-height:1.8;color:#eafff3}
-.pay-steps{margin:30px auto 0;padding:0 24px;display:flex;align-items:stretch}
-.pay-step-card{flex:1;background:#fff;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:26px 22px;position:relative;min-width:0}
-.pay-step-num{font-size:34px;font-weight:800;color:#191919;line-height:1}
+.pay-ind-panel b{display:block;font-size:20px;margin:10px 0 8px}
+.pay-ind-panel p{margin:0;font-size:14px;line-height:24px;color:#eafff3}
+.pay-steps{max-width:1140px;margin:30px auto 0;padding:0 24px;display:flex;align-items:stretch}
+.pay-step-card{flex:1;background:#fff;border:1px solid #E8E8E8;border-radius:4px;box-shadow:none;padding:32px;position:relative;min-width:0}
+.pay-step-num{font-size:48px;font-weight:400;color:#333;line-height:1}
 .pay-step-ico{position:absolute;top:24px;right:22px;color:#999}
-.pay-step-card h3{margin:14px 0 10px;font-size:17px;color:#191919}
-.pay-step-card p{margin:0;font-size:14px;color:#777;line-height:1.8}
-.pay-step-arrow{align-self:center;font-size:28px;color:#ccc;padding:0 14px;flex:none}
+.pay-step-card h3{margin:14px 0 10px;font-size:18px;color:#333;font-weight:400}
+.pay-step-card p{margin:0;font-size:14px;color:#999;line-height:22px}
+.pay-step-arrow{align-self:center;font-size:28px;color:#ccc;padding:0 46px;flex:none}
 .pay-join-cta{text-align:center;margin:28px 0 10px}
-.pay-join-cta .btn{min-width:220px}
-.pay-footer{margin:36px -20px 0;background:#2b2b2b;color:#bbb;padding:36px 24px 24px}
-.pay-foot-cols{margin:0 auto;display:flex;gap:40px;flex-wrap:wrap}
+.pay-join-cta .btn{min-width:310px;min-height:50px;font-size:16px;border-radius:4px;background:#5BD48A}
+.pay-join-cta .btn:hover{background:#4EC27E}
+.pay-footer{margin:36px -20px 0;background:#3F4444;color:#bbb;padding:48px 24px 24px}
+.pay-foot-cols{max-width:1140px;margin:0 auto;display:flex;gap:80px;flex-wrap:wrap}
 .pay-foot-col{flex:1;min-width:130px}
-.pay-foot-col h4{margin:0 0 14px;color:#fff;font-size:15px}
-.pay-foot-col button,.pay-foot-col a{display:block;background:none;border:0;padding:0;color:#bbb;font-size:13.5px;font-family:inherit;line-height:2.3;cursor:pointer;text-align:left;text-decoration:none}
+.pay-foot-col h4{margin:0 0 14px;color:#fff;font-size:14px}
+.pay-foot-col button,.pay-foot-col a{display:block;background:none;border:0;padding:0;color:#C8C8C8;font-size:14px;font-family:inherit;line-height:2.3;cursor:pointer;text-align:left;text-decoration:none}
 .pay-foot-col button:hover,.pay-foot-col a:hover{color:#fff}
 .pay-foot-col span{display:block;font-size:13.5px;line-height:2.3;color:#999}
 .pay-foot-qr{flex:none;border-left:1px solid #444;padding-left:40px;text-align:center}
 .pay-foot-qr p{margin:0 0 12px;color:#fff;font-size:14px}
-.pay-foot-qr .login-qr{width:130px;height:130px;background:#fff}
-.pay-foot-copy{margin:26px auto 0;text-align:center;color:#888;font-size:12.5px}
+.pay-foot-qr .login-qr{width:128px;height:128px;background:#fff}
+.pay-foot-copy{max-width:1140px;margin:26px auto 0;text-align:center;color:#999;font-size:12px}
 @media (max-width:640px){
   .pay-topbar,.pay-nav,.pay-banner,.pay-sec-full,.pay-footer{margin-left:-12px;margin-right:-12px}
   .pay-nav{gap:12px;flex-wrap:wrap}
   .pay-banner-in{padding:30px 16px 78px}
+  .pay-banner-left{padding-top:16px}
   .pay-banner-left h1{font-size:30px}
   .pay-cap4{grid-template-columns:1fr 1fr}
   .pay-ind-strip{height:420px}
