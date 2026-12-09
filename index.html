@@ -696,6 +696,43 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .acct-cell .acct-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:1px}
 .acct-cell h3{margin:0 0 8px;font-size:16.5px;display:inline}
 .acct-cell p{margin:8px 0 12px;font-size:14px;color:#555;line-height:1.7}
+/* ---- /mp/ 公众号像素复刻：官方 mp.weixin.qq.com，内容列 955px ---- */
+.subpage.mp-page{background:#fff}
+.subpage.mp-page .sp-main{padding:0 0 30px;background:#fff}
+.subpage.mp-page .sp-sec{max-width:955px;margin-left:auto;margin-right:auto}
+.subpage.mp-page .sp-foot{display:none}
+.mp-top{border-top:4px solid #07c160;background:#fff}
+.mp-top-in{max-width:955px;margin:0 auto;height:81px;display:flex;align-items:center;justify-content:space-between}
+.mp-top-logo{display:flex;align-items:center;gap:10px}
+.mp-top-logo .mp-logo-mark{width:38px;height:38px;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.mp-top-logo span{font-size:26px;color:#333}
+.mp-top-reg{background:#07c160;color:#fff;border:0;border-radius:4px;height:35px;padding:0 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.mp-hero2{background:url(/mp-hero-bg.png) center/cover no-repeat;height:351px}
+.mp-hero2-in{max-width:955px;margin:0 auto;height:351px;display:flex;align-items:center;justify-content:flex-end}
+.mp-login2{background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.12);width:348px;box-sizing:border-box;padding:14px 20px 12px;text-align:center}
+.mp-login2-t{margin:0 0 10px;font-size:13px;color:#666;line-height:1.5}
+.mp-login2-qr{width:130px;height:130px;margin:0 auto}
+.mp-login2-qr img{width:130px!important;height:130px!important}
+.mp-login2-scan{margin:10px 0 8px;font-size:14px;color:#666}
+.mp-login2 .link-btn{color:#07c160;font-size:14px}
+.mp-ann{max-width:955px;margin:38px auto 0;height:40px;border:1px solid #e7e7eb;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-sizing:border-box}
+.mp-ann b{font-size:14px;color:#333;font-weight:400}
+.mp-ann button{background:none;border:0;color:#999;font-size:14px;cursor:pointer;padding:0;font-family:inherit}
+.mp-acct-t{max-width:955px;margin:24px auto 14px;font-size:20px;color:#333;font-weight:400}
+.mp-acct3{max-width:955px;margin:0 auto;display:flex;gap:18px}
+.mp-acct3 .acct-cell{flex:1;min-width:0;border:1px solid #e7e7eb;border-radius:4px;background:#fff;padding:28px 18px 20px;text-align:center;min-height:325px;box-sizing:border-box}
+.mp-acct3 .acct-ic{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700}
+.mp-acct3 h3{margin:0 0 10px;font-size:16px;display:block}
+.mp-acct3 p{margin:0 0 14px;font-size:14px;color:#999;line-height:1.7;text-align:center}
+.mp-acct3 .acct-links{justify-content:center;flex-wrap:wrap;gap:0}
+.mp-acct3 .acct-links button{color:#576b95;font-size:14px;font-weight:400}
+.mp-acct3 .acct-sep{color:#ccc;font-size:14px;margin:0 6px}
+.mp-work{max-width:955px;margin:22px auto 0;border:1px solid #e7e7eb;background:#fff;border-radius:4px;padding:24px 28px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
+.mp-work .acct-ic{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700}
+.mp-work h3{margin:0 0 6px;font-size:16px}
+.mp-work p{margin:0;font-size:14px;color:#999;line-height:1.7}
+.subpage.mp-page .pay-foot{max-width:955px;margin:28px auto 0;border-top:1px solid #e7e7eb;font-size:12px;color:#999}
+.subpage.mp-page .pay-foot button{font-size:12px;color:#999}
 .acct-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .acct-links button,.acct-links a{background:none;border:0;padding:0;color:#07a854;font-size:13.5px;font-weight:600;font-family:inherit}
 .acct-links button:hover,.acct-links a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1892,7 +1929,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -1928,7 +1965,7 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1986,9 +2023,11 @@ function syncShellText(){
   var _isDl = !!(currentRoute && currentRoute.type==='download');
   var _isFh = _isDl && currentRoute.key==='web';
   var _isPay = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===0);
+  var _isMp = !!(currentRoute && currentRoute.type==='product' && (parseInt(currentRoute.key,10)===1 || parseInt(currentRoute.key,10)===2));
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
+  $('subpage').classList.toggle('mp-page', _isMp);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -2702,33 +2741,38 @@ function mpFooterHTML(){
     +'<br>Copyright © 2024 - 2026 JianXin. All Rights Reserved.</footer>';
 }
 function mpHeroHTML(p, slogan, sub){
-  var name=L(p.n, p.en);
-  return '<div class="mp-hero"><h1>'+escT(name)+'</h1>'
-    +'<p class="mp-slogan">'+escT(slogan)+'</p>'
-    +(sub?'<p class="mp-sub">'+escT(sub)+'</p>':'')
-    +'</div><div class="mp-login-wrap">'
-    + demoLoginCardHTML(L('扫码登录','Scan to sign in'), L('使用手机简信扫一扫，选择公众平台账号登录','Open JianXin on your phone and scan to sign in to the Official Accounts platform'))
-    +'<div style="text-align:center;margin-top:12px"><button class="link-btn" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('还没有账号？去注册 →','No account yet? Register →')+'</button></div>'
-    +'</div>';
+  /* 官方 Hero 为星空/地球图（标语已印在图中），不渲染 HTML 标语；登录卡在 Hero 右侧 */
+  return '<div class="mp-hero2"><div class="mp-hero2-in">'
+    +'<div class="mp-login2">'
+    +'<p class="mp-login2-t">'+L('微信扫一扫，选择公众平台账号登录','Scan with WeChat to sign in to the Official Accounts platform')+'</p>'
+    +'<div class="mp-login2-qr" data-login-qr>'+qrImg('pay-qr-img pay-qr-lg')+'</div>'
+    +'<p class="mp-login2-scan">'+L('微信扫一扫','Scan with WeChat')+'</p>'
+    +'<button class="link-btn" type="button" data-action="demo-login">'+L('使用账号登录','Sign in with account')+'</button>'
+    +'</div></div></div>';
 }
 function buildMpPage(p, idx){
   var PG=p.page||{};
-  /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对 */
+  /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对；前 3 卡横排，第 4 卡为企业微信横条 */
   var acctDots=['#07c160','#576b95','#7b61ff','#267ef0'];
-  var html=mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
-    +'<section class="sp-sec"><div class="mp-same-site" style="margin-top:0;background:#f4fbf7;border-color:#d8f5e5;color:#333">'
-    +pgL(PG,'sameSiteNote')
-    +' <button type="button" data-route="product:2">'+pgL(PG,'goMini')+'</button></div></section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'annTitle')+'</h2>'
-    + emptyStateHTML(pgL(PG,'annEmpty'))
-    +'<button class="link-btn" type="button" data-route="page:changelog">'+pgL(PG,'annMore')+'</button>'
-    +'</section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'acctTitle')+'</h2><div class="acct-grid">'
-    + pgArr(PG,'acctCells').map(function(c,i){
-        return acctCellHTML(acctDots[i]||'#07c160', pgT(c.title), pgT(c.desc),
-          (c.links||[]).map(function(lk){ return {label:pgT(lk.label), route:lk.route||null}; }));
+  var cells=pgArr(PG,'acctCells');
+  var workCell=cells[3];
+  var html='<div class="mp-top"><div class="mp-top-in">'
+    +'<div class="mp-top-logo"><span class="mp-logo-mark">'+escT(L('简','J'))+'</span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
+    +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
+    + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
+    +'<div class="mp-ann"><b>'+pgL(PG,'annTitle')+'</b>'
+    +'<button type="button" data-route="page:changelog">'+escT(pgL(PG,'annMore').replace(/>>/g,'>'))+'</button></div>'
+    +'<h2 class="mp-acct-t">'+pgL(PG,'acctTitle')+'</h2><div class="mp-acct3">'
+    + cells.slice(0,3).map(function(c,i){
+        return '<div class="acct-cell"><span class="acct-ic" style="background:'+(acctDots[i]||'#07c160')+'">'+escT(pgT(c.title).charAt(0))+'</span><h3>'+escT(pgT(c.title))+'</h3><p>'+escT(pgT(c.desc))+'</p><div class="acct-links">'
+          + (c.links||[]).map(function(lk){
+              return lk.route ? '<button type="button" data-route="'+lk.route+'">'+escT(pgT(lk.label))+'</button>'
+                : '<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(pgT(lk.label))+'">'+escT(pgT(lk.label))+'</button>';
+            }).join('<span class="acct-sep">|</span>')
+          +'</div></div>';
       }).join('')
-    +'</div></section>'
+    +'</div>'
+    + (workCell ? '<div class="mp-work"><span class="acct-ic" style="background:'+(acctDots[3]||'#267ef0')+'">'+escT(pgT(workCell.title).charAt(0))+'</span><div><h3>'+escT(pgT(workCell.title))+'</h3><p>'+escT(pgT(workCell.desc))+'</p></div></div>' : '')
     + mpFooterHTML();
   return html;
 }
