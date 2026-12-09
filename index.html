@@ -855,6 +855,38 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .subpage.dialog-page{background:#f5f6f7}
 .subpage.dialog-page .sp-main{padding:0;background:#f5f6f7}
 .subpage.dialog-page .sp-foot{display:none}
+/* ---- 10 开放社区（2026-12-10 像素复刻，官方 developers.weixin.qq.com/community 登录页） ---- */
+.subpage.community-page{background:#f6f7f7}
+.subpage.community-page .sp-main{padding:0;background:#f6f7f7}
+.subpage.community-page .sp-foot{display:none}
+.comm-col{width:1151px;max-width:calc(100% - 40px);margin:0 auto}
+.comm-topbar{background:#fff;border-bottom:1px solid #eee}
+.comm-topbar .comm-col{display:flex;align-items:center;gap:8px;height:66px}
+.comm-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#222;white-space:nowrap}
+.comm-logo-ic{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#07c160,#00b8a9);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.comm-nav-spacer{flex:1}
+.comm-topbar button{border:0;background:none;padding:0 8px;font-size:16px;color:#333;cursor:pointer;font-family:inherit;white-space:nowrap}
+.comm-topbar button:hover{color:#07c160}
+.comm-topbar button.on{color:#07c160;font-weight:600}
+.comm-login-link{margin-left:16px}
+.comm-body{background:#f6f7f7}
+.community-page .comm-login{margin-top:20px;padding:20px 24px;border-radius:12px}
+.community-page .comm-login h2{font-size:20px}
+.community-page .comm-login .comm-agree{font-size:14px}
+.community-page .comm-agree .link-btn{color:#07c160;padding:0;font-size:14px}
+.community-page .comm-qr-btn{flex:0 0 auto;width:93px;height:47px;border-radius:24px;padding:0}
+.comm-sec{background:#fff;border-radius:12px;padding:20px 24px;margin-top:20px}
+.comm-sec h2{margin:0 0 16px;font-size:20px;color:#222}
+.community-page .cat-chips{margin-bottom:14px}
+.community-page .cat-chips button{height:40px;padding:0 16px;font-size:14px;border-radius:20px}
+.comm-head{display:flex;gap:10px;padding:0 2px 8px;border-bottom:1px solid #eee;font-size:14px;color:#999}
+.comm-foot{padding:24px 0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.comm-foot-links button{border:0;background:none;padding:0;font-size:13px;color:#666;cursor:pointer;font-family:inherit}
+.comm-foot-links button:hover{color:#07c160}
+.comm-foot-links .sep{color:#ccc;margin:0 10px}
+.comm-foot p{margin:0;font-size:13px;color:#999}
+.comm-qr-box{width:244px;height:244px;margin:0 auto 12px;border:1px solid #ececec;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fafafa}
+.comm-qr-img{width:220px;height:220px}
 .dlg-col{width:1230px;max-width:calc(100% - 40px);margin:0 auto}
 .dlg-hero{position:relative;background:#07c160;padding:0 0 110px;overflow:hidden}
 .dlg-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:#f5f6f7;border-radius:50% 50% 0 0/100% 100% 0 0}
@@ -2229,7 +2261,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2266,7 +2298,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2362,6 +2394,7 @@ function syncShellText(){
   var _isSearch = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===7);
   var _isRedpacket = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===8);
   var _isDialog = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===9);
+  var _isCommunity = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===10);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2372,6 +2405,7 @@ function syncShellText(){
   $('subpage').classList.toggle('search-page', _isSearch);
   $('subpage').classList.toggle('redpacket-page', _isRedpacket);
   $('subpage').classList.toggle('dialog-page', _isDialog);
+  $('subpage').classList.toggle('community-page', _isCommunity);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3522,29 +3556,46 @@ function buildChatbotPage(p){
 /* ---- 10 开放社区：论坛帖流结构 + 登录参与（无帖子数据，只渲染结构与空态） ---- */
 function buildCommunityPage(p){
   var PG=p.page||{};
-  var html='<div class="comm-top">'
+  var footLinks=pgArr(PG,'footerLinks');
+  var proto=L('社区交流专区服务协议','community discussion service agreement');
+  var agreeTxt=pgL(PG,'agreeText');
+  var agreeHtml=escT(agreeTxt);
+  if(agreeTxt && agreeTxt.indexOf(proto)>=0){
+    var parts=agreeTxt.split(proto);
+    agreeHtml=escT(parts[0])+'<button type="button" class="link-btn comm-proto" data-action="demo" data-demo="guide" data-guide="'+escT(proto)+'">'+escT(proto)+'</button>'+escT(parts.slice(1).join(proto));
+  }
+  var html='<div class="comm-topbar"><div class="comm-col">'
+    +'<span class="comm-logo"><span class="comm-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
+    +'<span class="comm-nav-spacer"></span>'
     + pgArr(PG,'navTabs').map(function(t,i){
         if(i===0) return '<button type="button" class="on">'+pgT(t.label)+'</button>';
         return '<button type="button" data-route="'+t.route+'">'+pgT(t.label)+'</button>';
       }).join('')
-    +'</div>'
+    +'<button type="button" class="comm-login-link" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
+    +'</div></div>'
+    +'<div class="comm-body"><div class="comm-col">'
     +'<div class="comm-login"><div class="comm-login-t"><h2>'+pgL(PG,'loginTitle')+'</h2>'
     +'<p>'+pgL(PG,'loginNote')+'</p>'
-    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+pgL(PG,'agreeText')+'</span></label></div>'
-    +'<button class="btn btn-primary" type="button" data-action="demo-comm-login">'+pgL(PG,'loginBtn')+'</button></div>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'streamTitle')+'</h2>'
+    +'<label class="comm-agree"><input type="checkbox" id="commAgree"><span>'+agreeHtml+'</span></label></div>'
+    +'<button class="btn btn-primary comm-qr-btn" type="button" data-action="comm-qr">'+pgL(PG,'loginBtn')+'</button></div>'
+    +'<section class="comm-sec"><h2>'+pgL(PG,'streamTitle')+'</h2>'
     +'<div class="cat-chips">'
     + pgArr(PG,'catChips').map(function(c,i){
         return '<button type="button"'+(i===0?' class="on"':'')+' data-action="comm-cat" data-cat="'+c.cat+'">'+pgT(c.label)+'</button>';
       }).join('')
     +'</div>'
-    +'<div style="display:flex;gap:10px;padding:0 2px 8px;border-bottom:1px solid #eee;font-size:12.5px;color:#aaa"><span style="width:64px">'+pgL(PG,'headCat')+'</span><span>'+pgL(PG,'headTitle')+'</span><span style="margin-left:auto">'+pgL(PG,'headMeta')+'</span></div>'
+    +'<div class="comm-head"><span style="width:64px">'+pgL(PG,'headCat')+'</span><span>'+pgL(PG,'headTitle')+'</span><span style="margin-left:auto">'+pgL(PG,'headMeta')+'</span></div>'
     +'<div id="commEmpty">'+ emptyStateHTML(pgL(PG,'emptyMsg')) +'</div>'
     +'</section>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'contentTitle')+'</h2><div class="feat-grid">'+prodFeatCells(10)+'</div></section>';
+    +'<section class="comm-sec"><h2>'+pgL(PG,'contentTitle')+'</h2><div class="feat-grid">'+prodFeatCells(10)+'</div></section>'
+    +'<footer class="comm-foot"><div class="comm-foot-links">'
+    + footLinks.map(function(lk,i){
+        return (i>0?'<span class="sep">|</span>':'')+'<button type="button" data-route="'+(lk.route||'page:about')+'">'+pgT(lk.label)+'</button>';
+      }).join('')
+    +'</div><p>'+pgL(PG,'footerCopy')+'</p></footer>'
+    +'</div></div>';
   return html;
 }
-
 /* ---- 11 服务市场：顶部导航 + 搜索 + 4 分类 + 3 商品分组（空态） + 其他服务 4 项 + 全部服务 + FAQ ----
    结构按 2026-12-02 实抓（fuwu.weixin.qq.com 全文）：顶部导航 首页/全部服务/优惠活动/服务商入驻、
    4 分类、3 组商品卡片（小程序服务/公众号服务/接口和插件，各 4 卡）、其他服务 4 项、常见问题 3 条。
@@ -4355,6 +4406,12 @@ document.addEventListener('click', function(e){
           var cb=$('commAgree');
           if(cb && !cb.checked){ toastMsg(L('请先阅读并同意社区交流专区服务协议','Please read and agree to the community discussion service agreement')); return; }
           demoDialog('login'); return;
+        }
+        if(act==='comm-qr'){
+          var cb2=$('commAgree');
+          if(cb2 && !cb2.checked){ toastMsg(L('请先阅读并同意社区交流专区服务协议','Please read and agree to the community discussion service agreement')); return; }
+          openDialog(L('扫码登录','Scan to sign in'), '<div style="text-align:center"><div class="comm-qr-box">'+qrImg('pay-qr-img comm-qr-img')+'</div><p>'+L('请使用手机简信扫一扫登录','Open JianXin on your phone and scan to sign in')+'</p><p style="color:#999;font-size:13px">'+L('扫码登录为演示入口：简信账号体系尚未接入真实登录服务。','This sign-in entry is a demo: JianXin accounts are not connected to a real sign-in service yet.')+'</p></div>', [{label:L('关闭','Close'), action:'dlg-close'}]);
+          return;
         }
         if(act==='kb-dl'){ demoDialog('kb-dl', t.getAttribute('data-plat')); return; }
         if(act==='caro-prev' || act==='caro-next'){
