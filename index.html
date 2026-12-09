@@ -372,6 +372,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .dl-foot p{margin:0}
 /* 下载页是官方式整页：不显示通用页脚 */
 .subpage.dl-page .sp-foot{display:none}
+.subpage.pay-page .sp-foot{display:none}
 
 /* --- Windows：单列居中 --- */
 .win-page{max-width:640px;margin:0 auto;padding:44px 12px 0;text-align:center}
@@ -569,7 +570,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-phone-head{background:#07c160;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:12px 8px;flex:none}
 .pay-phone-body{flex:1;background:#f5f5f5;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .pay-phone-date{align-self:center;font-size:11px;color:#999}
-.pay-msg{max-width:88%;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.55}
+.pay-msg{max-width:85%;min-width:0;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.55;overflow-wrap:break-word;word-break:break-all;box-sizing:border-box}
 .pay-msg b{display:block;font-size:13px;margin-bottom:2px}
 .pay-msg span{color:#666}
 .pay-msg.in{background:#fff;border:1px solid #eee;align-self:flex-start}
@@ -581,7 +582,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 
 
 /* ===== 简信支付首页（仿 pay.weixin.qq.com 首页结构） ===== */
-.pay-topbar{background:#000;color:#fff;display:flex;justify-content:flex-end;align-items:center;height:36px;padding:0 max(16px, calc(50% - 570px + 16px));margin:0 -20px;font-size:14px}
+.pay-topbar{background:#000;color:#fff;display:flex;justify-content:flex-start;align-items:center;height:36px;padding:0 max(16px, calc(50% - 570px));margin:0 -20px;font-size:14px}
 .pay-topbar button{background:none;border:0;color:#fff;font-size:14px;font-family:inherit;padding:6px 10px;cursor:pointer}
 .pay-topbar button:hover{color:#fff}
 .pay-top-cur{color:#07c160;font-weight:600;padding:6px 10px}
@@ -589,14 +590,14 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-nav{background:#fff;display:flex;align-items:center;gap:28px;padding:25px max(4px, calc(50% - 570px + 4px));margin:0 -20px;border-bottom:1px solid #f0f0f0}
 .pay-nav-logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;color:#333;white-space:nowrap}
 .pay-nav-logo img{width:40px;height:40px;border-radius:8px}
-.pay-nav-links{display:flex;gap:20px;flex:1;min-width:0}
+.pay-nav-links{display:flex;gap:20px;flex:1;min-width:0;justify-content:center}
 .pay-nav-links button{background:none;border:0;font-size:16px;font-family:inherit;color:#333;padding:8px 20px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
 .pay-nav-links button:hover{color:#07c160}
 .pay-nav-links button.on{color:#07c160;border-bottom-color:#07c160;font-weight:700}
 .pay-nav-cta{background:#07c160;color:#fff;border:0;border-radius:4px;padding:10px 34px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
 .pay-nav-cta:hover{background:#06ad56}
 .pay-banner{margin:0 -20px;background:linear-gradient(120deg,#f4f7f5 0%,#eaf3ee 55%,#e2efe8 100%);position:relative}
-.pay-banner-in{max-width:1140px;margin:0 auto;padding:44px 24px 86px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pay-banner-in{max-width:1140px;margin:0 auto;padding:44px 24px 48px;display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .pay-banner-left{flex:1;min-width:280px;padding-top:66px}
 .pay-banner-left h1{margin:0;font-size:40px;line-height:56px;color:#333;font-weight:700}
 .pay-banner-sub{margin:18px 0 0;font-size:20px;color:#666;line-height:30px}
@@ -625,10 +626,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-sec-title::after{content:"";display:block;width:40px;height:3px;background:#07c160;margin:14px auto 0;border-radius:2px}
 .pay-sec-more{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:0;color:#666;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0}
 .pay-sec-more:hover{color:#07c160}
-.pay-cap4{max-width:1140px;margin:30px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pay-cap4{max-width:1140px;margin:30px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pay-cap-card{background:#fff;border:1px solid #E8E8E8;border-radius:4px;box-shadow:none;padding:32px;text-align:center;font-family:inherit;cursor:pointer}
 .pay-cap-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.10)}
-.pay-cap-ico{width:96px;height:96px;border-radius:50%;background:#f2f2f2;color:#666;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.pay-cap-ico{width:96px;height:96px;border-radius:50%;background:#f2f2f2;color:#333;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
 .pay-cap-ico svg{width:48px;height:48px}
 .pay-cap-card h3{margin:0 0 10px;font-size:18px;color:#333;font-weight:400}
 .pay-cap-card p{margin:0;font-size:14px;color:#666;line-height:22px}
@@ -646,18 +647,18 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-ind-strip:hover .pay-ind-col.on:not(:hover) .pay-ind-top{display:flex}
 .pay-ind-panel b{display:block;font-size:20px;margin:10px 0 8px}
 .pay-ind-panel p{margin:0;font-size:14px;line-height:24px;color:#eafff3}
-.pay-steps{max-width:1140px;margin:30px auto 0;padding:0 24px;display:flex;align-items:stretch}
+.pay-steps{max-width:1140px;margin:30px auto 0;padding:0;display:flex;align-items:stretch}
 .pay-step-card{flex:1;background:#fff;border:1px solid #E8E8E8;border-radius:4px;box-shadow:none;padding:32px;position:relative;min-width:0}
 .pay-step-num{font-size:48px;font-weight:400;color:#333;line-height:1}
 .pay-step-ico{position:absolute;top:24px;right:22px;color:#999}
 .pay-step-card h3{margin:14px 0 10px;font-size:18px;color:#333;font-weight:400}
 .pay-step-card p{margin:0;font-size:14px;color:#999;line-height:22px}
-.pay-step-arrow{align-self:center;font-size:28px;color:#ccc;padding:0 46px;flex:none}
+.pay-step-arrow{align-self:center;font-size:28px;color:#999;padding:0 46px;flex:none}
 .pay-join-cta{text-align:center;margin:28px 0 10px}
 .pay-join-cta .btn{min-width:310px;min-height:50px;font-size:16px;border-radius:4px;background:#5BD48A}
 .pay-join-cta .btn:hover{background:#4EC27E}
-.pay-footer{margin:36px -20px 0;background:#3F4444;color:#bbb;padding:48px 24px 24px}
-.pay-foot-cols{max-width:1140px;margin:0 auto;display:flex;gap:80px;flex-wrap:wrap}
+.pay-footer{margin:0 -20px;background:#3F4444;color:#bbb;padding:48px 24px 24px}
+.pay-foot-cols{max-width:1140px;margin:0 auto;display:flex;gap:40px;flex-wrap:wrap}
 .pay-foot-col{flex:1;min-width:130px}
 .pay-foot-col h4{margin:0 0 14px;color:#fff;font-size:14px}
 .pay-foot-col button,.pay-foot-col a{display:block;background:none;border:0;padding:0;color:#C8C8C8;font-size:14px;font-family:inherit;line-height:2.3;cursor:pointer;text-align:left;text-decoration:none}
@@ -1865,7 +1866,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -1901,7 +1902,7 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.hash){ hashGuard=true; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; } }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1958,8 +1959,10 @@ function syncShellText(){
   /* 里页无顶栏：下载页隐藏通用页脚；文件传输助手页为深色整页 */
   var _isDl = !!(currentRoute && currentRoute.type==='download');
   var _isFh = _isDl && currentRoute.key==='web';
+  var _isPay = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===0);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
+  $('subpage').classList.toggle('pay-page', _isPay);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
