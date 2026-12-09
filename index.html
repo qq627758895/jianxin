@@ -1597,15 +1597,51 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 }
 
 /* ===== 产品 19 帮助中心（产品页） ===== */
-.help-hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.help-hero-card{border:1px solid #f0f0f0;border-radius:14px;padding:20px 16px;text-align:left;background:#fff;font-family:inherit;width:100%}
-.help-hero-card b{display:block;font-size:16px;margin-bottom:6px;color:#191919}
-.help-hero-card p{margin:0;font-size:13.5px;color:#777;line-height:1.65}
-.help-hero-card:hover{border-color:#bfe9d2}
-.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.method-cell{border:1px solid #f0f0f0;border-radius:12px;padding:16px 12px;text-align:center;background:#fff;font-family:inherit;width:100%}
-.method-cell b{display:block;font-size:14.5px;margin-bottom:4px;color:#191919}
-.method-cell p{margin:0;font-size:12.5px;color:#888;line-height:1.5}
+/* ---- 19 帮助中心（像素复刻）：80px 白顶栏 + 120px 浅蓝 Hero + 1280px 两栏 + 右缘浮钮 + #F5F8FC 页脚 ---- */
+.subpage.help-page{background:#fff}
+.subpage.help-page .sp-main{padding:0;background:#fff}
+.subpage.help-page .sp-foot{display:none}
+.help-page-bg{background:#fff;min-height:100vh;display:flex;flex-direction:column}
+.help-topbar{background:#fff;border-bottom:1px solid #ebebeb;height:80px;display:flex;align-items:center}
+.help-top-in{width:1280px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.help-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.help-logo{width:34px;height:34px;flex:none;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
+.help-brand b{font-size:20px;color:#191919;font-weight:600;white-space:nowrap}
+.help-top-right{display:flex;align-items:center;gap:16px;flex:none}
+.help-search{position:relative;width:299px;flex:none}
+.help-search input{width:100%;height:40px;border:0;border-radius:8px;padding:0 36px 0 14px;font-size:14px;font-family:inherit;background:#f5f5f5;color:#333}
+.help-search input:focus{outline:2px solid #07c160;outline-offset:1px;background:#fff}
+.help-search-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#999;pointer-events:none;display:flex}
+.help-vdiv{width:1px;height:24px;background:#e5e5e5;flex:none}
+.help-login{width:96px;height:40px;flex:none;border:0;border-radius:8px;background:#0052d4;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.help-login:hover{background:#0040a8}
+.help-hero{background:#eff5ff;height:120px;display:flex;align-items:center;flex:none}
+.help-hero-in{width:1280px;max-width:100%;margin:0 auto;display:flex;align-items:center;gap:14px}
+.help-hero-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.help-hero h1{margin:0;font-size:28px;color:#191919;font-weight:600}
+.help-main{width:1280px;max-width:100%;margin:0 auto;padding:10px 0 40px;display:flex;flex:1;align-items:flex-start}
+.help-cats{width:321px;flex:none;border-right:1px solid #ebebeb}
+.help-cat{display:flex;align-items:center;justify-content:space-between;width:100%;height:55px;padding:0 20px;border:0;background:none;font-size:16px;color:#333;cursor:pointer;font-family:inherit;text-align:left}
+.help-cat:hover{background:#f7f7f7}
+.help-cat.on{color:#0052d4;font-weight:600}
+.help-cat-arrow{color:#999;font-size:18px}
+.help-qs{flex:1;min-width:0}
+.help-q{display:block;width:100%;height:55px;padding:0 20px 0 60px;border:0;border-bottom:1px solid #f0f0f0;background:none;font-size:16px;color:#333;cursor:pointer;font-family:inherit;text-align:left}
+.help-q:hover{color:#0052d4}
+.help-float{position:fixed;right:0;bottom:120px;z-index:30;display:flex;flex-direction:column}
+.help-float button{width:65px;height:65px;border:1px solid #e6e6e6;border-right:0;border-bottom:0;background:#fff;color:#666;font-size:13px;cursor:pointer;font-family:inherit}
+.help-float button:last-child{border-bottom:1px solid #e6e6e6}
+.help-float button:hover{color:#0052d4}
+.help-foot{background:#f5f8fc;padding:0;height:63px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999;flex:none}
+@media(max-width:760px){
+  .help-top-in,.help-hero-in{padding-left:16px;padding-right:16px}
+  .help-main{flex-direction:column;padding:0 16px 32px}
+  .help-cats{width:100%;border-right:0;border-bottom:1px solid #ebebeb;display:flex;overflow-x:auto}
+  .help-cat{width:auto;flex:none;padding:0 14px}
+  .help-q{padding-left:16px}
+  .help-search{width:180px}
+  .help-float{display:none}
+}
 .hotline-table{width:100%;border-collapse:collapse;font-size:14px}
 .hotline-table th,.hotline-table td{padding:10px 8px;border-bottom:1px solid #f2f2f2;text-align:left;vertical-align:top}
 .hotline-table th{color:#888;font-weight:500}
@@ -2603,7 +2639,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2640,7 +2676,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page','open-page','iot-page','ad-page','doc-page','help-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2745,6 +2781,7 @@ function syncShellText(){
   var _isIot = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===16);
   var _isAds = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===17);
   var _isDoc = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===18);
+  var _isHelp = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===19);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2764,6 +2801,7 @@ function syncShellText(){
   $('subpage').classList.toggle('iot-page', _isIot);
   $('subpage').classList.toggle('ad-page', _isAds);
   $('subpage').classList.toggle('doc-page', _isDoc);
+  $('subpage').classList.toggle('help-page', _isHelp);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -3142,6 +3180,7 @@ function demoDialog(kind, param){
   if(kind==='login'){ t=L('演示登录入口','Demo sign-in'); b=L('扫码登录为演示入口：简信账号体系尚未接入真实登录服务，仅用于预览页面结构，不会真正登录，也不会收集账号信息。','This sign-in entry is a demo: JianXin accounts are not connected to a real sign-in service yet. It only previews the page structure and never signs you in or collects account info.'); }
   else if(kind==='guide'){ t=L('《'+param+'指引》','“'+param+'” guide'); b=L('该指引由管理平台维护，暂未发布。','This guide is maintained in the admin platform and has not been published yet.'); }
   else if(kind==='entry'){ t=String(param||''); b=L('该入口由管理平台维护，暂未开放。','This entry is maintained in the admin platform and is not open yet.'); }
+  else if(kind==='help'){ t=String(param||''); b=L('该帮助文章由管理平台维护，暂未发布。','This help article is maintained in the admin platform and has not been published yet.'); }
   else if(kind==='video'){ t=String(param||''); b=L('品牌视频为演示入口：视频文件由管理平台维护，暂未上传。','This video entry is a demo: the video file is maintained in the admin platform and has not been uploaded yet.'); }
   else if(kind==='pdf'){ t=String(param||''); b=L('该设计规范 PDF 由管理平台维护，暂未上传。','This design-spec PDF is maintained in the admin platform and has not been uploaded yet.'); }
   else if(kind==='tool'){ t=L('简信开发者工具','JianXin DevTools'); b=L('开发者工具下载地址由管理平台维护，暂未提供。','The DevTools download link is maintained in the admin platform and has not been provided yet.'); }
@@ -3331,6 +3370,23 @@ function filterDocs(q){
     if(hit) any=true;
   });
   var em=$('docEmpty'); if(em) em.style.display=any?'none':'';
+}
+
+/* 帮助中心分类过滤 + 搜索过滤（只按已渲染内容过滤） */
+function filterHelpQs(){
+  var q='';
+  var inp=$('helpSearch'); if(inp) q=inp.value.trim().toLowerCase();
+  var cat=0;
+  var on=document.querySelector('.help-cat.on');
+  if(on) cat=parseInt(on.getAttribute('data-cat')||'0',10);
+  var any=false;
+  document.querySelectorAll('#helpQs .help-q').forEach(function(b){
+    var c=parseInt(b.getAttribute('data-cat')||'0',10);
+    var hit=(cat===0 || c===cat) && (!q || b.textContent.toLowerCase().indexOf(q)>-1);
+    b.style.display=hit?'':'none';
+    if(hit) any=true;
+  });
+  var em=$('helpEmpty'); if(em) em.style.display=any?'none':'';
 }
 
 
@@ -4538,50 +4594,32 @@ function buildDocPage(p){
 }
 
 /* ---- 19 帮助中心（产品页）：腾讯级客服门户结构，热线一律留空待配置 ---- */
+/* ---- 19 帮助中心（像素复刻）：80px 白顶栏 + 120px 浅蓝 Hero + 1280px 两栏 + 右缘浮钮 + #F5F8FC 页脚 ----
+   旧版门户区（heroCards / intro / methods / hotline / minor / report）保留在 API 中，本页不再渲染。 */
 function buildHelpProductPage(p){
   var PG=p.page||{};
-  /* 结构固定（跳转目标/演示入口/编号）：文案全部来自 PG（管理后台 page 字段） */
-  var heroTargets=['sec-intro','sec-minor','sec-report'];
-  var methodOpen=[
-    '<button type="button" class="method-cell" data-route="page:support">',
-    '<button type="button" class="method-cell" data-route="page:support">',
-    '<button type="button" class="method-cell" data-action="scroll-sec" data-target="sec-hotline">'
-  ];
-  var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
-    +'<section class="sp-sec"><div class="help-hero-cards">'
-    + pgArr(PG,'heroCards').map(function(c,i){
-        return '<button type="button" class="help-hero-card" data-action="scroll-sec" data-target="'+(heroTargets[i]||'')+'"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></button>';
+  var cats=pgArr(PG,'cats');
+  var qs=pgArr(PG,'hotQs');
+  var html='<div class="help-page-bg">'
+    +'<div class="help-topbar"><div class="help-top-in">'
+    +'<div class="help-brand"><span class="help-logo">简</span><b>'+escT(L('简信客服','JianXin Support'))+'</b></div>'
+    +'<div class="help-top-right"><div class="help-search"><input type="search" id="helpSearch" placeholder="'+escT(pgL(PG,'searchPh')||L('请输入产品或相关问题','Search for a product or question'))+'" aria-label="Search help"><span class="help-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div><span class="help-vdiv"></span><button type="button" class="help-login" data-action="demo" data-demo="login">'+escT(pgL(PG,'loginBtn')||L('登录','Log in'))+'</button></div>'
+    +'</div></div>'
+    +'<div class="help-hero"><div class="help-hero-in"><span class="help-hero-ico"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C10.6 3 3 9.6 3 18c0 4.6 2.3 8.7 5.9 11.4L7.5 36l6.6-3.2c1.9.5 3.9.8 5.9.8 9.4 0 17-6.6 17-15S29.4 3 20 3z" fill="#07c160"/><circle cx="14" cy="18" r="2.2" fill="#fff"/><circle cx="20" cy="18" r="2.2" fill="#fff"/><circle cx="26" cy="18" r="2.2" fill="#fff"/></svg></span><h1>'+escT(pgL(PG,'heroTitle')||L('简信','JianXin'))+'</h1></div></div>'
+    +'<div class="help-main"><div class="help-cats">'
+    + cats.map(function(c,i){
+        var arrow=(i>=2)?'<span class="help-cat-arrow">›</span>':'';
+        return '<button type="button" class="help-cat'+(i===0?' on':'')+'" data-action="help-cat" data-cat="'+i+'"><span>'+escT(pgT(c.title))+'</span>'+arrow+'</button>';
       }).join('')
-    +'</div></section>'
-    +'<section class="sp-sec" id="sec-intro"><h2>'+pgL(PG,'introTitle')+'</h2>'
-    +'<p class="sec-lead">'+pgL(PG,'introLead')+'</p>'
-    +'<div class="method-grid">'
-    + pgArr(PG,'methods').map(function(m,i){
-        var open=methodOpen[i];
-        if(!open) open='<button type="button" class="method-cell" data-action="demo" data-demo="entry" data-entry="'+pgT(m.title)+'">';
-        return open+'<b>'+pgT(m.title)+'</b><p>'+pgT(m.desc)+'</p></button>';
+    +'</div><div class="help-qs" id="helpQs">'
+    + qs.map(function(q){
+        return '<button type="button" class="help-q" data-cat="'+(q.cat||0)+'" data-action="demo" data-demo="help" data-entry="'+escT(pgT(q.title))+'">'+escT(pgT(q.title))+'</button>';
       }).join('')
-    +'</div>'
-    +'<div style="margin-top:16px"><div class="feat-grid">'+prodFeatCells(19)+'</div></div></section>'
-    +'<section class="sp-sec" id="sec-hotline"><h2>'+pgL(PG,'hotlineTitle')+'</h2>'+hotlineTableHTML()+'</section>'
-    +'<section class="sp-sec" id="sec-minor"><h2>'+pgL(PG,'minorTitle')+'</h2>'
-    +'<p class="sec-lead">'+pgL(PG,'minorLead')+'</p>'
-    +'<div class="feat-grid">'
-    + pgArr(PG,'minorCards').map(function(c){
-        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p><p>'+pgT(c.points)+'</p></div>';
-      }).join('')
-    +'</div><button class="btn btn-primary" type="button" data-action="demo" data-demo="minor" style="margin-top:14px">'+pgL(PG,'minorCta')+'</button></section>'
-    +'<section class="sp-sec" id="sec-report"><h2>'+pgL(PG,'reportTitle')+'</h2>'
-    +'<p class="sec-lead">'+pgL(PG,'reportLead')+'</p>'
-    +'<div class="feat-grid">'
-    + pgArr(PG,'reportCards').map(function(c){
-        return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p><p>'+pgT(c.points)+'</p></div>';
-      }).join('')
-    +'</div><div class="rel-chips" style="margin-top:14px">'
-    + pgArr(PG,'reportChips').map(function(c){
-        return '<button type="button" data-route="'+(c.route||'')+'">'+pgT(c.label)+'</button>';
-      }).join('')
-    +'</div></section>';
+    +'<div id="helpEmpty" style="display:none;padding:24px 0 24px 60px">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>'
+    +'</div></div>'
+    +'<div class="help-float"><button type="button" data-action="home">'+escT(L('返回首页','Home'))+'</button><button type="button" data-route="page:support">'+escT(L('意见反馈','Feedback'))+'</button><button type="button" data-action="demo" data-demo="consult">'+escT(L('在线咨询','Live chat'))+'</button></div>'
+    +'<footer class="help-foot">'+escT(pgL(PG,'footerCopy')||'Copyright © 2024 - 2026 JianXin. All Rights Reserved.')+'</footer>'
+    +'</div>';
   return html;
 }
 
@@ -5134,6 +5172,11 @@ document.addEventListener('click', function(e){
           if(st) st.scrollTo({top:0, behavior:'smooth'});
           return;
         }
+        if(act==='help-cat'){
+          document.querySelectorAll('.help-cat').forEach(function(b){ b.classList.toggle('on', b===t); });
+          filterHelpQs();
+          return;
+        }
         if(act==='toggle-lang'){
           setLocale(locale==='en' ? 'zh' : 'en');
           return;
@@ -5157,6 +5200,7 @@ document.addEventListener('input', function(e){
   if(!e.target) return;
   if(e.target.id==='supportQ'){ filterSupport(e.target.value); return; }
   if(e.target.id==='docSearch'){ filterDocs(e.target.value); return; }
+  if(e.target.id==='helpSearch'){ filterHelpQs(); return; }
   if(e.target.id==='fuwuQ'){ filterFuwu(e.target.value); return; }
 });
 /* 地址栏变化（浏览器前进/后退）同步里页开关 */
