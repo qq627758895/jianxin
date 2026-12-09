@@ -774,6 +774,24 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 /* 单层页脚：白底 */
 .subpage.chan-page .pay-foot{max-width:1440px;margin:0 auto;background:#fff;padding:44px 0 40px;border-top:0;font-size:13px;color:#999;text-align:center}
 .subpage.chan-page .pay-foot button{font-size:13px;color:#999}
+/* ===== 产品 5 简信小店像素复刻：官方单屏扫码登录墙 ===== */
+.subpage.shop-page{background:#e9f7f5}
+.subpage.shop-page .sp-main{padding:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%),linear-gradient(245deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 28%),#e9f7f5}
+.subpage.shop-page .sp-foot{display:none}
+.subpage.shop-page .shop-wall{min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.subpage.shop-page .shop-logo{display:flex;align-items:center;gap:16px;padding-top:195px}
+.subpage.shop-page .shop-logo-mark{width:67px;height:67px;border-radius:14px;background:linear-gradient(150deg,#22b573,#12995a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;box-shadow:0 8px 20px rgba(7,160,84,.22)}
+.subpage.shop-page .shop-logo-t{font-size:52px;font-weight:700;color:#2b2b2b;letter-spacing:1px}
+.subpage.shop-page .shop-login-card{width:284px;height:335px;background:#fff;border-radius:14px;margin-top:78px;text-align:center;padding:25px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.subpage.shop-page .shop-login-qr{width:217px;height:217px;margin:0 auto;overflow:hidden}
+.subpage.shop-page .shop-login-qr img{width:217px;height:217px}
+.subpage.shop-page .shop-login-t{margin:36px 0 0;font-size:16px;color:#333}
+.subpage.shop-page .shop-foot2{margin-top:auto;width:100%;max-width:1490px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 43px;font-size:14px;color:#888}
+.subpage.shop-page .shop-foot2 .shop-links{display:flex;align-items:center;flex-wrap:wrap}
+.subpage.shop-page .shop-foot2 button{background:none;border:0;padding:0;color:#888;font-size:14px;font-family:inherit;white-space:nowrap}
+.subpage.shop-page .shop-foot2 button:hover{color:#07c160;text-decoration:underline;text-underline-offset:2px}
+.subpage.shop-page .shop-foot2 .sep{color:#ccc;margin:0 10px}
+.subpage.shop-page .shop-foot2 .shop-copy{color:#999;white-space:nowrap}
 .acct-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .acct-links button,.acct-links a{background:none;border:0;padding:0;color:#07a854;font-size:13.5px;font-weight:600;font-family:inherit}
 .acct-links button:hover,.acct-links a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1970,7 +1988,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2006,7 +2024,7 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2066,11 +2084,13 @@ function syncShellText(){
   var _isPay = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===0);
   var _isMp = !!(currentRoute && currentRoute.type==='product' && (parseInt(currentRoute.key,10)===1 || parseInt(currentRoute.key,10)===2));
   var _isChan = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===3);
+  var _isShop = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===5);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
   $('subpage').classList.toggle('mp-page', _isMp);
   $('subpage').classList.toggle('chan-page', _isChan);
+  $('subpage').classList.toggle('shop-page', _isShop);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -2454,6 +2474,8 @@ function demoDialog(kind, param){
   else if(kind==='tool'){ t=L('简信开发者工具','JianXin DevTools'); b=L('开发者工具下载地址由管理平台维护，暂未提供。','The DevTools download link is maintained in the admin platform and has not been provided yet.'); }
   else if(kind==='shop-assistant'){ t=L('下载小店助手','Shop Assistant'); b=L('小店助手下载地址由管理平台维护，暂未提供。','The Shop Assistant download link is maintained in the admin platform and has not been provided yet.'); }
   else if(kind==='shop-admin'){ t=L('更换超级管理员','Change super admin'); b=L('更换超级管理员需在管理平台完成身份核验，当前为演示入口。','Changing the super admin requires identity verification in the admin platform. This is a demo entry.'); }
+  else if(kind==='shop-join'){ t=L('入驻指引','Onboarding guide'); b=param||L('入驻流程由管理平台维护，暂未发布。','Onboarding steps are maintained in the admin platform and have not been published yet.'); }
+  else if(kind==='shop-grow'){ t=L('成长中心','Growth center'); b=param||L('成长中心内容由管理平台维护，暂未发布。','Growth center content is maintained in the admin platform and has not been published yet.'); }
   else if(kind==='sec-freeze'){ t=L('冻结账号','Freeze account'); b=L('冻结账号为演示入口：账号冻结需在简信客户端内操作，或联系客服协助处理。','Freezing an account is a demo entry here: freeze your account in the JianXin app, or contact support for help.'); }
   else if(kind==='sec-unfreeze'){ t=L('解冻账号','Unfreeze account'); b=L('解冻账号为演示入口：请在简信客户端内按提示完成身份核验后解冻，或联系客服协助处理。','Unfreezing an account is a demo entry here: verify your identity in the JianXin app to unfreeze, or contact support for help.'); }
   else if(kind==='sec-appeal'){ t=L('找回账号密码 · 申诉','Recover account / appeal'); b=L('账号申诉为演示入口：请按页面所示准备资料，通过客服中心提交申诉，核实结果将以短信通知。','Account appeal is a demo entry here: prepare the information shown on this page and submit your appeal via Support; the result will be sent by SMS.'); }
@@ -2931,10 +2953,14 @@ function buildMinigamePage(p){
 /* ---- 5 简信小店：商家开店后台（导航 + 薄荷底 + 中央扫码卡；无店铺链接时不画假二维码） ---- */
 function buildShopPage(p){
   var PG=p.page||{};
-  /* 导航栏与页脚共用同一组标签；行为（滚动定位 / 跳转 / 演示入口）为固定结构，按索引与 PG.navLinks 配对 */
+  /* 官方 store.weixin.qq.com/shop 为单屏扫码登录墙：无顶栏、无 Hero、无下方分区；7 个链接在页脚。
+     入驻指引/成长中心内容保留在 API 数据中，仅本页不渲染；页脚链接改为演示弹窗（内容取自 API 数据）。 */
+  var stepsSummary = pgArr(PG,'steps').map(function(s){
+    return escT(s.num)+'. '+pgT(s.title)+'：'+escT(pgT(s.desc));
+  }).join(' ');
   var navMeta=[
-    {kind:'scroll',target:'sec-join'},
-    {kind:'scroll',target:'sec-grow'},
+    {kind:'demo',target:'shop-join',entry:stepsSummary},
+    {kind:'demo',target:'shop-grow',entry:pgL(PG,'growEmpty')},
     {kind:'route',target:'page:rules'},
     {kind:'route',target:'product:18'},
     {kind:'route',target:'product:11'},
@@ -2943,31 +2969,17 @@ function buildShopPage(p){
   ];
   function navBtn(lk,i){
     var m=navMeta[i]||{kind:'route',target:'page:rules'};
-    if(m.kind==='scroll') return '<button type="button" data-action="scroll-sec" data-target="'+m.target+'">'+pgT(lk.label)+'</button>';
-    if(m.kind==='demo') return '<button type="button" data-action="demo" data-demo="'+m.target+'">'+pgT(lk.label)+'</button>';
+    if(m.kind==='demo') return '<button type="button" data-action="demo" data-demo="'+m.target+'"'+(m.entry?' data-entry="'+escT(m.entry)+'"':'')+'>'+pgT(lk.label)+'</button>';
     return '<button type="button" data-route="'+m.target+'">'+pgT(lk.label)+'</button>';
   }
-  var html='<div class="nav-row">'
-    + pgArr(PG,'navLinks').map(navBtn).join('')
-    +'</div>'
-    +'<div class="shop-mint"><div class="shop-sign">'+escT(p.icon||'店')+'</div>'
-    +'<h1>'+escT(L(p.n, p.en))+'</h1>'
-    +'<p style="margin:8px 0 0;color:#3d7a57;font-size:14.5px">'+escT(L(p.d, p.enD))+'</p>'
-    +'<div class="shop-qr-card"><p class="shop-qr-t">'+pgL(PG,'qrTitle')+'</p>'
-    +'<p>'+pgL(PG,'qrNote')+'</p>'
-    +'<div style="margin-top:16px"><a class="btn btn-primary" href="mailto:help@jianim.com">'+pgL(PG,'contactBtn')+'</a></div>'
-    +'</div></div>'
-    +'<section class="sp-sec" id="sec-join"><h2>'+pgL(PG,'joinTitle')+'</h2><div class="flow-steps">'
-    + pgArr(PG,'steps').map(function(s){
-        return '<div class="flow-step"><span class="flow-num">'+escT(s.num)+'</span><div><h3>'+pgT(s.title)+'</h3><p>'+escT(pgT(s.desc))+'</p></div></div>';
-      }).join('')
-    +'</div><p class="sec-note">'+pgL(PG,'joinNote')+'</p></section>'
-    +'<section class="sp-sec" id="sec-grow"><h2>'+pgL(PG,'growTitle')+'</h2>'
-    + emptyStateHTML(pgL(PG,'growEmpty'))
-    +'<p class="sec-note">'+escT(L(p.intro, p.enIntro))+'</p></section>'
-    +'<footer class="shop-foot">'
+  var html='<div class="shop-wall">'
+    +'<div class="shop-logo"><span class="shop-logo-mark">'+escT(p.icon||'店')+'</span><span class="shop-logo-t">'+escT(L(p.n, p.en))+'</span></div>'
+    +'<div class="shop-login-card"><div class="shop-login-qr" data-login-qr>'+qrImg('shop-qr-img')+'</div>'
+    +'<p class="shop-login-t">'+pgL(PG,'qrTitle')+'</p></div>'
+    +'<footer class="shop-foot2"><div class="shop-links">'
     + pgArr(PG,'navLinks').map(navBtn).join('<span class="sep">|</span>')
-    +'<br>'+escT(PG.footCopy)+'</footer>';
+    +'</div><span class="shop-copy">'+escT(PG.footCopy)+'</span></footer>'
+    +'</div>';
   return html;
 }
 
