@@ -4809,6 +4809,11 @@ document.addEventListener('click', function(e){
           } else if(el){
             el.scrollIntoView({behavior:'smooth', block:'start'});
           }
+          var nav=t.closest('.dsg-anchor')||t.closest('.dsg-side');
+          if(nav){
+            nav.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+            t.classList.add('on');
+          }
           return;
         }
         if(act==='sup-cat'){
