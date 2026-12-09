@@ -737,6 +737,43 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .subpage.mp-page .flow-step{position:relative}
 .subpage.mp-page .flow-step:not(:last-child)::before{content:"";position:absolute;left:17px;top:50px;bottom:-16px;width:2px;background:#e5e7eb}
 .subpage.mp-page .pay-foot button{font-size:12px;color:#999}
+/* ===== /channels/ 视频号助手：按官方 channels.weixin.qq.com 像素复刻 ===== */
+.subpage.chan-page{background:#f7f7f7}
+.subpage.chan-page .sp-main{padding:0 0 0;background:#f7f7f7}
+.subpage.chan-page .sp-foot{display:none}
+/* 深色 Hero：868px，黑底 + 左下紫蓝光晕 */
+.subpage.chan-page .chan-dark{margin:0;padding:0 0 0;min-height:868px;background:radial-gradient(720px 420px at 18% 88%,rgba(124,92,255,.22),rgba(124,92,255,0) 70%),radial-gradient(560px 360px at 8% 96%,rgba(64,120,255,.16),rgba(64,120,255,0) 70%),#000}
+/* 顶栏：黑底正式导航（Logo + 链接），1250px 内容列 */
+.subpage.chan-page .chan-top{max-width:1250px;margin:0 auto;padding:80px 0 0;display:flex;align-items:center;gap:0}
+.subpage.chan-page .chan-logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.subpage.chan-page .chan-logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#ff7a45,#fa541c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.subpage.chan-page .chan-logo-t{font-size:28px;font-weight:700;color:#fff;letter-spacing:1px}
+.subpage.chan-page .chan-top button{font-size:18px;padding:8px 14px;color:#fff;border-radius:0}
+.subpage.chan-page .chan-top button.on{font-weight:700;background:none;box-shadow:inset 0 -3px 0 #fff}
+.subpage.chan-page .chan-top .chan-sep{color:rgba(255,255,255,.4);margin:0 6px}
+/* Hero 主区：1250px 列，标题两行标语，左侧；登录卡右侧深灰 */
+.subpage.chan-page .chan-main{max-width:1250px;margin:0 auto;padding:133px 0 0;gap:0;align-items:flex-start}
+.subpage.chan-page .chan-left{flex:1;min-width:0;padding-top:152px}
+.subpage.chan-page .chan-left h1{margin:0;font-size:38px;line-height:70px;color:#fff;font-weight:700}
+.subpage.chan-page .chan-left p{display:none}
+.subpage.chan-page .chan-left .btn{display:none}
+.subpage.chan-page .chan-note{display:none}
+/* 深灰登录卡：317x404，#3A3A3A，标题 + 154px 二维码 */
+.subpage.chan-page .chan-login{width:317px;flex:none;background:#3a3a3a;border-radius:12px;padding:44px 0 0;text-align:center}
+.subpage.chan-page .chan-login-t{margin:0 0 44px;font-size:17px;color:#fff}
+.subpage.chan-page .chan-login-qr{width:154px;height:154px;margin:0 auto;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.subpage.chan-page .chan-login-qr img{width:154px;height:154px}
+/* 功能区：1440px 居中容器，2列x3行，卡 610x200，图标 + 标题 + 描述 */
+.subpage.chan-page .chan-feats{max-width:1440px;margin:0 auto;padding:60px 0 70px}
+.subpage.chan-page .chan-feats h2{margin:0 0 26px;font-size:22px;color:#111}
+.subpage.chan-page .chan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px 26px}
+.subpage.chan-page .chan-cell{background:#fff;border-radius:12px;min-height:200px;padding:36px 32px;display:flex;gap:18px;align-items:flex-start}
+.subpage.chan-page .chan-ic{flex:none;width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.subpage.chan-page .chan-cell b{display:block;font-size:17px;color:#111;margin:6px 0 10px}
+.subpage.chan-page .chan-cell p{margin:0;font-size:14px;color:#777;line-height:1.8}
+/* 单层页脚：白底 */
+.subpage.chan-page .pay-foot{max-width:1440px;margin:0 auto;background:#fff;padding:44px 0 40px;border-top:0;font-size:13px;color:#999;text-align:center}
+.subpage.chan-page .pay-foot button{font-size:13px;color:#999}
 .acct-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .acct-links button,.acct-links a{background:none;border:0;padding:0;color:#07a854;font-size:13.5px;font-weight:600;font-family:inherit}
 .acct-links button:hover,.acct-links a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1933,7 +1970,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -1969,7 +2006,7 @@ function closeSub(){
   currentRoute=null;
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2028,10 +2065,12 @@ function syncShellText(){
   var _isFh = _isDl && currentRoute.key==='web';
   var _isPay = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===0);
   var _isMp = !!(currentRoute && currentRoute.type==='product' && (parseInt(currentRoute.key,10)===1 || parseInt(currentRoute.key,10)===2));
+  var _isChan = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===3);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
   $('subpage').classList.toggle('mp-page', _isMp);
+  $('subpage').classList.toggle('chan-page', _isChan);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -2817,25 +2856,30 @@ function buildMiniPage(p){
 /* ---- 3 视频号助手：黑底登录页（左大标题 + 登录按钮，右登录二维码卡；实拍为“加载失败，点击重试”） ---- */
 function buildChannelsPage(p){
   var PG=p.page||{};
+  /* Hero 标题两行标语：首个逗号后换行（中/英文均适用） */
+  var _ht = pgL(PG,'heroTitle').replace(/\uFF0C|, /, function(m){ return m + '<br>'; });
+  /* 功能卡图标色：按索引固定，与标题首字配对 */
+  var chanDots=['#07c160','#576b95','#7b61ff','#267ef0','#f59e0b','#10b981'];
   var html='<div class="chan-dark">'
     +'<div class="chan-top">'
+    +'<div class="chan-logo"><span class="chan-logo-mark">\u25B6</span><span class="chan-logo-t">'+L('视频号','Channels')+'</span></div>'
     +'<button type="button" class="on">'+pgL(PG,'topCur')+'</button>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topBoost')+'">'+pgL(PG,'topBoost')+'</button>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topAgency')+'">'+pgL(PG,'topAgency')+'</button>'
+    +'<span class="chan-sep">|</span>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topEffects')+'">'+pgL(PG,'topEffects')+'</button>'
     +'<button type="button" data-route="product:5">'+pgL(PG,'topShop')+'</button>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+pgL(PG,'topAffiliate')+'">'+pgL(PG,'topAffiliate')+'</button>'
     +'</div>'
-    +'<div class="chan-main"><div class="chan-left"><h1>'+pgL(PG,'heroTitle')+'</h1>'
-    +'<p>'+pgL(PG,'heroSub')+'</p>'
-    +'<button class="btn btn-primary" type="button" data-action="demo" data-demo="login">'+pgL(PG,'loginBtn')+'</button></div>'
-    + demoLoginCardHTML(pgL(PG,'loginTitle'), pgL(PG,'loginNote'))
+    +'<div class="chan-main"><div class="chan-left"><h1>'+_ht+'</h1></div>'
+    +'<div class="chan-login"><p class="chan-login-t">'+escT(pgL(PG,'loginTitle'))+'</p>'
+    +'<div class="chan-login-qr" data-login-qr>'+qrImg('pay-qr-img')+'</div></div>'
     +'</div>'
-    +'<div class="chan-note"><p>'+pgL(PG,'chanNote')+'</p></div>'
     +'</div>'
-    +'<section class="sp-sec"><h2>'+pgL(PG,'featsTitle')+'</h2><div class="fn-grid">'
-    + pgArr(PG,'feats').map(function(f){
-        return '<div class="fn-cell"><b>'+pgT(f.title)+'</b><p>'+pgT(f.desc)+'</p></div>';
+    +'<section class="chan-feats"><h2>'+pgL(PG,'featsTitle')+'</h2><div class="chan-grid">'
+    + pgArr(PG,'feats').map(function(f,i){
+        var t=pgT(f.title);
+        return '<div class="chan-cell"><span class="chan-ic" style="background:'+(chanDots[i%chanDots.length])+'">'+escT(t.charAt(0))+'</span><div><b>'+escT(t)+'</b><p>'+escT(pgT(f.desc))+'</p></div></div>';
       }).join('')
     +'</div></section>'
     +'<footer class="pay-foot">'
