@@ -1354,25 +1354,45 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .video-thumb{height:96px;background:linear-gradient(140deg,#2b3a4a,#141d27);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px}
 .video-cell span{display:block;padding:12px 14px;font-size:14px;font-weight:600;color:#191919;line-height:1.5}
 
-/* ===== 产品 14 设计资源 ===== */
-.design-top{background:#111;color:#fff;border-radius:0 0 18px 18px;padding:26px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.design-top .dt-logo{font-size:22px;font-weight:800;letter-spacing:.14em}
-.design-top .dt-sub{color:rgba(255,255,255,.6);font-size:13px}
-.design-cols{display:flex;gap:0;margin-top:16px}
-.design-side{width:150px;flex-shrink:0;padding:6px 0}
-.design-side button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-size:15px;font-family:inherit;color:#333;border-radius:8px}
-.design-side button.on{background:#eafaf1;color:#07884a;font-weight:700}
-.design-main{flex:1;min-width:0;padding-left:18px;border-left:1px solid #eee}
-.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wall-tile{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden;background:#fff}
-.wall-thumb{height:84px;background:linear-gradient(140deg,#eafaf1,#d8f5e5);display:flex;align-items:center;justify-content:center;color:#07884a;font-size:26px;font-weight:800}
-.wall-tile p{margin:0;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.5}
-.wall-tile small{display:block;padding:0 12px 12px;color:#999;font-size:12px}
-.spec-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #f2f2f2}
-.spec-row:last-child{border-bottom:0}
-.spec-row b{font-size:15px}
-.spec-row small{display:block;color:#888;font-size:12.5px;margin-top:3px;line-height:1.5}
-.color-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+/* ===== 产品 14 设计资源（2026-12-10 像素复刻，官方 wechat.design/tool/brand/） ===== */
+.subpage.design-page{background:#fff}
+.subpage.design-page .sp-main{padding:0;background:#fff}
+.subpage.design-page .sp-foot{display:none}
+.dsg-topbar{background:#1a1a1a;position:sticky;top:0;z-index:20}
+.dsg-topbar-in{max-width:1920px;margin:0 auto;display:flex;align-items:center;gap:8px;height:56px;padding:0 30px}
+.dsg-logo{font-size:20px;font-weight:800;letter-spacing:.14em;color:#fff}
+.dsg-top-spacer{flex:1}
+.dsg-topbar button{border:0;background:none;padding:0 12px;font-size:16px;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.dsg-topbar button.on{color:#07c160;font-weight:600}
+.dsg-wrap{display:flex;align-items:flex-start}
+.dsg-side{width:312px;flex:0 0 312px;background:#f7f7f7;padding:24px 0;position:sticky;top:56px;min-height:calc(100vh - 56px);align-self:stretch}
+.dsg-side button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 32px;font-size:15px;font-family:inherit;color:#333;cursor:pointer}
+.dsg-side button.on{color:#07c160;font-weight:700;background:#fff}
+.dsg-main{flex:1;min-width:0;display:flex;justify-content:center}
+.dsg-col{width:790px;max-width:calc(100% - 40px);padding:56px 0 80px}
+.dsg-col h2{margin:0 0 14px;font-size:30px;color:#222;font-weight:700}
+.dsg-col .sec-lead{margin:0 0 24px;font-size:15px;color:#666;line-height:1.8}
+.dsg-col .sec-note{margin:0 0 24px;font-size:14px;color:#888;line-height:1.7}
+.dsg-col section{margin-bottom:56px}
+.dsg-sub{margin:32px 0 16px;font-size:20px;color:#222;font-weight:700}
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wall-tile{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden;background:#fff;padding:0;text-align:left;cursor:pointer;font-family:inherit;display:block}
+.wall-thumb{height:166px;background:linear-gradient(140deg,#eafaf1,#d8f5e5);display:flex;align-items:center;justify-content:center;color:#078848;font-size:64px;font-weight:800}
+.wall-tile p{margin:0;padding:10px 12px 0;font-size:14px;font-weight:600;line-height:1.5;color:#191919}
+.wall-tile small{display:block;padding:2px 12px 12px;color:#999;font-size:12px}
+.dsg-wall .dsg-extra{display:none}
+.dsg-wall.show-all .dsg-extra{display:block}
+.dsg-more{display:block;width:100%;margin-top:24px;height:54px;background:#f7f7f7;border:0;border-radius:8px;color:#07c160;font-size:15px;cursor:pointer;font-family:inherit}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.spec-tile{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden;background:#fff;padding:0;text-align:left;cursor:pointer;font-family:inherit;display:block}
+.spec-tile-thumb{display:flex;align-items:center;justify-content:center;height:120px;font-size:48px;font-weight:800}
+.spec-tile-t{display:block;padding:12px 12px 0;font-size:14px;font-weight:600;color:#191919;line-height:1.5}
+.spec-tile-s{display:block;padding:2px 12px 0;font-size:12px;color:#888;line-height:1.5}
+.spec-tile-view{display:inline-block;margin:10px 12px 14px;padding:6px 16px;border:1px solid #07c160;border-radius:20px;color:#07c160;font-size:13px}
+.dsg-anchor{width:150px;flex:0 0 150px;position:sticky;top:120px;padding:24px 0}
+.dsg-anchor button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;padding:10px 16px;font-size:14px;font-family:inherit;color:#666;cursor:pointer}
+.dsg-anchor button.on{border-left-color:#07c160;color:#07c160;background:#c2f0d8;font-weight:600}
+.dsg-col .color-swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .swatch{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden}
 .swatch i{display:block;height:56px}
 .swatch span{display:block;padding:9px 10px;font-size:12.5px;line-height:1.6;color:#555}
@@ -2449,7 +2469,7 @@ function openMobileDownload(key){
     currentRoute=null;
     $('subpage').hidden=true;
     document.body.style.overflow='';
-    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page');
+    $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus=null;
   }
@@ -2486,7 +2506,7 @@ function closeSub(){
   updateDocTitle();
   $('subpage').hidden=true;
   document.body.style.overflow='';
-  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page');
+  $('subpage').classList.remove('dl-page','fh-page','pay-page','mp-page','chan-page','shop-page','emoji-page','search-page','redpacket-page','dialog-page','community-page','market-page','work-page','academy-page','design-page');
   showIosQr(false); /* 回到首页时，iOS 圆圈恢复为苹果图标 */
   if(location.pathname!=='/'){ try{ history.pushState(null,'','/'); }catch(e){} }
   if(lastFocus && lastFocus.focus) lastFocus.focus();
@@ -2586,6 +2606,7 @@ function syncShellText(){
   var _isMarket = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===11);
   var _isWork = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===12);
   var _isAcademy = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===13);
+  var _isDesign = !!(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===14);
   $('subpage').classList.toggle('dl-page', _isDl);
   $('subpage').classList.toggle('fh-page', _isFh);
   $('subpage').classList.toggle('pay-page', _isPay);
@@ -2600,6 +2621,7 @@ function syncShellText(){
   $('subpage').classList.toggle('market-page', _isMarket);
   $('subpage').classList.toggle('work-page', _isWork);
   $('subpage').classList.toggle('academy-page', _isAcademy);
+  $('subpage').classList.toggle('design-page', _isDesign);
   document.querySelectorAll('#subpage [data-i18n]').forEach(function(el){
     var t=I18N[el.getAttribute('data-i18n')];
     if(t) el.textContent=L(t.zh, t.en);
@@ -4087,34 +4109,59 @@ function buildAcademyPage(p){
 /* ---- 14 官方设计资源：黑顶栏 + 左栏 + 品牌资源墙 + 规范 PDF + 设计系统色值 ---- */
 function buildDesignPage(p){
   var PG=p.page||{};
-  /* 色值固定在代码里（配色/结构），标签文案来自 PG，按索引配对：[显示色值, 背景] */
   var swHex=[['#07c160','#07c160'],['#06ae56','#06ae56'],['#576b95','#576b95'],['#191919','rgba(0,0,0,.9)'],['#555555','rgba(0,0,0,.55)'],['#999999','rgba(0,0,0,.3)'],['#ededed','#ededed'],['#ffffff','#ffffff']];
-  var html='<div class="design-top"><span class="dt-logo">JXDESIGN</span><span class="dt-sub">'+pgL(PG,'teamSub')+'</span></div>'
-    +'<div class="design-cols"><div class="design-side">'
-    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-brand">'+pgL(PG,'sideBrand')+'</button>'
+  /* specs 按 sub 分类：品牌 / 物料 / IP */
+  var groups={brand:[],material:[],ip:[]};
+  pgArr(PG,'specs').forEach(function(r){
+    var sub=pgT(r.sub)||'';
+    if(sub.indexOf('IP')>=0) groups.ip.push(r);
+    else if(sub.indexOf('物料')>=0) groups.material.push(r);
+    else groups.brand.push(r);
+  });
+  var specColors={brand:['#00b46d','#1586f0'],material:['#07c160'],ip:['#191919','#f0f0f0']};
+  function specTiles(list,cat){
+    var cols=specColors[cat]||['#07c160'];
+    return list.map(function(r,i){
+      var bg=cols[i%cols.length];
+      var fg=(bg==='#f0f0f0')?'#333':'#fff';
+      return '<button type="button" class="spec-tile" data-action="demo" data-demo="pdf" data-pdf="'+escT(pgT(r.title))+'">'
+        +'<span class="spec-tile-thumb" style="background:'+bg+';color:'+fg+'">'+escT((pgT(r.title)||'J').charAt(0))+'</span>'
+        +'<span class="spec-tile-t">'+escT(pgT(r.title))+'</span>'
+        +'<span class="spec-tile-s">'+escT(pgT(r.sub))+'</span>'
+        +'<span class="spec-tile-view">'+pgL(PG,'dlPdf')+'</span></button>';
+    }).join('');
+  }
+  var html='<div class="dsg-topbar"><div class="dsg-topbar-in">'
+    +'<span class="dsg-logo">JXDESIGN</span><span class="dsg-top-spacer"></span>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-brand">'+pgL(PG,'sideBrand')+'</button>'
+    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-resource">'+pgL(PG,'sideResource')+'</button>'
+    +'</div></div>'
+    +'<div class="dsg-wrap"><aside class="dsg-side">'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-brand">'+pgL(PG,'sideBrand')+'</button>'
     +'<button type="button" data-action="scroll-sec" data-target="sec-resource">'+pgL(PG,'sideResource')+'</button>'
-    +'<button type="button" data-action="scroll-sec" data-target="sec-weui">'+pgL(PG,'sideWeui')+'</button></div>'
-    +'<div class="design-main">'
-    +'<section id="sec-brand"><h2 style="margin:0 0 14px;font-size:19px">'+pgL(PG,'brandTitle')+'</h2>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-weui">'+pgL(PG,'sideWeui')+'</button>'
+    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-brand">'+pgL(PG,'sideCurrent')+'</button>'
+    +'</aside><div class="dsg-main"><div class="dsg-col">'
+    +'<section id="sec-brand"><h2>'+pgL(PG,'brandTitle')+'</h2>'
     +'<p class="sec-lead">'+escT(L(p.intro, p.enIntro))+'</p>'
-    +'<div class="wall-grid">'
-    + pgArr(PG,'wallTiles').map(function(t){
+    +'<div class="wall-grid dsg-wall">'
+    + pgArr(PG,'wallTiles').map(function(t,i){
         var label=pgT(t);
-        return '<button type="button" class="wall-tile" data-action="demo" data-demo="pdf" data-pdf="'+escT(label)+'"><span class="wall-thumb">J</span><p>'+escT(label)+'</p><small>'+pgL(PG,'wallDl')+'</small></button>';
+        return '<button type="button" class="wall-tile'+(i>=6?' dsg-extra':'')+'" data-action="demo" data-demo="pdf" data-pdf="'+escT(label)+'"><span class="wall-thumb">J</span><p>'+escT(label)+'</p><small>'+pgL(PG,'wallDl')+'</small></button>';
       }).join('')
-    +'</div></section>'
-    +'<section id="sec-resource" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+pgL(PG,'specTitle')+'</h2>'
+    +'</div><button type="button" class="dsg-more" data-action="dsg-more">'+escT(L('展开更多','Show more'))+'</button></section>'
+    +'<section id="sec-resource"><h2>'+pgL(PG,'specTitle')+'</h2>'
     +'<p class="sec-note">'+pgL(PG,'specNote')+'</p>'
-    + pgArr(PG,'specs').map(function(r){
-        return '<div class="spec-row"><div><b>'+escT(pgT(r.title))+'</b><small>'+escT(pgT(r.sub))+'</small></div><button class="btn btn-ghost" type="button" data-action="demo" data-demo="pdf" data-pdf="'+escT(pgT(r.title))+'" style="min-height:40px">'+pgL(PG,'dlPdf')+'</button></div>';
-      }).join('')
+    +'<div id="sec-brandguide"><h3 class="dsg-sub">'+escT(L('品牌设计指引','Brand design guides'))+'</h3><div class="spec-grid">'+specTiles(groups.brand,'brand')+'</div></div>'
+    +'<div id="sec-material"><h3 class="dsg-sub">'+escT(L('物料设计指引','Material design guides'))+'</h3><div class="spec-grid">'+specTiles(groups.material,'material')+'</div></div>'
+    +'<div id="sec-ip"><h3 class="dsg-sub">'+escT(L('IP 设计指引','IP design guides'))+'</h3><div class="spec-grid">'+specTiles(groups.ip,'ip')+'</div></div>'
     +'</section>'
-    +'<section id="sec-weui" style="margin-top:26px"><h2 style="margin:0 0 6px;font-size:19px">'+pgL(PG,'weuiTitle')+'</h2>'
+    +'<section id="sec-weui"><h2>'+pgL(PG,'weuiTitle')+'</h2>'
     +'<p class="sec-lead">'+pgL(PG,'weuiLead')+'</p>'
     +'<div class="color-swatches">'
     + pgArr(PG,'swatchLabels').map(function(lb,i){
-        var s=swHex[i]||['',''];
-        return '<div class="swatch"><i style="background:'+s[1]+';'+(s[0]==='#ffffff'?'border-bottom:1px solid #eee':'')+'"></i><span><b>'+escT(pgT(lb))+'</b><br>'+escT(s[0])+'</span></div>';
+        var sw=swHex[i]||['',''];
+        return '<div class="swatch"><i style="background:'+sw[1]+';'+(sw[0]==='#ffffff'?'border-bottom:1px solid #eee':'')+'"></i><span><b>'+escT(pgT(lb))+'</b><br>'+escT(sw[0])+'</span></div>';
       }).join('')
     +'</div>'
     + pgArr(PG,'weuiGroups').map(function(g){
@@ -4123,10 +4170,15 @@ function buildDesignPage(p){
           +'</div></div>';
       }).join('')
     +'</section>'
-    +'</div></div>';
+    +'</div></div>'
+    +'<nav class="dsg-anchor">'
+    +'<button type="button" class="on" data-action="scroll-sec" data-target="sec-brand">'+escT(L('品牌宣传图','Brand promo'))+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-brandguide">'+escT(L('品牌设计指引','Brand design guides'))+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-material">'+escT(L('物料设计指引','Material design guides'))+'</button>'
+    +'<button type="button" data-action="scroll-sec" data-target="sec-ip">'+escT(L('IP 设计指引','IP design guides'))+'</button>'
+    +'</nav></div>';
   return html;
 }
-
 /* ---- 15 开放平台：7 卡轮播（真实可用的上一张/下一张/圆点/键盘方向键） ---- */
 function buildOpenPage(p){
   var PG=p.page||{};
@@ -4725,6 +4777,11 @@ document.addEventListener('click', function(e){
           var cb=$('commAgree');
           if(cb && !cb.checked){ toastMsg(L('请先阅读并同意社区交流专区服务协议','Please read and agree to the community discussion service agreement')); return; }
           demoDialog('login'); return;
+        }
+        if(act==='dsg-more'){
+          var w=document.querySelector('.dsg-wall');
+          if(w){ var on=w.classList.toggle('show-all'); t.textContent = on ? L('收起','Show less') : L('展开更多','Show more'); }
+          return;
         }
         if(act==='comm-qr'){
           var cb2=$('commAgree');
