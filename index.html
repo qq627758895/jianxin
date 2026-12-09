@@ -570,7 +570,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-phone-head{background:#07c160;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:12px 8px;flex:none}
 .pay-phone-body{flex:1;background:#f5f5f5;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .pay-phone-date{align-self:center;font-size:11px;color:#999}
-.pay-msg{max-width:85%;min-width:0;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.55;overflow-wrap:break-word;word-break:break-all;box-sizing:border-box}
+.pay-msg{max-width:75%;min-width:0;padding:8px 10px;border-radius:12px;font-size:12.5px;line-height:1.55;overflow-wrap:break-word;word-break:break-all;box-sizing:border-box}
 .pay-msg b{display:block;font-size:13px;margin-bottom:2px}
 .pay-msg span{color:#666}
 .pay-msg.in{background:#fff;border:1px solid #eee;align-self:flex-start}
@@ -653,17 +653,17 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .pay-step-ico{position:absolute;top:24px;right:22px;color:#999}
 .pay-step-card h3{margin:14px 0 10px;font-size:18px;color:#333;font-weight:400}
 .pay-step-card p{margin:0;font-size:14px;color:#999;line-height:22px}
-.pay-step-arrow{align-self:center;font-size:28px;color:#999;padding:0 46px;flex:none}
+.pay-step-arrow{align-self:center;font-size:32px;font-weight:700;color:#666;padding:0 46px;flex:none}
 .pay-join-cta{text-align:center;margin:28px 0 10px}
 .pay-join-cta .btn{min-width:310px;min-height:50px;font-size:16px;border-radius:4px;background:#5BD48A}
 .pay-join-cta .btn:hover{background:#4EC27E}
 .pay-footer{margin:0 -20px;background:#3F4444;color:#bbb;padding:48px 24px 24px}
 .pay-foot-cols{max-width:1140px;margin:0 auto;display:flex;gap:40px;flex-wrap:wrap}
-.pay-foot-col{flex:1;min-width:130px}
+.pay-foot-col{flex:1;min-width:130px;text-align:left}
 .pay-foot-col h4{margin:0 0 14px;color:#fff;font-size:14px}
 .pay-foot-col button,.pay-foot-col a{display:block;background:none;border:0;padding:0;color:#C8C8C8;font-size:14px;font-family:inherit;line-height:2.3;cursor:pointer;text-align:left;text-decoration:none}
 .pay-foot-col button:hover,.pay-foot-col a:hover{color:#fff}
-.pay-foot-col span{display:block;font-size:13.5px;line-height:2.3;color:#999}
+.pay-foot-col span{display:block;font-size:13.5px;line-height:2.3;color:#999;text-align:left}
 .pay-foot-qr{flex:none;border-left:1px solid #444;padding-left:40px;text-align:center}
 .pay-foot-qr p{margin:0 0 12px;color:#fff;font-size:14px}
 .pay-foot-qr .login-qr{width:128px;height:128px;background:#fff}
@@ -2581,7 +2581,7 @@ function buildPayPage(p){
   /* 结构固定（图标/渐变/演示入口/编号）：文案全部来自 PG（管理后台 page 字段） */
   var capIcons=['qr','gift','wallet','shield'];
   var indIcons=['bag','cart','food','bus','box','badge'];
-  var indBgs=['linear-gradient(160deg,#3aa76d,#1e7a4c)','linear-gradient(160deg,#4a90d9,#2b6cb0)','linear-gradient(160deg,#e08a3c,#c96a1e)','linear-gradient(160deg,#38b2ac,#2c8a85)','linear-gradient(160deg,#7c6bd9,#5b4bb0)','linear-gradient(160deg,#4a5a75,#33405a)'];
+  var indBgs=['url(/pay-ind-1.jpg) center/cover no-repeat','url(/pay-ind-2.jpg) center/cover no-repeat','url(/pay-ind-3.jpg) center/cover no-repeat','url(/pay-ind-4.jpg) center/cover no-repeat','url(/pay-ind-5.jpg) center/cover no-repeat','url(/pay-ind-6.jpg) center/cover no-repeat'];
   var stepIcons=['file','filecheck','link'];
   var loginDemos=['pay-merchant','pay-bind','pay-recover'];
   var phoneKinds=['in','out','in'];
