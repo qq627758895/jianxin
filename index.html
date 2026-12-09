@@ -820,6 +820,13 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .subpage.shop-page .shop-foot2 button:hover{color:#07c160;text-decoration:underline;text-underline-offset:2px}
 .subpage.shop-page .shop-foot2 .sep{color:#ccc;margin:0 10px}
 .subpage.shop-page .shop-foot2 .shop-copy{color:#999;white-space:nowrap}
+
+/* 小店页脚窄屏：<=1000px 改居中堆叠，避免链接区被版权挤成细条 */
+@media(max-width:1000px){
+  .subpage.shop-page .shop-foot2{flex-wrap:wrap;justify-content:center;row-gap:10px;padding:0 16px 24px}
+  .subpage.shop-page .shop-foot2 .shop-links{justify-content:center}
+  .subpage.shop-page .shop-foot2 .shop-copy{width:100%;text-align:center;white-space:normal}
+}
 /* ---- 6 表情开放平台像素复刻：官方 sticker.weixin.qq.com，990px 居中列 ---- */
 .subpage.emoji-page{background:#fff}
 .subpage.emoji-page .sp-main{padding:0;background:#fff}
