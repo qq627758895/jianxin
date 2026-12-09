@@ -4534,7 +4534,11 @@ document.addEventListener('click', function(e){
           var tgt=t.getAttribute('data-target');
           if(tgt){
             var el=document.getElementById(tgt);
-            if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+            var st=$('subpage');
+            if(el && st){
+              var top=el.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop - 100;
+              st.scrollTo({top:top, behavior:'smooth'});
+            }
           }
           return;
         }
