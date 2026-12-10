@@ -3439,7 +3439,15 @@ function demoDialog(kind, param){
   if(kind==='login'){ t=L('演示登录入口','Demo sign-in'); b=L('扫码登录为演示入口：简信账号体系尚未接入真实登录服务，仅用于预览页面结构，不会真正登录，也不会收集账号信息。','This sign-in entry is a demo: JianXin accounts are not connected to a real sign-in service yet. It only previews the page structure and never signs you in or collects account info.'); }
   else if(kind==='guide'){ t=L('《'+param+'指引》','“'+param+'” guide'); b=L('该指引由管理平台维护，暂未发布。','This guide is maintained in the admin platform and has not been published yet.'); }
   else if(kind==='entry'){ t=String(param||''); b=L('该入口由管理平台维护，暂未开放。','This entry is maintained in the admin platform and is not open yet.'); }
-  else if(kind==='help'){ t=String(param||''); b=L('该帮助文章由管理平台维护，暂未发布。','This help article is maintained in the admin platform and has not been published yet.'); }
+  else if(kind==='help'){
+    t=String(param||'');
+    var _hp=(typeof PRODUCTS!=='undefined')?PRODUCTS.filter(function(p){ return p && p.id===20; })[0]:null;
+    var _ans='';
+    if(_hp && _hp.page && _hp.page.hotQs){
+      _hp.page.hotQs.forEach(function(q){ if(pgT(q.title)===t && q.ans) _ans=pgT(q.ans); });
+    }
+    b=_ans?escT(_ans).replace(/\n/g,'<br>'):L('该帮助文章由管理平台维护，暂未发布。','This help article is maintained in the admin platform and has not been published yet.');
+  }
   else if(kind==='video'){ t=String(param||''); b=L('品牌视频为演示入口：视频文件由管理平台维护，暂未上传。','This video entry is a demo: the video file is maintained in the admin platform and has not been uploaded yet.'); }
   else if(kind==='pdf'){ t=String(param||''); b=L('该设计规范 PDF 由管理平台维护，暂未上传。','This design-spec PDF is maintained in the admin platform and has not been uploaded yet.'); }
   else if(kind==='tool'){ t=L('简信开发者工具','JianXin DevTools'); b=L('开发者工具下载地址由管理平台维护，暂未提供。','The DevTools download link is maintained in the admin platform and has not been provided yet.'); }
@@ -4419,11 +4427,12 @@ function buildWorkPage(p){
   function tabBtns(items, group){
     return items.map(function(it,i){
       var name=pgT(it);
-      return '<button type="button" class="work-tab'+(i===0?' on':'')+'" data-action="work-tab" data-group="'+group+'" data-tab="'+escT(name)+'">'+escT(name)+'</button>';
+      var dsc=it.desc?pgT(it.desc):'';
+      return '<button type="button" class="work-tab'+(i===0?' on':'')+'" data-action="work-tab" data-group="'+group+'" data-tab="'+escT(name)+'" data-desc="'+escT(dsc)+'">'+escT(name)+'</button>';
     }).join('');
   }
-  function tabPanel(group, visClass, firstName){
-    return '<div class="work-tabpanel" id="work-panel-'+group+'"><div class="work-tab-text"><h3>'+escT(firstName)+'</h3><p>'+L('详细介绍待配置','Details pending')+'</p></div><div class="work-tab-visual '+visClass+'"><span>'+escT(firstName.slice(0,1))+'</span></div></div>';
+  function tabPanel(group, visClass, firstName, firstDesc){
+    return '<div class="work-tabpanel" id="work-panel-'+group+'"><div class="work-tab-text"><h3>'+escT(firstName)+'</h3><p>'+escT(firstDesc||L('详细介绍待配置','Details pending'))+'</p></div><div class="work-tab-visual '+visClass+'"><span>'+escT(firstName.slice(0,1))+'</span></div></div>';
   }
   var html='<div class="work-topbar"><div class="work-col">'
     +'<span class="work-logo"><span class="work-logo-ic">'+escT(L('企','W'))+'</span>'+escT(L('企业简信','JianXin Work'))+'</span>'
@@ -4455,18 +4464,18 @@ function buildWorkPage(p){
     +'</div></div></section>'
     +'<section class="work-sec" id="work-ai"><div class="work-col">'
     +'<h2 class="work-sec-title">'+pgL(PG,'aiTitle')+'</h2>'
-    +'<div class="work-tabs">'+tabBtns(aiTabs.concat([{zh:'更多 AI 能力',en:'More AI capabilities'}]),'ai')+'</div>'
-    +tabPanel('ai','work-vis-blue',pgT(aiTabs[0]||{zh:'智能助理',en:'Smart assistant'}))
+    +'<div class="work-tabs">'+tabBtns(aiTabs.concat([{zh:'更多 AI 能力',en:'More AI capabilities',desc:{zh:'更多 AI 能力正在接入，覆盖办公的更多场景。',en:'More AI capabilities are on the way, covering more office scenarios.'}}]),'ai')+'</div>'
+    +tabPanel('ai','work-vis-blue',pgT(aiTabs[0]||{zh:'智能助理',en:'Smart assistant'}),pgT((aiTabs[0]||{}).desc||{zh:'',en:''}))
     +'</div></section>'
     +'<section class="work-sec" id="work-connect"><div class="work-col">'
     +'<h2 class="work-sec-title">'+pgL(PG,'connectTitle')+'</h2>'
     +'<div class="work-tabs">'+tabBtns(connTabs,'conn')+'</div>'
-    +tabPanel('conn','work-vis-green',pgT(connTabs[0]||{zh:'客户联系',en:'Customer contacts'}))
+    +tabPanel('conn','work-vis-green',pgT(connTabs[0]||{zh:'客户联系',en:'Customer contacts'}),pgT((connTabs[0]||{}).desc||{zh:'',en:''}))
     +'</div></section>'
     +'<section class="work-sec" id="work-collab"><div class="work-col">'
     +'<h2 class="work-sec-title">'+pgL(PG,'collabTitle')+'</h2>'
     +'<div class="work-tabs">'+tabBtns(oaTabs,'oa')+'</div>'
-    +tabPanel('oa','work-vis-indigo',pgT(oaTabs[0]||{zh:'智能文档',en:'Smart docs'}))
+    +tabPanel('oa','work-vis-indigo',pgT(oaTabs[0]||{zh:'智能文档',en:'Smart docs'}),pgT((oaTabs[0]||{}).desc||{zh:'',en:''}))
     +(f0?'<p class="sec-note" style="text-align:center;margin-top:24px">'+escT(f0[0])+'：'+escT(f0[1])+'</p>':'')
     +'</div></section>'
     +'<section class="work-sec" id="work-office"><div class="work-col">'
@@ -5475,12 +5484,15 @@ document.addEventListener('click', function(e){
         if(act==='work-tab'){
           var grp=t.getAttribute('data-group');
           var nm=t.getAttribute('data-tab')||'';
+          var dsc=t.getAttribute('data-desc')||'';
           document.querySelectorAll('.work-tab[data-group="'+grp+'"]').forEach(function(b){ b.classList.toggle('on', b===t); });
           var pn=document.getElementById('work-panel-'+grp);
           if(pn){
             var h=pn.querySelector('h3');
+            var pp=pn.querySelector('.work-tab-text p');
             var sp=pn.querySelector('.work-tab-visual span');
             if(h) h.textContent=nm;
+            if(pp && dsc) pp.textContent=dsc;
             if(sp) sp.textContent=nm.slice(0,1);
           }
           return;
