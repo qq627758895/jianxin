@@ -2095,6 +2095,18 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .cover-top{padding:0 16px;overflow-x:auto;scrollbar-width:none}
   .cover-top::-webkit-scrollbar{display:none}
 }
+.doc-cat-view,.doc-art-view{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.doc-back{border:0;background:none;color:#07c160;font-size:15px;cursor:pointer;font-family:inherit;padding:0;margin-bottom:18px}
+.doc-cat-title{margin:0 0 8px;font-size:30px;color:#222}
+.doc-cat-desc{margin:0 0 24px;font-size:15px;color:#666;line-height:1.8}
+.doc-art-list{display:flex;flex-direction:column;gap:12px}
+.doc-art{display:block;width:100%;text-align:left;border:1px solid #e8e8e8;border-radius:12px;background:#fff;padding:18px 20px;cursor:pointer;font-family:inherit}
+.doc-art:hover{border-color:#07c160}
+.doc-art b{font-size:17px;color:#222;font-weight:600}
+.doc-art-cat{font-size:14px;color:#07c160;margin-bottom:8px}
+.doc-art-title{margin:0 0 20px;font-size:30px;color:#222;line-height:1.4}
+.doc-art-body p{font-size:16px;color:#333;line-height:1.9;margin:0 0 16px}
+@media (max-width:760px){.doc-cat-view,.doc-art-view{padding:20px 12px 48px}.doc-cat-title,.doc-art-title{font-size:24px}.doc-art-body p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -2902,7 +2914,18 @@ function openMobileDownload(key){
     if(u) location.href=u; /* 管理平台配置了应用市场外链：同标签页跳过去（与官方一致） */
   }
 }
+/* ---- 官方文档状态：docCatSel 为当前分类（-1 为全部），docArtSel 为当前文章在 PG.docs 中的下标（-1 为列表） ---- */
+var docCatSel=-1, docArtSel=-1, docNavInternal=false;
 function openRoute(type, key){
+  /* 文档分类直达：doccat:<分类号> 先记下分类，再打开文档页；其余方式打开文档页时回到全部分类 */
+  if(type==='doccat'){
+    var ci=parseInt(key,10);
+    docCatSel=isNaN(ci)?-1:ci; docArtSel=-1; docNavInternal=true;
+    openRoute('product','18');
+    return;
+  }
+  if(type==='product' && key==='18' && !docNavInternal){ docCatSel=-1; docArtSel=-1; }
+  docNavInternal=false;
   if(!lastFocus) lastFocus=document.activeElement;
   /* iOS / HarmonyOS 没有独立下载页：已发布时走首页圆圈行为（二维码 / 应用市场外链或无动作）；
      已下线时走正常里页流程，显示下线说明 */
@@ -3664,6 +3687,11 @@ function filterDocs(q){
     c.style.display=hit?'':'none';
     if(hit) any=true;
   });
+  document.querySelectorAll('.doc-art-list .doc-art').forEach(function(c){
+    var hit=!q || c.textContent.toLowerCase().indexOf(q)>-1;
+    c.style.display=hit?'':'none';
+    if(hit) any=true;
+  });
   var em=$('docEmpty'); if(em) em.style.display=any?'none':'';
 }
 
@@ -3784,7 +3812,7 @@ function buildPayPage(p){
   +'<button type="button" data-action="scroll-sec" data-target="pay-join">'+pgL(PG,'navGuide')+'</button>'
   +'<button type="button" data-action="scroll-sec" data-target="pay-cap">'+pgL(PG,'navProducts')+'</button>'
   +'<button type="button" data-action="scroll-sec" data-target="pay-ind">'+pgL(PG,'navSolutions')+'</button>'
-  +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+  +'<button type="button" data-route="doccat:6">'+pgL(PG,'navDocs')+'</button>'
   +'</nav>'
   +'<button type="button" class="pay-nav-cta" data-action="scroll-sec" data-target="pay-join">'+pgL(PG,'navCta')+'</button></div>'
   /* 横幅：左标题 + 右扫码登录卡，底部叠加公告栏 */
@@ -3816,7 +3844,7 @@ function buildPayPage(p){
   +'</section>'
   /* 平台开放能力 */
   +'<section class="pay-sec" id="pay-cap"><div class="pay-sec-head"><h2>'+pgL(PG,'capsTitle')+'</h2>'
-  +'<button type="button" class="pay-sec-more" data-route="product:18">'+pgL(PG,'capsMore')+'</button></div>'
+  +'<button type="button" class="pay-sec-more" data-route="doccat:6">'+pgL(PG,'capsMore')+'</button></div>'
   +'<div class="pay-cap4">'
   + pgArr(PG,'caps').map(function(c,i){ return payCapCard(capIcons[i]||'qr', pgT(c.title), pgT(c.desc)); }).join('')
   +'</div></section>'
@@ -3915,7 +3943,7 @@ function buildMiniPage(p){
     +'<section class="sp-sec"><h2>'+pgL(PG,'devTitle')+'</h2>'
     +'<p class="sec-lead">'+pgL(PG,'devLead')+'</p><div class="dev-list">'
     + pgArr(PG,'devItems').map(function(it){
-        return '<button type="button" data-route="product:18"><span>'+pgT(it.label)+'</span><small>'+pgL(PG,'devDocSuffix')+'</small></button>';
+        return '<button type="button" data-route="doccat:0"><span>'+pgT(it.label)+'</span><small>'+pgL(PG,'devDocSuffix')+'</small></button>';
       }).join('')
     +'</div></section>'
     +'<section class="sp-sec"><h2>'+pgL(PG,'designTitle')+'</h2><div class="dev-list">'
@@ -3973,7 +4001,7 @@ function buildChannelsPage(p){
 function buildMinigamePage(p){
   var PG=p.page||{};
   /* 文档列表按钮行为：固定结构，按索引与 PG.docs 配对（前两项跳文档页，第三项为演示入口） */
-  var docMeta=[{kind:'route',target:'product:18'},{kind:'route',target:'product:18'},{kind:'demo',target:'tool'}];
+  var docMeta=[{kind:'route',target:'doccat:1'},{kind:'route',target:'doccat:1'},{kind:'demo',target:'tool'}];
   var html='<div class="page-title"><h1>'+escT(L(p.n, p.en))+'</h1><p>'+escT(L(p.d, p.enD))+'</p></div>'
     +'<section class="sp-sec"><p class="sec-lead">'+pgL(PG,'lead')+'</p>'
     +'<div class="rel-chips">'
@@ -3996,10 +4024,10 @@ function buildMinigamePage(p){
     + pgArr(PG,'tutCells').map(function(c){
         return '<div class="feat-cell"><b>'+pgT(c.title)+'</b><p>'+pgT(c.desc)+'</p></div>';
       }).join('')
-    +'</div><button class="link-btn" type="button" data-route="product:18">'+pgL(PG,'tutMore')+'</button></section>'
+    +'</div><button class="link-btn" type="button" data-route="doccat:1">'+pgL(PG,'tutMore')+'</button></section>'
     +'<section class="sp-sec"><h2>'+pgL(PG,'docsTitle')+'</h2><div class="dev-list">'
     + pgArr(PG,'docs').map(function(d,i){
-        var m=docMeta[i]||{kind:'route',target:'product:18'};
+        var m=docMeta[i]||{kind:'route',target:'doccat:1'};
         if(m.kind==='demo') return '<button type="button" data-action="demo" data-demo="'+m.target+'"><span>'+pgT(d.label)+'</span><small>'+pgT(d.note)+'</small></button>';
         return '<button type="button" data-route="'+m.target+'"><span>'+pgT(d.label)+'</span><small>'+pgT(d.note)+'</small></button>';
       }).join('')
@@ -4019,7 +4047,7 @@ function buildShopPage(p){
     {kind:'demo',target:'shop-join',entry:stepsSummary},
     {kind:'demo',target:'shop-grow',entry:pgL(PG,'growEmpty')},
     {kind:'route',target:'page:rules'},
-    {kind:'route',target:'product:18'},
+    {kind:'route',target:'doccat:7'},
     {kind:'route',target:'product:11'},
     {kind:'demo',target:'shop-assistant'},
     {kind:'demo',target:'shop-admin'}
@@ -4222,7 +4250,7 @@ function buildCoverPage(p){
 /* ---- 9 对话开放平台：AI 客服控制台流程（创建 → 问答 → 知识库 → 绑定 → 发布 → 转人工） ---- */
 function buildChatbotPage(p){
   var PG=p.page||{};
-  var bindRoutes=['product:1','product:2','product:12',null,'product:18'];
+  var bindRoutes=['product:1','product:2','product:12',null,'doccat:9'];
   var chanDots=['#07c160','#2f7cf6','#ff7a45','#7c5cff','#00b8a9'];
   var lbDots=['#07c160','#2f7cf6','#ff7a45','#7c5cff'];
   var caps=pgArr(PG,'caps');
@@ -4241,7 +4269,7 @@ function buildChatbotPage(p){
   var phoneItems=[['知识库','Knowledge base'],['对话技能','Conversation skills'],['客服消息','Support messages'],['发布上线','Publish']];
   var html='<div class="dlg-hero"><div class="dlg-col">'
     +'<div class="dlg-nav"><span class="dlg-logo"><svg viewBox="0 0 24 24" width="27" height="24" aria-hidden="true"><path d="M12 2C6.5 2 2 5.9 2 10.8c0 2.8 1.5 5.3 3.9 6.9L5 21l3.9-2.1c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.8S17.5 2 12 2z" fill="#fff"/><circle cx="8" cy="10.8" r="1.3" fill="#07c160"/><circle cx="12" cy="10.8" r="1.3" fill="#07c160"/><circle cx="16" cy="10.8" r="1.3" fill="#07c160"/></svg>'+escT(L('简信对话开放平台','JianXin Conversation Platform'))+'</span><span class="dlg-nav-spacer"></span>'
-    +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+    +'<button type="button" data-route="doccat:9">'+pgL(PG,'navDocs')+'</button>'
     +'<button type="button" data-route="product:10">'+pgL(PG,'navCommunity')+'</button></div>'
     +'<div class="dlg-hero-in"><div class="dlg-hero-copy"><h1>'+pgL(PG,'heroTitle')+'</h1><p>'+pgL(PG,'heroLead')+'</p></div>'
     +'<button type="button" class="dlg-login" data-action="demo" data-demo="login"><span class="dlg-qr-box">'+qrImg('dlg-qr-img')+'</span><span class="dlg-login-t">'+pgL(PG,'loginTitle')+'</span></button>'
@@ -4368,7 +4396,7 @@ function fuwuGroupHTML(cat, zhName, enName){
     +'<span class="fuwu-search"><span class="fuwu-search-box"><input type="search" id="fuwuQ" placeholder="'+pgL(PG,'searchPh')+'" aria-label="Search"><button type="button" class="fuwu-search-btn" data-action="fuwu-search" aria-label="'+escT(L('搜索','Search'))+'">'+searchSvg+'</button></span></span>'
     +'<span class="fuwu-nav-spacer"></span>'
     +'<button type="button" data-route="product:10">'+pgL(PG,'navCommunity')+'</button>'
-    +'<button type="button" data-route="product:18">'+pgL(PG,'navDocs')+'</button>'
+    +'<button type="button" data-route="doccat:4">'+pgL(PG,'navDocs')+'</button>'
     +'<button type="button" data-route="page:support">'+pgL(PG,'navSupport')+'</button>'
     +'<button type="button" data-action="demo" data-demo="fuwu-join">'+pgL(PG,'navProvider')+'</button>'
     +'<span class="fuwu-nav-div"></span>'
@@ -4513,12 +4541,12 @@ function buildWorkPage(p){
     +'</div>'
     +'<div id="work-open-more" style="display:none"><div class="work-cols">'
     +'<div class="work-block"><h3>'+pgL(PG,'idTitle')+'</h3><p>'+pgL(PG,'idDesc')+'</p></div>'
-    +'<div class="work-block"><h3>'+pgL(PG,'openPlatTitle')+'</h3><p>'+pgL(PG,'openPlatDesc')+'</p><button class="link-btn" type="button" data-route="product:18">'+pgL(PG,'openPlatCta')+'</button></div>'
+    +'<div class="work-block"><h3>'+pgL(PG,'openPlatTitle')+'</h3><p>'+pgL(PG,'openPlatDesc')+'</p><button class="link-btn" type="button" data-route="doccat:5">'+pgL(PG,'openPlatCta')+'</button></div>'
     +'</div></div>'
     +'<div class="work-open-links">'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+L('进一步了解','Learn more')+'">'+L('进一步了解','Learn more')+'</button>'
     +'<button type="button" data-route="product:11">'+L('服务商官网','Provider site')+'</button>'
-    +'<button type="button" data-route="product:18">'+L('开发者中心','Developer center')+'</button>'
+    +'<button type="button" data-route="doccat:5">'+L('开发者中心','Developer center')+'</button>'
     +'</div></div></section>'
     +'<section class="work-sec" id="work-deploy"><div class="work-col">'
     +'<h2 class="work-sec-title">'+pgL(PG,'deployTitle')+'</h2>'
@@ -4606,7 +4634,7 @@ function buildAcademyPage(p){
     +'<button type="button" data-route="product:11">'+escT(L('服务市场','Service market'))+'</button>'
     +'<button type="button" data-route="product:15">'+escT(L('开发者平台','Developer platform'))+'</button>'
     +'<button type="button" class="on">'+escT(L('学堂','Academy'))+'</button>'
-    +'<button type="button" data-route="product:18">'+escT(L('文档','Docs'))+'</button>'
+    +'<button type="button" data-route="doccat:11">'+escT(L('文档','Docs'))+'</button>'
     +'<button type="button" class="comm-login-link" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
     +'</div></div>'
     +'<div class="comm-body"><div class="comm-col">'
@@ -4710,9 +4738,9 @@ function buildOpenPage(p){
   var PG=p.page||{};
   openCaroIdx=0;
   var slideActs=[
-    {route:'product:18', action:null},
+    {route:'doccat:4', action:null},
     {route:null, action:'login'},
-    {route:'product:18', action:null},
+    {route:'doccat:4', action:null},
     {route:'product:10', action:null},
     {route:null, action:'entry:简信云托管'},
     {route:null, action:'entry:小程序服务商'},
@@ -4733,7 +4761,7 @@ function buildOpenPage(p){
     +'<span class="open-logo"><span class="open-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信 · 开放平台','JianXin · Open Platform'))+'</span>'
     +'<span class="open-nav-spacer"></span>'
     +'<button type="button" data-action="back-top">'+escT(L('首页','Home'))+'</button>'
-    +'<button type="button" data-route="product:18">'+escT(L('资源中心','Resources'))+'</button>'
+    +'<button type="button" data-route="doccat:4">'+escT(L('资源中心','Resources'))+'</button>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('管理中心','Management console'))+'">'+escT(L('管理中心','Management console'))+'</button>'
     +'<button type="button" data-action="demo" data-demo="login">'+escT(L('账号中心','Account'))+'</button>'
     +'<button type="button" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button>'
@@ -4755,7 +4783,7 @@ function buildOpenPage(p){
     +'</div></div>'
     +'<div class="open-entries"><div class="open-col"><div class="dev-entries">'
     + pgArr(PG,'entries').map(function(e){
-        return '<button type="button" class="dev-entry" data-route="product:18"><span class="dev-entry-ic">'+escT((pgT(e.title)||'开').charAt(0))+'</span><b>'+escT(pgT(e.title))+'</b><small>'+escT(pgT(e.desc))+'</small><span class="dev-entry-link">'+escT(L('了解更多','Learn more'))+'</span></button>';
+        return '<button type="button" class="dev-entry" data-route="doccat:4"><span class="dev-entry-ic">'+escT((pgT(e.title)||'开').charAt(0))+'</span><b>'+escT(pgT(e.title))+'</b><small>'+escT(pgT(e.desc))+'</small><span class="dev-entry-link">'+escT(L('了解更多','Learn more'))+'</span></button>';
       }).join('')
     +'</div></div></div>'
     +'<div class="open-col"><footer class="open-foot"><p>'+pgL(PG,'footerCopy')+'</p><div class="open-foot-links">'
@@ -4776,7 +4804,7 @@ function buildIotPage(p){
     +'<span class="iot-nav-spacer"></span>'
     +'<button type="button" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button><span class="iot-nav-sep">|</span>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('注册','Sign up'))+'">'+escT(L('注册','Sign up'))+'</button><span class="iot-nav-sep">|</span>'
-    +'<button type="button" data-route="product:18">'+escT(L('开发者中心','Developer centre'))+'</button>'
+    +'<button type="button" data-route="doccat:4">'+escT(L('开发者中心','Developer centre'))+'</button>'
     +'</div></div>'
     +'<div class="iot-hero-body"><div class="iot-col"><h1>'+heroTitle.map(function(l){ return escT(l); }).join('<br>')+'</h1><p>'+pgL(PG,'heroSub')+'</p></div></div></div>'
     +'<div class="iot-col"><section class="iot-sec"><h2>'+pgL(PG,'devTitle')+'</h2><div class="iot-dev-grid">'
@@ -4855,37 +4883,53 @@ function buildAdsPage(p){
     +'</div></div><div class="ad-foot-copy">'+pgL(PG,'footerCopy')+'</div></footer>';
   return html;
 }
-/* ---- 18 官方文档：浅灰底 + 顶部搜索（真实过滤） + 12 分类卡片墙 ---- */
+/* ---- 18 官方文档：浅灰底 + 顶部搜索（真实过滤） + 12 分类卡片墙 + 分类文章 + 文章正文 ----
+   各产品页的文档入口用 data-route="doccat:<分类号>" 直达对应分类，不再都落到通用页；
+   分类卡点开是该分类的文章列表，文章点开是正文；返回键逐级回到分类列表 / 全部分类。 */
+function docBodyHTML(t){
+  return String(t||'').split(/\n\n+/).map(function(p){
+    return '<p>'+escT(p).replace(/\n/g,'<br>')+'</p>';
+  }).join('');
+}
 function buildDocPage(p){
   var PG=p.page||{};
-  /* 结构固定（颜色/路由按索引与 PG.cats 配对）：文案全部来自 PG（管理后台 page 字段） */
-  var catMeta=[
-    ['#00a4ff','product:2'],
-    ['#7b61ff','product:4'],
-    ['#576b95','product:1'],
-    ['#07c160','product:1'],
-    ['#07c160','product:15'],
-    ['#267ef0','product:12'],
-    ['#07c160','product:0'],
-    ['#ff6a3d','product:5'],
-    ['#fa9d3b','product:3'],
-    ['#10aeff','product:9'],
-    ['#8a6de9','product:9'],
-    ['#00c8a0','product:13']
-  ];
+  var cats=pgArr(PG,'cats');
+  var docs=pgArr(PG,'docs');
+  /* 分类色（仅配色；路由已改为 doccat，不再按索引跳产品页） */
+  var catColors=['#00a4ff','#7b61ff','#576b95','#07c160','#07c160','#267ef0','#07c160','#ff6a3d','#fa9d3b','#10aeff','#8a6de9','#00c8a0'];
   var html='<div class="doc-page-bg">'
     +'<div class="doc-head"><div class="doc-brand"><span class="doc-logo">简</span><b>'+escT(pgL(PG,'docTitle')||L('简信开放文档','JianXin Open Docs'))+'</b></div>'
     +'<div class="doc-head-right"><button type="button" class="doc-lang" data-action="toggle-lang">'+escT(locale==='en'?'简':'EN')+'</button>'
-    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"><span class="doc-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div></div></div>'
-    +'<div class="doc-grid" id="docGrid">'
-    + pgArr(PG,'cats').map(function(c,i){
-        var m=catMeta[i]||['#07c160','product:2'];
-        var t=pgT(c.title);
-        return '<button type="button" class="doc-cat" data-route="'+m[1]+'" style="--dc:'+m[0]+'"><span class="doc-deco"></span><span class="doc-row"><span class="doc-ico">'+escT(t.charAt(0))+'</span><b>'+escT(t)+'</b></span></button>';
-      }).join('')
-    +'</div>'
-    +'<div id="docEmpty" style="display:none;max-width:1200px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>'
-    +'</div>';
+    +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"><span class="doc-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div></div></div>';
+  if(docArtSel>=0 && docs[docArtSel]){
+    var a=docs[docArtSel];
+    var ac=cats[a.cat]||{};
+    html+='<div class="doc-art-view"><button type="button" class="doc-back" data-action="doc-back">‹ '+escT(L('返回','Back'))+'</button>'
+      +'<div class="doc-art-cat">'+escT(pgT(ac.title)||'')+'</div>'
+      +'<h1 class="doc-art-title">'+escT(pgT(a.title))+'</h1>'
+      +'<div class="doc-art-body">'+docBodyHTML(pgT(a.body))+'</div></div>';
+  } else if(docCatSel>=0 && cats[docCatSel]){
+    var c=cats[docCatSel];
+    var list=[];
+    docs.forEach(function(d,i){ if(d.cat===docCatSel) list.push({d:d,i:i}); });
+    html+='<div class="doc-cat-view"><button type="button" class="doc-back" data-action="doc-back">‹ '+escT(L('全部文档','All docs'))+'</button>'
+      +'<h1 class="doc-cat-title">'+escT(pgT(c.title))+'</h1>'
+      +'<p class="doc-cat-desc">'+escT(pgT(c.desc)||'')+'</p>'
+      +'<div class="doc-art-list">'
+      + (list.length ? list.map(function(x){
+          return '<button type="button" class="doc-art" data-action="open-doc-art" data-art="'+x.i+'"><b>'+escT(pgT(x.d.title))+'</b></button>';
+        }).join('') : emptyStateHTML(pgL(PG,'emptyText')))
+      +'</div></div>';
+  } else {
+    html+='<div class="doc-grid" id="docGrid">'
+      + cats.map(function(c,i){
+          var t=pgT(c.title);
+          return '<button type="button" class="doc-cat" data-route="doccat:'+i+'" style="--dc:'+(catColors[i]||'#07c160')+'"><span class="doc-deco"></span><span class="doc-row"><span class="doc-ico">'+escT(t.charAt(0))+'</span><b>'+escT(t)+'</b></span></button>';
+        }).join('')
+      +'</div>'
+      +'<div id="docEmpty" style="display:none;max-width:1200px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>';
+  }
+  html+='</div>';
   return html;
 }
 
@@ -5479,6 +5523,20 @@ document.addEventListener('click', function(e){
               st.scrollTo({top:top, behavior:'smooth'});
             }
           }
+          return;
+        }
+        if(act==='open-doc-art'){
+          var ai=parseInt(t.getAttribute('data-art')||'-1',10);
+          docArtSel=isNaN(ai)?-1:ai;
+          if(currentRoute && currentRoute.type==='product' && currentRoute.key==='18'){ renderRoute(); }
+          else { docNavInternal=true; openRoute('product','18'); }
+          return;
+        }
+        if(act==='doc-back'){
+          if(docArtSel>=0){ docArtSel=-1; }
+          else { docCatSel=-1; }
+          if(currentRoute && currentRoute.type==='product' && currentRoute.key==='18'){ renderRoute(); }
+          else { docNavInternal=true; openRoute('product','18'); }
           return;
         }
         if(act==='work-tab'){
