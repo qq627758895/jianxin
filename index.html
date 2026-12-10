@@ -2107,6 +2107,81 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .doc-art-title{margin:0 0 20px;font-size:30px;color:#222;line-height:1.4}
 .doc-art-body p{font-size:16px;color:#333;line-height:1.9;margin:0 0 16px}
 @media (max-width:760px){.doc-cat-view,.doc-art-view{padding:20px 12px 48px}.doc-cat-title,.doc-art-title{font-size:24px}.doc-art-body p{font-size:15px}}
+.ab-page{background:#fff}
+.ab-hero{max-width:1196px;margin:0 auto;padding:72px 20px 40px;text-align:center}
+.ab-hero h1{margin:0;font-size:57px;line-height:1.2;color:#222;font-weight:700}
+.ab-mission{margin:28px 0 0;font-size:48px;line-height:1.35;color:#222;font-weight:700}
+.ab-lead{margin:24px 0 0;font-size:17px;line-height:1.8;color:#666}
+.ab-cards{max-width:1196px;margin:0 auto;padding:20px;display:flex;gap:42px}
+.ab-card{flex:1;border:1px solid #eee;border-radius:12px;padding:28px 32px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.ab-card h3{margin:0 0 14px;font-size:22px;color:#222}
+.ab-card p{margin:0 0 12px;font-size:15px;line-height:1.8;color:#555}
+.ab-card .ab-del{color:#999;font-size:13px}
+.ab-dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ab-dl button{border:1px solid #07c160;background:#fff;color:#07c160;border-radius:20px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.ab-dl button:hover{background:#07c160;color:#fff}
+.ab-feats ul{margin:0;padding-left:20px}
+.ab-feats li{font-size:15px;line-height:2;color:#555}
+.ab-caro{position:relative;max-width:1832px;margin:40px auto 0;padding:0 44px}
+.ab-track{position:relative;height:420px;border-radius:12px;overflow:hidden}
+.ab-slide{position:absolute;inset:0;display:none}
+.ab-slide.active{display:block}
+.ab-slide-in{display:flex;align-items:center;height:420px;padding:0 60px}
+.ab-slide-copy{flex:1;max-width:640px}
+.ab-slide-copy h2{margin:0;font-size:44px;line-height:1.2;color:#fff;font-weight:700}
+.ab-slide-copy p{margin:20px 0 0;color:rgba(255,255,255,.88);font-size:16px;line-height:1.8}
+.ab-slide-cta{display:inline-block;margin-top:28px;width:112px;height:37px;line-height:35px;border:1px solid #fff;border-radius:4px;background:transparent;color:#fff;font-size:14px;text-align:center;cursor:pointer;font-family:inherit}
+.ab-slide-cta:hover{background:rgba(255,255,255,.12)}
+.ab-slide-art{font-size:180px;line-height:1;color:rgba(255,255,255,.25);font-weight:700}
+.ab-caro-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;z-index:2;font-family:inherit}
+.ab-caro-btn:hover{background:rgba(0,0,0,.55)}
+.ab-prev{left:60px}
+.ab-next{right:60px}
+.ab-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;z-index:2;display:flex;gap:12px}
+.ab-dot{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0;cursor:pointer}
+.ab-dot.active{background:#fff}
+.ab-arch{background:#f7f7f7;margin-top:64px;padding:64px 20px}
+.ab-arch>h2{margin:0;text-align:center;font-size:40px;color:#222}
+.ab-arch-sub{margin:14px 0 0;text-align:center;font-size:20px;color:#666}
+.ab-arch-grid{max-width:1196px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ab-group{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:24px}
+.ab-group-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ab-group-head h3{margin:0;font-size:20px;color:#222}
+.ab-count{display:inline-block;margin-top:6px;font-size:13px;color:#07c160}
+.ab-toggle{border:0;background:none;font-size:24px;color:#999;cursor:pointer;padding:0 4px;font-family:inherit;line-height:1}
+.ab-toggle .ab-minus{display:none}
+.ab-group.open .ab-toggle .ab-plus{display:none}
+.ab-group.open .ab-toggle .ab-minus{display:inline}
+.ab-prods{display:none;margin-top:16px;border-top:1px solid #eee;padding-top:8px}
+.ab-group.open .ab-prods{display:block}
+.ab-prod{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 0;cursor:pointer;font-family:inherit;border-bottom:1px solid #f2f2f2}
+.ab-prod:last-child{border-bottom:0}
+.ab-prod b{display:block;font-size:16px;color:#222;font-weight:600}
+.ab-prod b:hover{color:#07c160}
+.ab-prod span{display:block;margin-top:4px;font-size:14px;line-height:1.7;color:#777}
+@media (max-width:1020px){
+  .ab-arch-grid{grid-template-columns:repeat(2,1fr)}
+  .ab-slide-art{display:none}
+}
+@media (max-width:760px){
+  .ab-hero{padding:48px 16px 28px}
+  .ab-hero h1{font-size:38px}
+  .ab-mission{font-size:30px}
+  .ab-lead{font-size:15px}
+  .ab-cards{flex-direction:column;gap:16px;padding:12px}
+  .ab-card{padding:20px}
+  .ab-caro{padding:0 12px}
+  .ab-track{height:auto;min-height:340px}
+  .ab-slide{position:relative}
+  .ab-slide-in{height:auto;min-height:340px;padding:36px 20px}
+  .ab-slide-copy h2{font-size:26px}
+  .ab-slide-copy p{font-size:14px}
+  .ab-caro-btn{display:none}
+  .ab-arch{padding:40px 12px}
+  .ab-arch>h2{font-size:28px}
+  .ab-arch-sub{font-size:16px}
+  .ab-arch-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -5100,6 +5175,100 @@ function docNavHTML(except){
     return '<button type="button" data-route="page:'+it[0]+'">'+escT(L(it[1], it[2]))+'</button>';
   }).join('')+'</div>';
 }
+/* ---- 关于简信：按腾讯企业页结构重做（2026-12-10，方案 A）----
+   首屏 + 产品亮点轮播 + 业务架构 6 组；管理团队 / 办公地点省略（无真实资料，不编造）；
+   业务代号省略（简信没有）；平台口径按已发布三端。 */
+var abCaroIdx=0, abCaroTimer=null;
+function aboutProd(id){
+  var p=null;
+  if(typeof PRODUCTS!=='undefined' && PRODUCTS){
+    PRODUCTS.forEach(function(x){ if(x && x.id===id) p=x; });
+    if(!p) p=PRODUCTS[id-1]||null;
+  }
+  return p;
+}
+function updateAbCaro(){
+  var slides=document.querySelectorAll('#spMain .ab-slide');
+  slides.forEach(function(s,i){ s.classList.toggle('active', i===abCaroIdx); });
+  document.querySelectorAll('#spMain .ab-dot').forEach(function(d,i){
+    d.classList.toggle('active', i===abCaroIdx);
+    d.setAttribute('aria-current', i===abCaroIdx?'true':'false');
+  });
+}
+function startAbCaro(){
+  stopAbCaro();
+  abCaroTimer=setInterval(function(){
+    var n=document.querySelectorAll('#spMain .ab-slide').length;
+    if(!n){ stopAbCaro(); return; }
+    abCaroIdx=(abCaroIdx+1)%n;
+    updateAbCaro();
+  }, 6000);
+}
+function stopAbCaro(){ if(abCaroTimer){ clearInterval(abCaroTimer); abCaroTimer=null; } }
+var AB_ARCH=[
+  {zh:'沟通与内容', en:'Communication & content', ids:[2,4,10]},
+  {zh:'支付与商业', en:'Payments & commerce', ids:[1,6,18]},
+  {zh:'内容创作', en:'Content creation', ids:[7,9,8]},
+  {zh:'应用生态', en:'App ecosystem', ids:[3,5,17]},
+  {zh:'开放与开发', en:'Open & developer', ids:[16,19,11,12,14,15]},
+  {zh:'企业与服务', en:'Business & support', ids:[13,20]}
+];
+function buildAboutPage(){
+  var p=PAGES.about; if(!p) return '<div class="page-title"><h1>404</h1></div>';
+  var body=Lhtml(p.zh, p.en);
+  var secs=splitBodyByH4(body);
+  var feats='';
+  secs.forEach(function(s){
+    if(s.head && (s.head.indexOf('核心功能')>-1 || s.head.indexOf('Core')>-1 || s.head.indexOf('Features')>-1)) feats+=s.html;
+  });
+  /* 已发布平台（API 数据）；已下线平台不在 API 下发列表里，按 2026-12-01 下线状态如实注明（与下载页“已下线”口径一致） */
+  var allPlats=Object.keys(PLAT||{});
+  var pubPlats=allPlats.filter(function(k){ return !API_PLAT_KEYS || API_PLAT_KEYS[k]; });
+  var pubNames=pubPlats.map(function(k){ return (PLAT[k]&&PLAT[k].file)||k; });
+  var delNote=L('macOS、Linux、HarmonyOS 与文件传输助手网页版已下线。','macOS, Linux, HarmonyOS and the file-transfer web version have been discontinued.');
+  var title=escT(L(p.title, p.enTitle));
+  /* 轮播：3 张产品亮点（真实 intro） */
+  var caroIds=[1,2,3];
+  var slides=caroIds.map(function(id){ return aboutProd(id); }).filter(function(x){ return !!x; });
+  var slideBgs=['linear-gradient(135deg,#0b6b3a,#07c160)','linear-gradient(135deg,#0a5c33,#0aa15e)','linear-gradient(135deg,#084d2b,#07c160)'];
+  var html='<div class="ab-page">'
+    +'<section class="ab-hero"><h1>'+title+'</h1>'
+    +'<h2 class="ab-mission">'+L('让沟通更简单','Make communication simpler')+'<br>'+L('简信，是一个生活方式。','JianXin is a way of life.')+'</h2>'
+    +'<p class="ab-lead">'+L('简信（JianXin）是 jianim.com 旗下的跨平台即时通讯应用。','JianXin is the cross-platform messaging app from jianim.com.')+'</p></section>'
+    +'<section class="ab-cards">'
+    +'<div class="ab-card"><h3>'+L('全平台覆盖','Every platform')+'</h3>'
+    +'<p>'+escT(L('简信支持 ','JianXin runs on ')+pubNames.join(L('、',', '))+L('，消息多端实时同步。',' with real-time multi-device sync.'))+'</p>'
+    +'<p class="ab-del">'+escT(delNote)+'</p>'
+    +'<div class="ab-dl">'+pubPlats.map(function(k){ return '<button type="button" data-route="download:'+k+'">'+escT((PLAT[k]&&PLAT[k].file)||k)+'</button>'; }).join('')+'</div></div>'
+    +'<div class="ab-card"><h3>'+L('核心功能','Core features')+'</h3><div class="ab-feats">'+feats+'</div></div>'
+    +'</section>'
+    +(slides.length?'<section class="ab-caro" aria-label="'+escT(L('产品亮点','Product highlights'))+'"><div class="ab-track">'
+      + slides.map(function(s,i){
+          var pid=s.id||caroIds[i];
+          return '<div class="ab-slide'+(i===0?' active':'')+'"><div class="ab-slide-in" style="background:'+slideBgs[i%slideBgs.length]+'"><div class="ab-slide-copy"><h2>'+escT(L(s.n, s.en))+'</h2><p>'+escT(L(s.intro||'', s.enIntro||''))+'</p><button type="button" class="ab-slide-cta" data-route="product:'+(pid-1)+'">'+escT(L('了解更多','Learn more'))+'</button></div><div class="ab-slide-art">'+escT((L(s.n, s.en)||'简').charAt(0))+'</div></div></div>';
+        }).join('')
+      +'</div>'
+      +'<button type="button" class="ab-caro-btn ab-prev" data-action="ab-caro-prev" aria-label="'+escT(L('上一张','Previous'))+'">‹</button>'
+      +'<button type="button" class="ab-caro-btn ab-next" data-action="ab-caro-next" aria-label="'+escT(L('下一张','Next'))+'">›</button>'
+      +'<div class="ab-dots">'
+      + slides.map(function(s,i){ return '<button type="button" class="ab-dot'+(i===0?' active':'')+'" data-action="ab-caro-dot" data-i="'+i+'" aria-label="'+(i+1)+'"></button>'; }).join('')
+      +'</div></section>':'')
+    +'<section class="ab-arch"><h2>'+L('业务架构','Our business')+'</h2><p class="ab-arch-sub">'+L('20 个产品，6 大业务板块','20 products across 6 business areas')+'</p><div class="ab-arch-grid">'
+    + AB_ARCH.map(function(g,gi){
+        var items=g.ids.map(function(id){ return aboutProd(id); }).filter(function(x){ return !!x; });
+        return '<div class="ab-group open" data-g="'+gi+'"><div class="ab-group-head"><div><h3>'+escT(L(g.zh, g.en))+'</h3><span class="ab-count">'+items.length+L(' 款产品',' products')+'</span></div><button type="button" class="ab-toggle" data-action="ab-arch" aria-label="'+escT(L('展开/收起','Expand / collapse'))+'"><span class="ab-plus">+</span><span class="ab-minus">\u2212</span></button></div>'
+          +'<div class="ab-prods">'
+          + items.map(function(s){
+              var pid=s.id||0;
+              return '<button type="button" class="ab-prod" data-route="product:'+(pid-1)+'"><b>'+escT(L(s.n, s.en))+'</b><span>'+escT(L(s.intro||'', s.enIntro||''))+'</span></button>';
+            }).join('')
+          +'</div></div>';
+      }).join('')
+    +'</div></section>'
+    + docNavHTML('about')
+    +'</div>';
+  return html;
+}
 function buildStaticPage(key){
   if(key==='changelog') return buildChangelogPage();
   if(key==='terms') return buildTermsPage();
@@ -5168,13 +5337,7 @@ function buildStaticPage(key){
       +'<a href="mailto:help@jianim.com">'+L('意见反馈','Feedback')+'</a>'
       +'<button type="button" data-action="demo" data-demo="consult">'+L('在线咨询','Live chat')+'</button></div>';
   }
-  if(key==='about'){
-    return '<section class="sec-banner"><h1>'+title+'</h1><p>'+L('简信，是一个生活方式。','JianXin is a way of life.')+'</p></section>'
-      +'<div class="doc-wrap"><div class="doc-card"><div class="doc-body">'+body+'</div></div></div>'
-      +'<section class="sp-sec"><h2>'+L('下载简信','Download JianXin')+'</h2><div class="rel-chips">'
-      + Object.keys(PLAT).filter(function(k){ return !API_PLAT_KEYS || API_PLAT_KEYS[k]; }).map(function(k){ return '<button type="button" data-route="download:'+k+'">'+escT(L(PLAT[k].file+' 版', PLAT[k].file))+'</button>'; }).join('')
-      +'</div></section>'+docNavHTML('about');
-  }
+  if(key==='about'){ return buildAboutPage(); }
   /* 其他协议类文档走协议页渲染器（terms / rules / privacy 已在上方分流） */
   return '<div class="doc-wrap"><div class="doc-card"><h1>'+title+'</h1>'
     +'<div class="doc-body">'+body+'</div></div>'+docNavHTML(key)+'</div>';
@@ -5459,6 +5622,21 @@ document.addEventListener('click', function(e){
           if(!isNaN(di)){ openCaroIdx=di; updateCaro(); startOpenCaro(); }
           return;
         }
+        if(act==='ab-caro-dot'){
+          var adi=parseInt(t.getAttribute('data-i'), 10);
+          if(!isNaN(adi)){ abCaroIdx=adi; updateAbCaro(); startAbCaro(); }
+          return;
+        }
+        if(act==='ab-caro-prev' || act==='ab-caro-next'){
+          var an=document.querySelectorAll('#spMain .ab-slide').length;
+          if(an){ abCaroIdx=(abCaroIdx + (act==='ab-caro-next'?1:-1) + an)%an; updateAbCaro(); startAbCaro(); }
+          return;
+        }
+        if(act==='ab-arch'){
+          var ag=t.closest ? t.closest('.ab-group') : null;
+          if(ag) ag.classList.toggle('open');
+          return;
+        }
         if(act==='scroll-sec'){
           var el=document.getElementById(t.getAttribute('data-target'));
           var st=$('subpage');
@@ -5694,6 +5872,11 @@ function onRouteRendered(){
     startOpenCaro();
   } else {
     stopOpenCaro();
+  }
+  if(currentRoute && currentRoute.type==='page' && currentRoute.key==='about' && document.querySelector('#spMain .ab-caro')){
+    startAbCaro();
+  } else {
+    stopAbCaro();
   }
   if(currentRoute && currentRoute.type==='product' && parseInt(currentRoute.key,10)===17 && document.querySelector('#adHeroTitle')){
     startAdSlogan();
