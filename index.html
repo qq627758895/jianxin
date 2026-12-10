@@ -1956,6 +1956,145 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .extra{width:128px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== H5 移动端溢出系统修复（2026-12-10，390px CDP 实测 15 页超屏） ===== */
+@media(max-width:1020px){
+  /* 表情页：990px 固定列改为流式 */
+  .subpage.emoji-page .emoji-top-in,.subpage.emoji-page .emoji-hero,.subpage.emoji-page .emoji-flow-in,.subpage.emoji-page .emoji-cases,.subpage.emoji-page .emoji-foot{width:auto;padding-left:16px;padding-right:16px}
+  /* 搜一搜：996px 固定列改为流式 */
+  .search-top-in,.search-hero-in,.search-sec-in,.search-foot-in{width:auto;padding-left:16px;padding-right:16px}
+}
+@media(max-width:760px){
+  /* ---- 支付页：.pay-sec 在 640px 断点漏了 margin 修正；导航链接换行；接入步骤纵排；顶栏可横滑 ---- */
+  .pay-sec{margin-left:-12px;margin-right:-12px}
+  .pay-nav-links{flex-wrap:wrap;justify-content:center;gap:8px 12px}
+  .pay-nav-links button{padding:8px 12px}
+  .pay-steps{flex-direction:column;gap:16px}
+  .pay-step-arrow{transform:rotate(90deg);padding:8px 0;align-self:center}
+  .pay-topbar{overflow-x:auto;scrollbar-width:none}
+  .pay-topbar::-webkit-scrollbar{display:none}
+  /* ---- 表情页：顶栏可横滑；标题缩小；二维码改静态居中；流程/案例纵排 ---- */
+  .subpage.emoji-page .emoji-top-in{overflow-x:auto;scrollbar-width:none}
+  .subpage.emoji-page .emoji-top-in::-webkit-scrollbar{display:none}
+  .emoji-title{font-size:28px;margin-top:56px}
+  .emoji-qr{position:static;margin:24px auto 0}
+  .emoji-flow{padding:48px 0}
+  .subpage.emoji-page .emoji-flow-in{flex-direction:column;align-items:center;gap:8px}
+  .emoji-step{width:100%;max-width:300px}
+  .emoji-arrow{transform:rotate(90deg);margin:4px 0}
+  .subpage.emoji-page .emoji-cases{padding:40px 16px 12px}
+  .emoji-case-row{flex-direction:column;gap:16px}
+  .emoji-case{height:auto}
+  .emoji-case-img{height:160px}
+  /* ---- 搜一搜：顶栏可横滑；Hero 缩小；三栏纵排；案例换行；页脚纵排 ---- */
+  .search-top-in{overflow-x:auto;scrollbar-width:none}
+  .search-top-in::-webkit-scrollbar{display:none}
+  .search-top-links{gap:24px}
+  .search-hero{min-height:0}
+  .search-hero-in{padding-top:100px}
+  .search-hero-title{font-size:32px;line-height:44px}
+  .search-cols{flex-direction:column;align-items:center;gap:32px}
+  .search-text{max-width:100%}
+  .search-cols-a .search-text,.search-cols-b .search-text,.search-cols-c .search-text{padding-top:0}
+  .search-text h2{font-size:28px}
+  .search-case-row{flex-wrap:wrap;justify-content:center}
+  .search-sec{padding:48px 0}
+  .search-foot{padding:56px 0 48px}
+  .search-foot-in{flex-direction:column;align-items:center;gap:32px;text-align:center}
+  .search-foot-copy{position:static;margin-top:8px}
+  /* ---- 红包封面：舞台裁剪（扇形卡片视觉不变，不再撑宽页面）；步骤流式 ---- */
+  .cover-stage{overflow:hidden}
+  .cover-mask{left:0;margin-left:0;width:100%}
+  .cover-top-links{gap:20px}
+  .cover-step{width:auto}
+  /* ---- 对话页：导航/hero/手机样机/流程/低门槛卡/AI 工具面板/渠道纵排或换行 ---- */
+  .dlg-nav{overflow-x:auto;scrollbar-width:none}
+  .dlg-nav::-webkit-scrollbar{display:none}
+  .dlg-hero-in{flex-direction:column;gap:32px;margin-top:40px;align-items:flex-start}
+  .dlg-hero-copy h1{font-size:36px}
+  .dlg-hero-copy p{font-size:18px}
+  .dlg-mobile{flex-direction:column;gap:32px}
+  .dlg-mobile-text{flex:none;max-width:100%}
+  .dlg-phone{margin-left:0;width:320px;max-width:100%}
+  .dlg-weknora{flex-direction:column;gap:32px}
+  .dlg-weknora-text{flex:none;max-width:100%}
+  .dlg-flow{flex-direction:column}
+  .dlg-flow-arrow{transform:rotate(90deg);align-self:center}
+  .dlg-lb{flex-direction:column;gap:16px}
+  .dlg-lb-card{height:auto;padding:32px 24px}
+  .dlg-aitools-panel{flex-direction:column;height:auto}
+  .dlg-aitool-menu{flex:none;border-right:0;border-bottom:1px solid #eee;overflow-x:auto;display:flex;padding:0}
+  .dlg-aitool-btn{flex:none;width:auto;border-left:0;border-bottom:3px solid transparent;white-space:nowrap}
+  .dlg-aitool-btn.on{border-bottom-color:#07c160}
+  .dlg-aitool-body{padding:24px}
+  .dlg-chans{flex-wrap:wrap;gap:24px}
+  .dlg-chan-ic{width:72px;height:72px;font-size:28px}
+  .dlg-caps{flex-direction:column;gap:16px}
+  /* ---- 开放社区 / 简信学堂：顶栏横向滚动 ---- */
+  .comm-topbar .comm-col{overflow-x:auto;scrollbar-width:none}
+  .comm-topbar .comm-col::-webkit-scrollbar{display:none}
+  .comm-login-link{margin-left:8px}
+  /* ---- 服务市场：顶栏搜索隐藏（分类卡为主导航），顶栏横向滚动 ---- */
+  .fuwu-search{display:none}
+  .fuwu-topbar .fuwu-col{overflow-x:auto;scrollbar-width:none}
+  .fuwu-topbar .fuwu-col::-webkit-scrollbar{display:none}
+  /* ---- 企业简信：顶栏横向滚动；取消 -12px 边距（.sp-main 本无 padding）；hero 自适应高度；各网格降列 ---- */
+  .work-topbar .work-col{overflow-x:auto;scrollbar-width:none}
+  .work-topbar .work-col::-webkit-scrollbar{display:none}
+  .work-hero{margin-left:0;margin-right:0;height:auto;padding-bottom:60px}
+  .work-hero .work-col{padding-top:140px}
+  .work-hero h1{font-size:36px}
+  .work-hero-sub{font-size:17px}
+  .work-sec{padding:56px 0}
+  .work-ov-grid{grid-template-columns:1fr 1fr}
+  .work-global-grid{grid-template-columns:1fr 1fr}
+  .work-opencap-grid{grid-template-columns:1fr 1fr}
+  .work-deploy-grid{grid-template-columns:1fr}
+  .work-dl-grid{grid-template-columns:1fr 1fr}
+  .work-tabpanel{flex-direction:column;padding:32px 24px;gap:24px}
+  .work-tab-visual{flex:none;width:100%;height:180px}
+  .work-tab-visual span{font-size:48px}
+  .work-office{flex-direction:column;gap:24px}
+  .work-office-visual{flex:none;width:100%;height:200px}
+  /* ---- 设计资源：三栏改纵向，左侧栏变横向滚动条，右侧锚点导航隐藏 ---- */
+  .dsg-wrap{flex-direction:column}
+  .dsg-side{width:100%;flex:none;position:static;min-height:0;padding:0;display:flex;overflow-x:auto;scrollbar-width:none}
+  .dsg-side::-webkit-scrollbar{display:none}
+  .dsg-side button{flex:none;width:auto;padding:12px 14px}
+  .dsg-anchor{display:none}
+  .dsg-main{padding:0 16px}
+  /* ---- 开放平台：顶栏横向滚动 ---- */
+  .open-topbar .open-col{overflow-x:auto;scrollbar-width:none}
+  .open-topbar .open-col::-webkit-scrollbar{display:none}
+  /* ---- 硬件平台：取消 -12px 边距；hero 自适应高度；设备网格 6 列改 3 列 ---- */
+  .iot-hero{margin-left:0;margin-right:0;height:auto;padding-bottom:60px}
+  .iot-hero-body{padding-top:60px}
+  .iot-hero-body h1{font-size:32px;line-height:44px}
+  .iot-dev-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .iot-dev{height:auto;padding:24px 8px}
+  /* ---- 简信广告：顶栏横向滚动；Hero 手机样机隐藏 ---- */
+  .ad-topbar-in{overflow-x:auto;scrollbar-width:none}
+  .ad-topbar-in::-webkit-scrollbar{display:none}
+  .ad-hero-phone{display:none}
+  /* ---- 安全中心：顶栏横向滚动；Hero 自适应高度；通知条自动换行 ---- */
+  .sec-top-in{padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .sec-top-in::-webkit-scrollbar{display:none}
+  .sec-top-links{gap:20px}
+  .sec-hero{height:auto;padding:80px 20px}
+  .sec-hero h1{font-size:32px}
+  .sec-notice{height:auto;min-height:50px;padding:10px 16px}
+  /* ---- 下载页波浪：与 760px 的 .sp-main padding（12px）对齐（旧规则在 392 行，靠后才生效） ---- */
+  .dl-wave{margin-left:-12px;width:calc(100% + 24px);height:48px}
+}
+/* ===== H5 移动端溢出修复第 3 批（2026-12-10，本地复测残留） ===== */
+@media(max-width:760px){
+  /* 设计页：纵向布局下子项按内容定宽，需强制拉伸 */
+  .dsg-wrap{align-items:stretch}
+  .dsg-main{width:100%}
+  .dsg-col{width:100%;max-width:100%}
+  /* 红包页：顶栏横向滚动 */
+  .cover-top{padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .cover-top::-webkit-scrollbar{display:none}
+}
 </style>
 </head>
 <body>
