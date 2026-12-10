@@ -2517,7 +2517,7 @@ function applyProducts(list){
   if(!list) return;
   var oldF=PFEATS, oldFE=PFEATS_EN;
   PRODUCTS=list.map(function(p){
-    return {n:p.name, d:p.tagline, c:p.color||'#07c160', icon:p.icon||'', en:p.nameEn||p.name, enD:p.taglineEn||p.tagline,
+    return {id:p.id, n:p.name, d:p.tagline, c:p.color||'#07c160', icon:p.icon||'', en:p.nameEn||p.name, enD:p.taglineEn||p.tagline,
       intro:p.intro||'', enIntro:p.introEn||p.intro||'', page:p.page||null};
   });
   PFEATS=list.map(function(p,i){ return (p.features&&p.features.length)?p.features:(oldF[i]||[]); });
