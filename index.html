@@ -5167,6 +5167,8 @@ function buildRulesPage(){
   var rest=body.slice(firstP.length);
   var cats13=['法律法规禁止','不实信息','色情及擦边','赌博','暴力及犯罪','涉黑涉恐','侵权','欺诈信息','非法物品','危害平台安全','有损未成年人身心健康','不良信息','其他违法违规'];
   var cats13En=['Prohibited by law','False information','Pornographic & suggestive','Gambling','Violence & crime','Organized crime & terror','Infringement','Fraud','Illegal goods','Platform security threats','Harmful to minors','Other harmful content','Other violations'];
+  var cats13Ex=['发布违反国家法律法规的内容','编造、传播虚假消息或谣言','发布色情或性暗示内容','组织、参与网络赌博或传播赌博信息','发布暴力、血腥内容或教唆犯罪','宣扬黑社会性质组织或恐怖主义','未经许可发布他人的作品、商标或专利内容','冒充客服、虚假中奖、刷单等诈骗信息','买卖毒品、管制刀具等违禁品','传播病毒、攻击服务器、盗取账号','向未成年人传播不适宜的内容','发布低俗、辱骂、人身攻击内容','其他违反法律法规或平台规则的行为'];
+  var cats13ExEn=['Content that violates applicable laws','Fabricating or spreading false information or rumors','Pornographic or sexually suggestive content','Organizing or participating in online gambling, or sharing gambling information','Violent or graphic content, or inciting crime','Promoting organized crime or terrorism','Publishing others\u2019 works, trademarks or patented content without permission','Impersonating support staff, fake prize scams, or order-brushing fraud','Trading drugs, controlled blades or other prohibited goods','Spreading malware, attacking servers, or stealing accounts','Sharing age-inappropriate content with minors','Vulgar, abusive or harassing content','Other conduct violating laws or platform rules'];
   var chaps=[
     {id:'proto-ch-0', zh:'引言', en:'Introduction', body:firstP, subs:[
       {zh:'安全合法', en:'Safe & lawful'},{zh:'善意使用', en:'Use in good faith'},{zh:'诚信负责', en:'Honest & responsible'},{zh:'清晰透明', en:'Clear & transparent'}]},
@@ -5177,7 +5179,7 @@ function buildRulesPage(){
       {zh:'数据获取、使用规范', en:'Data access & use rules'}]},
     {id:'proto-ch-2', zh:'二、内容规范', en:'2. Content rules', body:'',
       extra:'<ul class="proto-subs">'+cats13.map(function(c,i){
-        return '<li><b>'+escT(L(c, cats13En[i]))+'</b> — '+L('例：见管理平台维护的完整示例','Example: see the full examples maintained in the admin platform')+'</li>';
+        return '<li><b>'+escT(L(c, cats13En[i]))+'</b> — '+L('例：','Example: ')+escT(L(cats13Ex[i], cats13ExEn[i]))+'</li>';
       }).join('')+'</ul>'},
     {id:'proto-ch-3', zh:'三、简信群行为规范', en:'3. Group conduct', body:'',
       extra:'<p class="sec-lead">'+L('群主与管理员对群内行为负有管理责任。','Group owners and admins are responsible for managing conduct inside their groups.')+'</p>'},
@@ -5218,9 +5220,15 @@ function buildPrivacyPage(){
   secs.forEach(function(s){
     if(!s.head){ chaps[0].body+=s.html; return; }
     var hit=null;
-    if(s.head.indexOf('收集')>-1) hit=chaps[1];
-    else if(s.head.indexOf('使用')>-1) hit=chaps[1];
-    else if(s.head.indexOf('权利')>-1) hit=chaps[5];
+    if(s.head.indexOf('收集')>-1 || s.head.indexOf('collect')>-1) hit=chaps[1];
+    else if(s.head.indexOf('使用')>-1 || s.head.indexOf('use')>-1) hit=chaps[1];
+    else if(s.head.indexOf('存储')>-1 || s.head.indexOf('Storage')>-1) hit=chaps[2];
+    else if(s.head.indexOf('安全')>-1 || s.head.indexOf('security')>-1) hit=chaps[3];
+    else if(s.head.indexOf('共享')>-1 || s.head.indexOf('Sharing')>-1) hit=chaps[4];
+    else if(s.head.indexOf('权利')>-1 || s.head.indexOf('rights')>-1) hit=chaps[5];
+    else if(s.head.indexOf('变更')>-1 || s.head.indexOf('Changes')>-1) hit=chaps[6];
+    else if(s.head.indexOf('未成年')>-1 || s.head.indexOf('minors')>-1) hit=chaps[7];
+    else if(s.head.indexOf('其他')>-1 || s.head.indexOf('Other')>-1) hit=chaps[8];
     if(hit) hit.body+=s.html; else chaps[0].body+=s.html;
   });
   return protoRenderHTML({
