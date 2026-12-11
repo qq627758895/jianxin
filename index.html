@@ -2182,7 +2182,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .ab-arch-sub{font-size:16px}
   .ab-arch-grid{grid-template-columns:1fr}
 }
-.doc-logo img,.sup-logo img,.fuwu-logo-ic img,.emoji-logo img{width:62%;height:62%;object-fit:contain;display:block}
+.doc-logo img,.sup-logo img,.fuwu-logo-ic img,.emoji-logo img,.mp-logo-mark img,.comm-logo-ic img,.open-logo-ic img,.iot-logo-ic img,.ad-logo-ic img,.help-logo img,.kb-logo img{width:62%;height:62%;object-fit:contain;display:block}
 </style>
 </head>
 <body>
@@ -3983,7 +3983,7 @@ function buildMpPage(p, idx){
   var cells=pgArr(PG,'acctCells');
   var workCell=cells[3];
   var html='<div class="mp-top"><div class="mp-top-in">'
-    +'<div class="mp-top-logo"><span class="mp-logo-mark">'+escT(L('简','J'))+'</span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
+    +'<div class="mp-top-logo"><span class="mp-logo-mark"><img src="/logo-j-white.png" alt=""></span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
     +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
     + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<div class="mp-ann"><b>'+pgL(PG,'annTitle')+'</b>'
@@ -4007,7 +4007,7 @@ function buildMiniPage(p){
   /* 账号分类圆点色：固定结构，按索引与 PG.acctCells 配对 */
   var acctDots=['#7b61ff'];
   var html='<div class="mp-top"><div class="mp-top-in">'
-    +'<div class="mp-top-logo"><span class="mp-logo-mark">'+escT(L('简','J'))+'</span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
+    +'<div class="mp-top-logo"><span class="mp-logo-mark"><img src="/logo-j-white.png" alt=""></span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
     +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
     + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<section class="sp-sec mini-acct"><h2>'+pgL(PG,'secMiniTitle')+'</h2><div class="acct-grid">'
@@ -4411,7 +4411,7 @@ function buildCommunityPage(p){
     agreeHtml=escT(parts[0])+'<button type="button" class="link-btn comm-proto" data-action="demo" data-demo="guide" data-guide="'+escT(proto)+'">'+escT(proto)+'</button>'+escT(parts.slice(1).join(proto));
   }
   var html='<div class="comm-topbar"><div class="comm-col">'
-    +'<span class="comm-logo"><span class="comm-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
+    +'<span class="comm-logo"><span class="comm-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
     +'<span class="comm-nav-spacer"></span>'
     + pgArr(PG,'navTabs').map(function(t,i){
         if(i===0) return '<button type="button" class="on">'+pgT(t.label)+'</button>';
@@ -4704,7 +4704,7 @@ function buildAcademyPage(p){
   }
   var footLinks=pgArr(PG,'footerLinks');
   var html='<div class="comm-topbar"><div class="comm-col">'
-    +'<span class="comm-logo"><span class="comm-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
+    +'<span class="comm-logo"><span class="comm-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信开放社区','JianXin Open Community'))+'</span>'
     +'<span class="comm-nav-spacer"></span>'
     +'<button type="button" data-route="product:10">'+escT(L('交流专区','Discussion'))+'</button>'
     +'<button type="button" data-route="product:11">'+escT(L('服务市场','Service market'))+'</button>'
@@ -4834,7 +4834,7 @@ function buildOpenPage(p){
   var slides=pgArr(PG,'slides');
   var footLinks=pgArr(PG,'footerLinks');
   var html='<div class="open-topbar"><div class="open-col">'
-    +'<span class="open-logo"><span class="open-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信 · 开放平台','JianXin · Open Platform'))+'</span>'
+    +'<span class="open-logo"><span class="open-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信 · 开放平台','JianXin · Open Platform'))+'</span>'
     +'<span class="open-nav-spacer"></span>'
     +'<button type="button" data-action="back-top">'+escT(L('首页','Home'))+'</button>'
     +'<button type="button" data-route="doccat:4">'+escT(L('资源中心','Resources'))+'</button>'
@@ -4876,7 +4876,7 @@ function buildIotPage(p){
   var devs=pgL(PG,'devLead').split(/[,，]/).map(function(x){ return x.trim(); }).filter(Boolean);
   var heroTitle=pgL(PG,'heroTitle').split('\n');
   var html='<div class="iot-hero"><div class="iot-nav"><div class="iot-col">'
-    +'<span class="iot-logo"><span class="iot-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信硬件平台','JianXin Hardware Platform'))+'</span>'
+    +'<span class="iot-logo"><span class="iot-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信硬件平台','JianXin Hardware Platform'))+'</span>'
     +'<span class="iot-nav-spacer"></span>'
     +'<button type="button" data-action="demo" data-demo="login">'+escT(L('登录','Sign in'))+'</button><span class="iot-nav-sep">|</span>'
     +'<button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('注册','Sign up'))+'">'+escT(L('注册','Sign up'))+'</button><span class="iot-nav-sep">|</span>'
@@ -4906,7 +4906,7 @@ function buildAdsPage(p){
   var footLinks=pgArr(PG,'footerLinks');
   var placeGrads=['linear-gradient(135deg,#07c160,#0a8a4a)','linear-gradient(135deg,#fa9d3b,#f07b0a)','linear-gradient(135deg,#1586f0,#0a5fc2)','linear-gradient(135deg,#7b61ff,#5a3fd4)','linear-gradient(135deg,#ff7962,#e85a3c)','linear-gradient(135deg,#00b46d,#00854f)'];
   var html='<div class="ad-topbar"><div class="ad-topbar-in">'
-    +'<span class="ad-logo"><span class="ad-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信广告','JianXin Ads'))+'</span>'
+    +'<span class="ad-logo"><span class="ad-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信广告','JianXin Ads'))+'</span>'
     +'<span class="ad-nav-spacer"></span>'
     +'<button type="button" data-action="back-top">'+escT(L('首页','Home'))+'</button>'
     +'<button type="button" data-action="scroll-sec" data-target="ad-adv">'+escT(L('商业推广','Advertisers'))+'</button>'
@@ -5018,7 +5018,7 @@ function buildHelpProductPage(p){
   var qs=pgArr(PG,'hotQs');
   var html='<div class="help-page-bg">'
     +'<div class="help-topbar"><div class="help-top-in">'
-    +'<div class="help-brand"><span class="help-logo">简</span><b>'+escT(L('简信客服','JianXin Support'))+'</b></div>'
+    +'<div class="help-brand"><span class="help-logo"><img src="/logo-j-white.png" alt=""></span><b>'+escT(L('简信客服','JianXin Support'))+'</b></div>'
     +'<div class="help-top-right"><div class="help-search"><input type="search" id="helpSearch" placeholder="'+escT(pgL(PG,'searchPh')||L('请输入产品或相关问题','Search for a product or question'))+'" aria-label="Search help"><span class="help-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div><span class="help-vdiv"></span><button type="button" class="help-login" data-action="demo" data-demo="login">'+escT(pgL(PG,'loginBtn')||L('登录','Log in'))+'</button></div>'
     +'</div></div>'
     +'<div class="help-hero"><div class="help-hero-in"><span class="help-hero-ico"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C10.6 3 3 9.6 3 18c0 4.6 2.3 8.7 5.9 11.4L7.5 36l6.6-3.2c1.9.5 3.9.8 5.9.8 9.4 0 17-6.6 17-15S29.4 3 20 3z" fill="#07c160"/><circle cx="14" cy="18" r="2.2" fill="#fff"/><circle cx="20" cy="18" r="2.2" fill="#fff"/><circle cx="26" cy="18" r="2.2" fill="#fff"/></svg></span><h1>'+escT(pgL(PG,'heroTitle')||L('简信','JianXin'))+'</h1></div></div>'
@@ -5136,7 +5136,7 @@ function buildCarPage(e){
 function buildKeyboardPage(e){
   var ver=(e.ver&&String(e.ver).trim())?String(e.ver).trim():'';
   var verEn=(e.verEn&&String(e.verEn).trim())?String(e.verEn).trim():ver;
-  var html='<div class="kb-page"><div class="kb-logo">'+L('简','J')+'</div>'
+  var html='<div class="kb-page"><div class="kb-logo"><img src="/logo-j-white.png" alt=""></div>'
     +'<h1>'+escT(L(e.title, e.enTitle))+'<br>'+L('简洁、好用、打字快','Simple, handy, fast typing')+'</h1>'
     +'<p class="kb-sub">'+escT(L(e.intro, e.enIntro))+'</p>'
     +(ver?'<p class="kb-sub" style="color:#999;font-size:13.5px">'+L('版本 ','Version ')+escT(L(ver, verEn))+'</p>':'')
