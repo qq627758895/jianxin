@@ -4755,7 +4755,7 @@ function buildDesignPage(p){
       var bg=cols[i%cols.length];
       var fg=(bg==='#f0f0f0')?'#333':'#fff';
       return '<button type="button" class="spec-tile" data-action="demo" data-demo="pdf" data-pdf="'+escT(pgT(r.title))+'">'
-        +'<span class="spec-tile-thumb" style="background:'+bg+';color:'+fg+'">'+escT((pgT(r.title)||'J').charAt(0))+'</span>'
+        +'<span class="spec-tile-thumb" style="background:'+bg+';color:'+fg+'">'+escT(((pgT(r.title)||'J').replace(/^简信\s*/, '')).charAt(0))+'</span>'
         +'<span class="spec-tile-t">'+escT(pgT(r.title))+'</span>'
         +'<span class="spec-tile-s">'+escT(pgT(r.sub))+'</span>'
         +'<span class="spec-tile-view">'+pgL(PG,'dlPdf')+'</span></button>';
@@ -4999,8 +4999,8 @@ function buildDocPage(p){
   } else {
     html+='<div class="doc-grid" id="docGrid">'
       + cats.map(function(c,i){
-          var t=pgT(c.title);
-          return '<button type="button" class="doc-cat" data-route="doccat:'+i+'" style="--dc:'+(catColors[i]||'#07c160')+'"><span class="doc-deco"></span><span class="doc-row"><span class="doc-ico">'+escT(t.charAt(0))+'</span><b>'+escT(t)+'</b></span></button>';
+          var t=pgT(c.title), di=({'简信支付':'付','简信小店':'店','简信小微':'微'})[t]||t.charAt(0);
+          return '<button type="button" class="doc-cat" data-route="doccat:'+i+'" style="--dc:'+(catColors[i]||'#07c160')+'"><span class="doc-deco"></span><span class="doc-row"><span class="doc-ico">'+escT(di)+'</span><b>'+escT(t)+'</b></span></button>';
         }).join('')
       +'</div>'
       +'<div id="docEmpty" style="display:none;max-width:1200px;margin:16px auto 0">'+ emptyStateHTML(pgL(PG,'emptyText')) +'</div>';
@@ -5246,7 +5246,7 @@ function buildAboutPage(){
     +(slides.length?'<section class="ab-caro" aria-label="'+escT(L('产品亮点','Product highlights'))+'"><div class="ab-track">'
       + slides.map(function(s,i){
           var pid=s.id||caroIds[i];
-          return '<div class="ab-slide'+(i===0?' active':'')+'"><div class="ab-slide-in" style="background:'+slideBgs[i%slideBgs.length]+'"><div class="ab-slide-copy"><h2>'+escT(L(s.n, s.en))+'</h2><p>'+escT(L(s.intro||'', s.enIntro||''))+'</p><button type="button" class="ab-slide-cta" data-route="product:'+(pid-1)+'">'+escT(L('了解更多','Learn more'))+'</button></div><div class="ab-slide-art">'+escT((L(s.n, s.en)||'简').charAt(0))+'</div></div></div>';
+          return '<div class="ab-slide'+(i===0?' active':'')+'"><div class="ab-slide-in" style="background:'+slideBgs[i%slideBgs.length]+'"><div class="ab-slide-copy"><h2>'+escT(L(s.n, s.en))+'</h2><p>'+escT(L(s.intro||'', s.enIntro||''))+'</p><button type="button" class="ab-slide-cta" data-route="product:'+(pid-1)+'">'+escT(L('了解更多','Learn more'))+'</button></div><div class="ab-slide-art">'+escT(s.icon||(L(s.n, s.en)||'简').charAt(0))+'</div></div></div>';
         }).join('')
       +'</div>'
       +'<button type="button" class="ab-caro-btn ab-prev" data-action="ab-caro-prev" aria-label="'+escT(L('上一张','Previous'))+'">‹</button>'
