@@ -2182,6 +2182,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
   .ab-arch-sub{font-size:16px}
   .ab-arch-grid{grid-template-columns:1fr}
 }
+.doc-logo img,.sup-logo img,.fuwu-logo-ic img,.emoji-logo img{width:62%;height:62%;object-fit:contain;display:block}
 </style>
 </head>
 <body>
@@ -2247,7 +2248,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
         <span data-i18n="exCar">车载版</span>
       </button>
       <button class="extra" data-extra="keyboard">
-        <span style="width:22px;height:22px;border-radius:50%;background:#fff;color:#17a85f;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px" data-i18n="brandChar">简</span>
+        <img src="/app-icon.png" alt="" style="width:22px;height:22px;border-radius:6px;flex:none">
         <span data-i18n="exKeyboard">简信输入法</span>
       </button>
     </div>
@@ -4156,7 +4157,7 @@ function buildStickerPage(p){
      Hero 插画与步骤图标用官方配图（用户 2026-12-09 21:12 授权从官方获取配图）。
      注册按钮滚动到流程区（真实跳转）；登录开诚实演示登录弹窗；常见问题开指引弹窗。无死按钮。 */
   var html='<div class="emoji-top"><div class="emoji-top-in">'
-    +'<span class="emoji-logo">简</span><span class="emoji-logo-t">'+escT(pgL(PG,'navLogo'))+'</span>'
+    +'<span class="emoji-logo"><img src="/logo-j-white.png" alt=""></span><span class="emoji-logo-t">'+escT(pgL(PG,'navLogo'))+'</span>'
     +'<span class="emoji-top-links">'
     +'<button type="button" data-action="demo" data-demo="guide" data-entry="'+escT(pgL(PG,'navFaq'))+'">'+pgL(PG,'navFaq')+'</button>'
     +'<button type="button" data-action="demo" data-demo="login">'+pgL(PG,'navLogin')+'</button>'
@@ -4467,7 +4468,7 @@ function fuwuGroupHTML(cat, zhName, enName){
   function catTitle(i){ var c=cats[i]; return c?pgT(c.title):''; }
   var searchSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
   var html='<div class="fuwu-topbar"><div class="fuwu-col">'
-    +'<span class="fuwu-logo"><span class="fuwu-logo-ic">'+escT(L('简','J'))+'</span>'+escT(L('简信服务市场','JianXin Service Market'))+'</span>'
+    +'<span class="fuwu-logo"><span class="fuwu-logo-ic"><img src="/logo-j-white.png" alt=""></span>'+escT(L('简信服务市场','JianXin Service Market'))+'</span>'
     +'<span class="fuwu-search"><span class="fuwu-search-box"><input type="search" id="fuwuQ" placeholder="'+pgL(PG,'searchPh')+'" aria-label="Search"><button type="button" class="fuwu-search-btn" data-action="fuwu-search" aria-label="'+escT(L('搜索','Search'))+'">'+searchSvg+'</button></span></span>'
     +'<span class="fuwu-nav-spacer"></span>'
     +'<button type="button" data-route="product:10">'+pgL(PG,'navCommunity')+'</button>'
@@ -4973,7 +4974,7 @@ function buildDocPage(p){
   /* 分类色（仅配色；路由已改为 doccat，不再按索引跳产品页） */
   var catColors=['#00a4ff','#7b61ff','#576b95','#07c160','#07c160','#267ef0','#07c160','#ff6a3d','#fa9d3b','#10aeff','#8a6de9','#00c8a0'];
   var html='<div class="doc-page-bg">'
-    +'<div class="doc-head"><div class="doc-brand"><span class="doc-logo">简</span><b>'+escT(pgL(PG,'docTitle')||L('简信开放文档','JianXin Open Docs'))+'</b></div>'
+    +'<div class="doc-head"><div class="doc-brand"><span class="doc-logo"><img src="/logo-j-white.png" alt=""></span><b>'+escT(pgL(PG,'docTitle')||L('简信开放文档','JianXin Open Docs'))+'</b></div>'
     +'<div class="doc-head-right"><button type="button" class="doc-lang" data-action="toggle-lang">'+escT(locale==='en'?'简':'EN')+'</button>'
     +'<div class="doc-search"><input type="search" id="docSearch" placeholder="'+pgL(PG,'searchPlaceholder')+'" aria-label="Search docs"><span class="doc-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div></div></div>';
   if(docArtSel>=0 && docs[docArtSel]){
@@ -5312,7 +5313,7 @@ function buildStaticPage(key){
     var supBubble='<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C10.6 3 3 9.6 3 18c0 4.6 2.3 8.7 5.9 11.4L7.5 36l6.6-3.2c1.9.5 3.9.8 5.9.8 9.4 0 17-6.6 17-15S29.4 3 20 3z" fill="#07c160"/><circle cx="14" cy="18" r="2.2" fill="#fff"/><circle cx="20" cy="18" r="2.2" fill="#fff"/><circle cx="26" cy="18" r="2.2" fill="#fff"/></svg>';
     var supMag='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
     return '<div class="sup-topbar"><div class="sup-top-in">'
-      +'<span class="sup-brand"><span class="sup-logo">简</span><b>'+escT(L('简信客服','JianXin Support'))+'</b></span>'
+      +'<span class="sup-brand"><span class="sup-logo"><img src="/logo-j-white.png" alt=""></span><b>'+escT(L('简信客服','JianXin Support'))+'</b></span>'
       +'<div class="sup-top-right"><div class="sup-search"><input type="search" id="supportQ" placeholder="'+escT(L('搜索问题，如：验证码、冻结、注销','Search: code, frozen, delete account'))+'" aria-label="FAQ"><span class="sup-search-ico">'+supMag+'</span></div>'
       +'<span class="sup-vdiv"></span>'
       +'<button class="sup-login" type="button" data-action="demo" data-demo="login">'+L('登录','Sign in')+'</button></div></div></div>'
