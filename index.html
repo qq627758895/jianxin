@@ -734,7 +734,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .mp-top-logo{display:flex;align-items:center;gap:10px}
 .mp-top-logo .mp-logo-mark{width:38px;height:38px;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
 .mp-top-logo span{font-size:26px;color:#333}
-.mp-top-reg{background:#07c160;color:#fff;border:0;border-radius:4px;height:35px;padding:0 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.mp-top-reg{background:#07c160;color:#fff;border:0;border-radius:4px;height:35px;padding:0 18px;font-size:14px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;text-decoration:none}
 .mp-hero2{background:url(/mp-hero-bg.png) center/cover no-repeat;height:351px}
 .mp-hero2-in{max-width:955px;margin:0 auto;height:351px;display:flex;align-items:center;justify-content:flex-end}
 .mp-login2{background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.12);width:348px;box-sizing:border-box;padding:14px 20px 12px;text-align:center}
@@ -3975,7 +3975,7 @@ function mpHeroHTML(p, slogan, sub){
     +'<p class="mp-login2-t">'+L('简信扫一扫，选择公众平台账号登录','Scan with JianXin to sign in to the Official Accounts platform')+'</p>'
     +'<div class="mp-login2-qr" data-login-qr>'+qrImg('pay-qr-img pay-qr-lg')+'</div>'
     +'<p class="mp-login2-scan">'+L('简信扫一扫','Scan with JianXin')+'</p>'
-    +'<button class="link-btn" type="button" data-action="demo-login">'+L('使用账号登录','Sign in with account')+'</button>'
+    +'<a class="link-btn" href="https://api.jianim.com/mp/console" target="_blank" rel="noopener" style="text-decoration:none">'+L('使用账号登录','Sign in with account')+'</a>'
     +'</div></div></div>';
 }
 function buildMpPage(p, idx){
@@ -3986,7 +3986,7 @@ function buildMpPage(p, idx){
   var workCell=cells[3];
   var html='<div class="mp-top"><div class="mp-top-in">'
     +'<div class="mp-top-logo"><span class="mp-logo-mark"><img src="/logo-j-white.png" alt=""></span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
-    +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
+    +'<a class="mp-top-reg" href="https://api.jianim.com/mp/console" target="_blank" rel="noopener">'+L('立即注册','Register now')+'</a></div></div>'
     + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<div class="mp-ann"><b>'+pgL(PG,'annTitle')+'</b>'
     +'<button type="button" data-route="page:changelog">'+escT(pgL(PG,'annMore').replace(/>>/g,'>'))+'</button></div>'
@@ -4010,7 +4010,7 @@ function buildMiniPage(p){
   var acctDots=['#7b61ff'];
   var html='<div class="mp-top"><div class="mp-top-in">'
     +'<div class="mp-top-logo"><span class="mp-logo-mark"><img src="/logo-j-white.png" alt=""></span><span>'+L('简信公众平台','JianXin Official Accounts Platform')+'</span></div>'
-    +'<button class="mp-top-reg" type="button" data-action="demo" data-demo="entry" data-entry="'+L('注册公众平台账号','Register an Official Accounts platform account')+'">'+L('立即注册','Register now')+'</button></div></div>'
+    +'<a class="mp-top-reg" href="https://api.jianim.com/mp/console" target="_blank" rel="noopener">'+L('立即注册','Register now')+'</a></div></div>'
     + mpHeroHTML(p, pgL(PG,'heroSlogan'), pgL(PG,'heroSub'))
     +'<section class="sp-sec mini-acct"><h2>'+pgL(PG,'secMiniTitle')+'</h2><div class="acct-grid">'
     + pgArr(PG,'acctCells').map(function(c,i){
