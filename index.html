@@ -1526,7 +1526,7 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .ad-nav-spacer{flex:1}
 .ad-topbar button{border:0;background:none;padding:0 10px;font-size:16px;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
 .ad-topbar button:hover{color:#07c160}
-.ad-topbar .ad-entry{background:rgba(255,255,255,.28)!important;color:#fff!important;border-radius:22px!important;height:44px;padding:0 24px!important;font-weight:700}
+.ad-topbar .ad-entry{background:rgba(255,255,255,.28)!important;color:#fff!important;border-radius:22px!important;height:44px;padding:0 24px!important;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;font-size:16px;white-space:nowrap}
 .ad-topbar.scrolled{background:#fff;border-bottom:1px solid #eee}
 .ad-topbar.scrolled .ad-logo{color:#191919}
 .ad-topbar.scrolled button{color:#333}
@@ -1553,12 +1553,13 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .ad-place-body{padding:20px}
 .ad-place-body b{display:block;font-size:18px;color:#191919;margin-bottom:6px}
 .ad-place-body p{margin:0;font-size:14px;color:#777;line-height:1.7}
-.ad-place-more{display:inline-block;margin-top:12px;font-size:14px;color:#07a854;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.ad-place-more{display:inline-block;margin-top:12px;font-size:14px;color:#07a854;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-decoration:none}
 .ad-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
 .ad-feat h3{margin:0 0 8px;font-size:18px;color:#191919;font-weight:700}
 .ad-feat p{margin:0;font-size:14px;color:#777;line-height:1.7}
 .ad-adv-cta{margin-top:40px}
-.ad-adv-cta button{border:0;border-radius:22px;background:#07c160;color:#fff;height:44px;padding:0 28px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.ad-adv-cta button,.ad-adv-cta a{border:0;border-radius:22px;background:#07c160;color:#fff;height:44px;padding:0 28px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.ad-adv-cta a{display:inline-flex;align-items:center;text-decoration:none}
 .ad-rollout{margin-top:64px}
 .ad-rollout h3{margin:0 0 8px;font-size:18px;color:#191919;font-weight:700}
 .ad-timeline{position:relative;display:flex;margin-top:28px;padding-top:8px}
@@ -1574,9 +1575,10 @@ footer{background:#fff;padding:40px 20px 32px;text-align:center}
 .ad-creator-cell{border:1px solid #eee;border-radius:12px;padding:28px;background:#fff}
 .ad-creator-cell h3{margin:0 0 10px;font-size:20px;color:#191919;font-weight:700}
 .ad-creator-cell p{margin:0 0 18px;font-size:14px;color:#666;line-height:1.7}
-.ad-creator-cell button{border:1px solid #07c160;border-radius:22px;background:#fff;color:#07a854;height:40px;padding:0 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.ad-creator-cell button,.ad-creator-cell a{border:1px solid #07c160;border-radius:22px;background:#fff;color:#07a854;height:40px;padding:0 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.ad-creator-cell a{display:inline-flex;align-items:center;text-decoration:none}
 .ad-types{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
-.ad-type{border:1px solid #eee;border-radius:12px;padding:24px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.ad-type{border:1px solid #eee;border-radius:12px;padding:24px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%;display:block;text-decoration:none;box-sizing:border-box}
 .ad-type b{display:block;font-size:17px;color:#191919;margin-bottom:6px}
 .ad-type span{font-size:14px;color:#999}
 .ad-growth{margin-top:64px}
@@ -4913,21 +4915,21 @@ function buildAdsPage(p){
     +'<button type="button" data-action="scroll-sec" data-target="ad-creator">'+escT(L('流量变现','Creators'))+'</button>'
     +'<button type="button" data-action="scroll-sec" data-target="ad-rollout">'+escT(L('最新动态','Latest'))+'</button>'
     +'<button type="button" data-route="product:19">'+escT(L('帮助中心','Help'))+'</button>'
-    +'<button type="button" class="ad-entry" data-action="demo" data-demo="login">'+escT(L('投放入口','Advertise'))+'</button>'
+    +'<a class="ad-entry" href="https://api.jianim.com/ads/advertiser" target="_blank" rel="noopener">'+escT(L('投放入口','Advertise'))+'</a>'
     +'</div></div>'
     +'<div class="ad-hero"><div class="ad-hero-phone"><div class="ad-phone-screen"><div class="ad-phone-bar"></div><div class="ad-phone-block"><div class="ad-phone-line" style="width:60%"></div><div class="ad-phone-line" style="width:85%"></div></div><div class="ad-phone-block"><div class="ad-phone-line" style="width:70%"></div><div class="ad-phone-line" style="width:50%"></div></div><div class="ad-phone-block"><div class="ad-phone-line" style="width:80%"></div><div class="ad-phone-line" style="width:65%"></div></div></div></div>'
     +'<div class="ad-col"><h1 class="ad-hero-title" id="adHeroTitle" data-slogans="'+escT(JSON.stringify(slogans))+'">'+escT(slogans[0])+'</h1>'
     +'<div class="ad-hero-ctas"><button type="button" data-action="scroll-sec" data-target="ad-adv">'+pgL(PG,'ctaAdvertiser')+'</button><button type="button" data-action="scroll-sec" data-target="ad-creator">'+pgL(PG,'ctaCreator')+'</button></div></div></div>'
     +'<div class="ad-col"><section class="ad-sec"><h2 class="ad-sec-title">'+pgL(PG,'placesTitle')+'</h2><div class="ad-places">'
     + pgArr(PG,'places').map(function(a,i){
-        return '<div class="ad-place-card"><div class="ad-place-img" style="background:'+placeGrads[i%placeGrads.length]+'">'+escT(pgT(a.title).charAt(0))+'</div><div class="ad-place-body"><b>'+escT(pgT(a.title))+'</b><p>'+escT(pgT(a.desc))+'</p><button type="button" class="ad-place-more" data-action="demo" data-demo="entry" data-entry="'+escT(pgT(a.title))+'">'+escT(L('查看详情','Learn more'))+' &gt;</button></div></div>';
+        return '<div class="ad-place-card"><div class="ad-place-img" style="background:'+placeGrads[i%placeGrads.length]+'">'+escT(pgT(a.title).charAt(0))+'</div><div class="ad-place-body"><b>'+escT(pgT(a.title))+'</b><p>'+escT(pgT(a.desc))+'</p><a class="ad-place-more" href="https://api.jianim.com/ads/advertiser" target="_blank" rel="noopener">'+escT(L('查看详情','Learn more'))+' &gt;</a></div></div>';
       }).join('')
     +'</div></section>'
     +'<section class="ad-sec" id="ad-adv"><h2 class="ad-sec-title-l">'+pgL(PG,'advTitle')+'</h2><div class="ad-feats">'
     + pgArr(PG,'advNotes').map(function(x){
         return '<div class="ad-feat"><h3>'+escT(pgT(x.title))+'</h3><p>'+escT(pgT(x.desc))+'</p></div>';
       }).join('')
-    +'</div><div class="ad-adv-cta"><button type="button" data-action="demo" data-demo="entry" data-entry="'+escT(L('了解详情','Learn more'))+'">'+escT(L('了解详情','Learn more'))+'</button></div>'
+    +'</div><div class="ad-adv-cta"><a href="https://api.jianim.com/ads/advertiser" target="_blank" rel="noopener">'+escT(L('开始投放','Start advertising'))+'</a></div>'
     +'<div class="ad-rollout" id="ad-rollout"><h3>'+pgL(PG,'rolloutTitle')+'</h3><div class="ad-timeline">'
     + pgArr(PG,'rollout').map(function(t){
         return '<div class="ad-tl-item"><span class="ad-tl-dot"></span><b>'+escT(pgT(t.title))+'</b><span>'+escT(pgT(t.desc))+'</span></div>';
@@ -4937,11 +4939,11 @@ function buildAdsPage(p){
     +'<a class="btn btn-primary" href="mailto:help@jianim.com">'+pgL(PG,'contactCta')+'</a></div></section>'
     +'<section class="ad-sec" id="ad-creator"><h2 class="ad-sec-title-l">'+pgL(PG,'creatorTitle')+'</h2><div class="ad-creator-cells">'
     + pgArr(PG,'creatorCells').map(function(c){
-        return '<div class="ad-creator-cell"><h3>'+pgT(c.title)+'</h3><p>'+pgT(c.desc)+'</p><button type="button" data-action="demo" data-demo="ad-create">'+pgT(c.cta)+'</button></div>';
+        return '<div class="ad-creator-cell"><h3>'+pgT(c.title)+'</h3><p>'+pgT(c.desc)+'</p><a href="https://api.jianim.com/ads/publisher" target="_blank" rel="noopener">'+pgT(c.cta)+'</a></div>';
       }).join('')
     +'</div><div class="ad-types">'
     + pgArr(PG,'creatorTypes').map(function(c){
-        return '<button type="button" class="ad-type" data-action="demo" data-demo="entry" data-entry="'+escT(pgT(c.title))+'"><b>'+escT(pgT(c.title))+'</b><span>'+escT(pgT(c.desc))+'</span></button>';
+        return '<a class="ad-type" href="https://api.jianim.com/ads/publisher" target="_blank" rel="noopener"><b>'+escT(pgT(c.title))+'</b><span>'+escT(pgT(c.desc))+'</span></a>';
       }).join('')
     +'</div>'
     +'<div class="ad-growth"><h3>'+pgL(PG,'growthTitle')+'</h3><div class="ad-growth-grid">'
